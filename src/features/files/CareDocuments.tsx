@@ -1,3 +1,4 @@
+import { DoctorResources } from "../doctor-documents/DoctorResources";
 import { ArrowRight, Download, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { apiBase } from "../../shared/api/client";
@@ -61,6 +62,7 @@ export function CareDocuments({ account }: { account: Account }) {
           ? "Your forms and records are completed in the portal. You do not need to download and upload them again."
           : "Complete consultation notes directly in your assigned visits. Signed notes support addenda for later corrections."}
       </p>
+      {!patient && approved && <DoctorResources />}
       <div className="stack">
         {records.map((record) => (
           <article className="record stack" key={record.path}>

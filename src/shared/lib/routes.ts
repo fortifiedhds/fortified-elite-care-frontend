@@ -42,6 +42,7 @@ const portalPaths = new Set([
   "/portal/consent",
   "/portal/agreement",
   "/portal/payments",
+  "/portal/payments/return",
   "/portal/available",
   "/portal/assigned",
   "/portal/notifications",
@@ -119,7 +120,7 @@ export function isAppRoute(pathname: string, surface: Surface) {
   const adminRoute =
     path.startsWith(adminConsolePath) &&
     (adminPaths.has(adminPath) ||
-      /^\/enrolments\/[^/]+\/(review|credentials)$/.test(adminPath));
+      /^\/enrolments\/[^/]+\/(review|credentials|payments)$/.test(adminPath));
   if (surface === "public") return publicRoute;
   if (surface === "dashboard") return path === "/" || careRoute;
   if (surface === "admin") return adminRoute;

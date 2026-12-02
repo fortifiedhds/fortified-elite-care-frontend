@@ -440,26 +440,37 @@ describe("care permissions, consultation and official review", () => {
 });
 
 describe("quote and agreement pages", () => {
-  it("shows all packages, updates the quote interval and performs no checkout call", async () => {
+  it("shows monthly packages while prices remain unavailable and does not attempt checkout", async () => {
+    reply("GET", {
+      "/billing": ok({
+        prices: ["Silver", "Gold", "Platinum"].map((name) => ({
+          name,
+          currency: "NGN",
+        })),
+        bank: {
+          bankName: "Bank details coming soon",
+          accountName: "To be provided",
+          accountNumber: "Not yet available",
+        },
+        bankReady: false,
+        paystackReady: false,
+        registrationComplete: true,
+        invoices: [],
+      }),
+    });
     view(<Billing />);
     for (const name of ["Silver", "Gold", "Platinum"])
-      expect(screen.getByRole("heading", { name })).toBeTruthy();
-    await userEvent
-      .setup()
-      .click(screen.getByRole("button", { name: "Every six months" }));
+      expect(await screen.findByRole("heading", { name })).toBeTruthy();
     expect(
-      screen
-        .getByRole("button", { name: "Every six months" })
-        .getAttribute("aria-pressed"),
-    ).toBe("true");
+      screen.getByText(/Monthly billing renews on the same calendar date/),
+    ).toBeTruthy();
     expect(
-      screen
-        .getByRole("link", { name: "Request a quote" })
-        .getAttribute("href"),
-    ).toMatch(/Every%20six%20months/);
-    expect(
-      screen.queryByRole("button", { name: /checkout|pay now/i }),
-    ).toBeNull();
+      (
+        screen.getByRole("button", {
+          name: "Continue to payment",
+        }) as HTMLButtonElement
+      ).disabled,
+    ).toBe(true);
     expect(api.POST).not.toHaveBeenCalled();
   });
 

@@ -5,9 +5,12 @@ import { Empty } from "../../../shared/ui/Feedback";
 import { Panel } from "../components/Panel";
 import { VisitRow } from "../components/VisitRow";
 import type { Action } from "../types";
-import { MonthlyDayField } from "../../scheduling/MonthlyDayField";
+import { MonthlyPatternField } from "../../scheduling/MonthlyPatternField";
 import {
   nextVisitMonth,
+  nextPatternMonth,
+  patternLabel,
+  weekdayVisitDate,
   ordinal,
   visitDate,
 } from "../../../shared/lib/monthly-schedule";
@@ -23,19 +26,35 @@ export function PatientCheckups({
   busy: boolean;
 }) {
   const approved = data.account.reviewStatus === "APPROVED";
-  const [day, setDay] = useState(String(data.preferredDayOfMonth ?? ""));
+  const [week, setWeek] = useState(String(data.preferredWeek ?? ""));
+  const [weekday, setWeekday] = useState(String(data.preferredWeekday ?? ""));
   const [selectedMonth, setSelectedMonth] = useState("");
   const savedDay = data.preferredDayOfMonth;
-  const minimumMonth = nextVisitMonth(data.serviceToday, savedDay ?? 1);
-  const suggestedMonth = nextVisitMonth(
-    data.serviceToday,
-    savedDay ?? 1,
-    data.visits
-      .filter((visit) => !visit.extra)
-      .map((visit) => visit.date.slice(0, 7)),
-  );
+  const pattern = data.preferredWeek != null && data.preferredWeekday != null;
+  const booked = data.visits
+    .filter((visit) => !visit.extra)
+    .map((visit) => visit.date.slice(0, 7));
+  const minimumMonth = pattern
+    ? nextPatternMonth(
+        data.serviceToday,
+        data.preferredWeek!,
+        data.preferredWeekday!,
+      )
+    : nextVisitMonth(data.serviceToday, savedDay ?? 1);
+  const suggestedMonth = pattern
+    ? nextPatternMonth(
+        data.serviceToday,
+        data.preferredWeek!,
+        data.preferredWeekday!,
+        booked,
+      )
+    : nextVisitMonth(data.serviceToday, savedDay ?? 1, booked);
   const month = selectedMonth || suggestedMonth;
-  const date = savedDay ? visitDate(month, savedDay) : undefined;
+  const date = pattern
+    ? weekdayVisitDate(month, data.preferredWeek!, data.preferredWeekday!)
+    : savedDay
+      ? visitDate(month, savedDay)
+      : undefined;
   const [reason, setReason] = useState("");
 
   return (
@@ -43,7 +62,7 @@ export function PatientCheckups({
       <div className="stack">
         <Panel
           title="Your visits"
-          detail="Follow the status of your routine and extra checkups."
+          detail="Your next monthly visit is planned after approval and after each completed visit. Follow its status here."
         >
           {data.visits.length ? (
             <div className="stack">
@@ -96,17 +115,37 @@ export function PatientCheckups({
                 async () =>
                   readResponse(
                     await api.PATCH("/patients/preference", {
-                      body: { dayOfMonth: Number(day) },
+                      body: {
+                        week: Number(week) as -1 | 1 | 2 | 3 | 4,
+                        weekday: Number(weekday),
+                      },
                     }),
                   ),
                 "Monthly visit day saved. Existing appointments stay as arranged.",
               );
             }}
           >
-            <MonthlyDayField value={day} onChange={setDay} />
+            <MonthlyPatternField
+              week={week}
+              weekday={weekday}
+              onWeek={setWeek}
+              onWeekday={setWeekday}
+            />
+            {savedDay && !pattern && (
+              <p className="muted">
+                Your existing preference is the {ordinal(savedDay)}. Choose a
+                weekday pattern to update future requests.
+              </p>
+            )}
             <button
               className="button outline small"
-              disabled={busy || !day || Number(day) === savedDay}
+              disabled={
+                busy ||
+                !week ||
+                !weekday ||
+                (Number(week) === data.preferredWeek &&
+                  Number(weekday) === data.preferredWeekday)
+              }
             >
               Save monthly day
             </button>
@@ -134,15 +173,18 @@ export function PatientCheckups({
                 value={month}
                 min={minimumMonth}
                 required
-                disabled={!savedDay}
+                disabled={!savedDay && !pattern}
                 onChange={(event) => setSelectedMonth(event.target.value)}
               />
             </label>
             {date ? (
               <p role="status">
                 Requested visit: <strong>{dateLabel(date)}</strong>. Your
-                preference is the {ordinal(savedDay!)} of each month
-                {Number(date.slice(-2)) !== savedDay
+                preference is{" "}
+                {pattern
+                  ? patternLabel(data.preferredWeek!, data.preferredWeekday!)
+                  : `the ${ordinal(savedDay!)} of each month`}
+                {!pattern && Number(date.slice(-2)) !== savedDay
                   ? "; this shorter month uses its last day"
                   : ""}
                 . The care team will confirm your appointment.

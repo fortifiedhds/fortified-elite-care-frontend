@@ -145,7 +145,13 @@ export function App() {
             ) : (
               <Navigate
                 to="/login"
-                state={{ returnTo: location.pathname }}
+                state={{
+                  returnTo:
+                    location.pathname +
+                    (location.pathname === "/portal/payments/return"
+                      ? location.search
+                      : ""),
+                }}
                 replace
               />
             )

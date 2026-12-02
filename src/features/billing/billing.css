@@ -1,0 +1,68 @@
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.payment-option {
+  padding: 1.5rem;
+  border: 1px solid var(--border, #d4e4da);
+  border-radius: 1rem;
+  background: var(--surface, #fff);
+}
+.payment-option > svg {
+  color: var(--primary, #0d5965);
+}
+.invoice-reference {
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.payment-result {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+  align-items: center;
+}
+.payment-result h2 {
+  max-width: 18ch;
+}
+.payment-result-icon {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  color: #0d5965;
+  background: #e6f2e9;
+}
+.payment-summary {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #edf5ee;
+}
+.payment-summary > strong,
+.payment-total {
+  font-size: 2rem;
+  color: #0d5965;
+}
+.payment-document {
+  border-top: 5px solid #0d5965;
+}
+.payment-document dd {
+  margin: 0 0 1rem;
+}
+.payment-option dd {
+  margin: 0 0 0.7rem;
+}
+@media (max-width: 700px) {
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+  .payment-option {
+    padding: 1rem;
+  }
+  .payment-options .button {
+    width: 100%;
+  }
+}

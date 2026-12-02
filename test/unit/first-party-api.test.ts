@@ -67,3 +67,20 @@ it("uses a fixed external API rewrite before SPA routes, with the build consumin
   ).toBe(true);
   expect(new URL(vercelApiTarget).protocol).toBe("https:");
 });
+
+it("serves the Paystack callback and patient-specific admin payments without a catch-all rewrite", () => {
+  expect(config.rewrites).toContainEqual({
+    source: "/portal/payments/return",
+    destination: "/index.html",
+  });
+  expect(config.rewrites).toContainEqual({
+    source:
+      "/console-7c6e4b9f2a83/enrolments/:id/:page(review|credentials|payments)",
+    destination: "/index.html",
+  });
+  expect(
+    config.rewrites.some(
+      (rule) => rule.source === "/:path*" || rule.source === "/portal/:path*",
+    ),
+  ).toBe(false);
+});

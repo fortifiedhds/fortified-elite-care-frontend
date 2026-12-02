@@ -7,11 +7,17 @@ import {
   readResponse,
 } from "../../../shared/api/client";
 import { ErrorMessage } from "../../../shared/ui/Feedback";
+import { DraftWizard } from "../components/DraftWizard";
+import { usePortalPath } from "../../portal/navigation";
+import { UserFacingError } from "../../../shared/api/client";
 import { Loading, Summary } from "../components/FormFields";
 import { useDefinition, useLoad } from "../hooks/useFormResource";
 import type { Registration } from "../types";
 
 export function RegistrationReview({ id }: { id: string }) {
+  const [editing, setEditing] = useState(false);
+  const [reason, setReason] = useState("");
+  const portalPath = usePortalPath();
   const definition = useDefinition("REGISTRATION");
   const result = useLoad(
     useCallback(
@@ -27,10 +33,58 @@ export function RegistrationReview({ id }: { id: string }) {
   );
   if (!result.data)
     return <Loading error={result.error} retry={result.reload} />;
+  if (editing && definition.data)
+    return (
+      <DraftWizard
+        editableSubmitted
+        definition={definition.data}
+        initial={result.data}
+        exit={portalPath("enrolments")}
+        description="Correct the patient’s enrolment details. Changes are recorded against your administrator account. The sign-in email remains unchanged."
+        submitLabel="Save enrolment corrections"
+        aside={
+          <label>
+            Reason for correction
+            <textarea
+              value={reason}
+              onChange={(event) => setReason(event.target.value)}
+              minLength={5}
+              maxLength={500}
+              required
+            />
+          </label>
+        }
+        onSave={async (body) => {
+          if (reason.trim().length < 5)
+            throw new UserFacingError(
+              "Please enter a short reason for this correction.",
+            );
+          return readResponse(
+            await api.PATCH("/admin/registrations/{id}/answers", {
+              ...idParams(id),
+              body: { ...body, reason },
+            }),
+          );
+        }}
+      />
+    );
   return (
     <div className="form-shell">
       <section className="panel">
-        <h2>Submitted registration</h2>
+        <div className="list-row">
+          <h2>
+            {result.data.submittedAt
+              ? "Submitted registration"
+              : "Registration in progress"}
+          </h2>
+          <button
+            className="button outline small"
+            disabled={!definition.data}
+            onClick={() => setEditing(true)}
+          >
+            Edit enrolment
+          </button>
+        </div>
         <Summary answers={result.data.answers} definition={definition.data} />
       </section>
       <ReviewEditor id={id} initial={result.data} />

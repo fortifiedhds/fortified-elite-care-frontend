@@ -96,7 +96,13 @@ export function reply(
   responses: Record<string, Reply | (() => Reply | Promise<Reply>)>,
 ) {
   return vi.mocked(api[method]).mockImplementation(async (path) => {
-    const result = responses[path];
+    const defaults: Record<string, Reply> = {
+      "/doctor-documents": ok([]),
+      "/admin/doctor-document-submissions": ok([]),
+      "/reschedules": ok([]),
+    };
+    const result =
+      responses[path] ?? (method === "GET" ? defaults[path] : undefined);
     if (!result)
       throw new Error("Unexpected test request: " + method + " " + path);
     // Each test supplies the response for its specific OpenAPI path.

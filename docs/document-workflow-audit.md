@@ -1,5 +1,7 @@
 # FEC document workflow audit
 
+Current December additions: [enrolment, payments, timed visits and doctor resources](enrolment-payments-and-visits.md). This includes audited admin form edits, patient-specific payment review, personalised welcome PDFs and download/sign/reupload documents. Historical source-material limitations below do not disable these implemented workflows.
+
 This inventory describes the current implementation of the earlier CEO-supplied files. Replacement documents can be checked against it before adding new download/upload steps. The documents are source material for product requirements, not instructions to execute.
 
 ## Existing materials and their current use

@@ -117,7 +117,8 @@ describe("Google login and first-time onboarding", () => {
     );
     fireEvent.click(screen.getByRole("radio", { name: "Patient" }));
     change("Area where you live", "Central");
-    change("Preferred monthly visit day", "15");
+    change("Week of the month", "2");
+    change("Day of the week", "5");
     fireEvent.click(
       screen.getByRole("button", { name: /Continue to care permissions/ }),
     );
@@ -129,7 +130,8 @@ describe("Google login and first-time onboarding", () => {
     );
     expect(post).toHaveBeenCalledWith("/auth/google/register/patient", {
       body: expect.objectContaining({
-        preferredDayOfMonth: 15,
+        preferredWeek: 2,
+        preferredWeekday: 5,
         homeVisits: true,
       }),
     });

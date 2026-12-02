@@ -8,8 +8,18 @@
       "source": "/:page(about|how-it-works|services|for-families|for-doctors|faq|contact|privacy|terms|login|register|account-help|forgot-password|reset-password|verify-email)",
       "destination": "/index.html"
     },
-    { "source": "/google/onboarding", "destination": "/index.html" },
-    { "source": "/portal", "destination": "/index.html" },
+    {
+      "source": "/google/onboarding",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portal/payments/return",
+      "destination": "/index.html"
+    },
     {
       "source": "/portal/:section(checkups|appointments|history|summaries|registration|baseline|consent|agreement|payments|available|assigned|notifications|documents|credentials|settings)",
       "destination": "/index.html"
@@ -18,14 +28,20 @@
       "source": "/portal/:section(appointments|assigned)/:id",
       "destination": "/index.html"
     },
-    { "source": "/portal/assigned/:id/baseline", "destination": "/index.html" },
-    { "source": "/console-7c6e4b9f2a83", "destination": "/index.html" },
+    {
+      "source": "/portal/assigned/:id/baseline",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/console-7c6e4b9f2a83",
+      "destination": "/index.html"
+    },
     {
       "source": "/console-7c6e4b9f2a83/:section(verify-email|forgot-password|reset-password|enrolments|visits|extra-requests|administrators|notifications|documents|settings)",
       "destination": "/index.html"
     },
     {
-      "source": "/console-7c6e4b9f2a83/enrolments/:id/:page(review|credentials)",
+      "source": "/console-7c6e4b9f2a83/enrolments/:id/:page(review|credentials|payments)",
       "destination": "/index.html"
     }
   ]

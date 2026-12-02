@@ -1,3 +1,4 @@
+import { Rescheduling } from "../../scheduling/Rescheduling";
 import type { Dashboard } from "../../../shared/api/client";
 import { canAdmin } from "../permissions";
 import { api, pathParams, readResponse } from "../../../shared/api/client";
@@ -16,110 +17,145 @@ export function AdminVisits({
   busy: boolean;
 }) {
   return (
-    <Panel
-      title="Visit management"
-      detail="Assign eligible doctors and release reviewed visit summaries."
-    >
-      {data.visits.length ? (
-        <div className="stack">
-          {data.visits.map((visit) => {
-            const doctors = data.enrolments.filter(
-              (account) =>
-                account.role === "DOCTOR" &&
-                account.reviewStatus === "APPROVED" &&
-                account.area.toLowerCase() === visit.area.toLowerCase(),
-            );
-            return (
-              <VisitRow visit={visit} key={visit.id}>
-                {canAdmin(data.account, "VISITS_MANAGE") &&
-                  visit.status !== "COMPLETED" &&
-                  visit.date >= data.serviceToday &&
-                  doctors.length > 0 && (
-                    <form
-                      key={visit.doctorId}
-                      className="inline-form"
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        const doctorId = String(
-                          new FormData(event.currentTarget).get("doctorId"),
-                        );
-                        void act(
-                          async () =>
-                            readResponse(
-                              await api.PATCH("/admin/visits/{id}/assignment", {
-                                ...pathParams(visit.id),
-                                body: { doctorId },
-                              }),
-                            ),
-                          "Assignment updated.",
-                        );
-                      }}
-                    >
-                      <label>
-                        Assign doctor
-                        <select
-                          name="doctorId"
-                          defaultValue={visit.doctorId ?? ""}
-                          required
-                        >
-                          <option value="" disabled>
-                            Select an approved doctor
-                          </option>
-                          {doctors.map((doctor) => (
-                            <option key={doctor.id} value={doctor.id}>
-                              {doctor.name}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <button className="button outline small" disabled={busy}>
-                        Save assignment
-                      </button>
-                    </form>
-                  )}
-                {visit.hasSignedNote && (
-                  <div className="stack">
-                    <strong>
-                      {visit.published
-                        ? "Summary released"
-                        : "Signed · awaiting review"}
-                    </strong>
-                    {visit.summary && (
-                      <p className="preserve">{visit.summary}</p>
-                    )}
-                    {!visit.published &&
-                      canAdmin(data.account, "SUMMARIES_PUBLISH") && (
-                        <button
-                          className="button primary small"
-                          disabled={busy}
-                          onClick={() =>
-                            void act(
-                              async () =>
-                                readResponse(
-                                  await api.POST(
-                                    "/admin/visits/{id}/publish",
-                                    pathParams(visit.id),
-                                  ),
-                                ),
-                              "Summary released to the patient.",
-                            )
-                          }
-                        >
-                          Release summary
-                        </button>
-                      )}
-                  </div>
-                )}
-              </VisitRow>
-            );
-          })}
-        </div>
-      ) : (
-        <Empty title="No visits to manage">
-          Visits appear here when patients request a checkup.
-        </Empty>
+    <div className="stack">
+      {canAdmin(data.account, "VISITS_MANAGE") && (
+        <Rescheduling
+          admin
+          onChanged={() => act(async () => true, "Appointment updated.")}
+        />
       )}
-    </Panel>
+      <Panel
+        title="Visit management"
+        detail="Assign eligible doctors and release reviewed visit summaries."
+      >
+        {data.visits.length ? (
+          <div className="stack">
+            {data.visits.map((visit) => {
+              const doctors = (data.eligibleDoctors ?? data.enrolments).filter(
+                (account) =>
+                  account.role === "DOCTOR" &&
+                  account.reviewStatus === "APPROVED" &&
+                  account.area.toLowerCase() === visit.area.toLowerCase(),
+              );
+              return (
+                <VisitRow visit={visit} key={visit.id}>
+                  {canAdmin(data.account, "VISITS_MANAGE") &&
+                    visit.status !== "COMPLETED" &&
+                    visit.date >= data.serviceToday &&
+                    doctors.length > 0 && (
+                      <form
+                        key={visit.doctorId}
+                        className="inline-form"
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          const doctorId = String(
+                            new FormData(event.currentTarget).get("doctorId"),
+                          );
+                          const time = String(
+                            new FormData(event.currentTarget).get("time"),
+                          );
+                          void act(
+                            async () =>
+                              readResponse(
+                                await api.PATCH(
+                                  "/admin/visits/{id}/assignment",
+                                  {
+                                    ...pathParams(visit.id),
+                                    body: { doctorId, time },
+                                  },
+                                ),
+                              ),
+                            "Assignment updated.",
+                          );
+                        }}
+                      >
+                        <label>
+                          Assign doctor
+                          <select
+                            name="doctorId"
+                            defaultValue={visit.doctorId ?? ""}
+                            required
+                          >
+                            <option value="" disabled>
+                              Select an approved doctor
+                            </option>
+                            {doctors.map((doctor) => (
+                              <option key={doctor.id} value={doctor.id}>
+                                {doctor.name}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Confirmed time (Africa/Lagos)
+                          <input
+                            name="time"
+                            type="time"
+                            required
+                            defaultValue={
+                              visit.scheduledAt
+                                ? new Intl.DateTimeFormat("en-GB", {
+                                    timeZone: "Africa/Lagos",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                    hourCycle: "h23",
+                                  }).format(new Date(visit.scheduledAt))
+                                : ""
+                            }
+                          />
+                        </label>
+                        <button
+                          className="button outline small"
+                          disabled={busy}
+                        >
+                          Save assignment
+                        </button>
+                      </form>
+                    )}
+                  {visit.hasSignedNote && (
+                    <div className="stack">
+                      <strong>
+                        {visit.published
+                          ? "Summary released"
+                          : "Signed · awaiting review"}
+                      </strong>
+                      {visit.summary && (
+                        <p className="preserve">{visit.summary}</p>
+                      )}
+                      {!visit.published &&
+                        canAdmin(data.account, "SUMMARIES_PUBLISH") && (
+                          <button
+                            className="button primary small"
+                            disabled={busy}
+                            onClick={() =>
+                              void act(
+                                async () =>
+                                  readResponse(
+                                    await api.POST(
+                                      "/admin/visits/{id}/publish",
+                                      pathParams(visit.id),
+                                    ),
+                                  ),
+                                "Summary released to the patient.",
+                              )
+                            }
+                          >
+                            Release summary
+                          </button>
+                        )}
+                    </div>
+                  )}
+                </VisitRow>
+              );
+            })}
+          </div>
+        ) : (
+          <Empty title="No visits to manage">
+            Visits appear here when patients request a checkup.
+          </Empty>
+        )}
+      </Panel>
+    </div>
   );
 }
 

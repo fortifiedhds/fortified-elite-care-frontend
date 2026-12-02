@@ -513,6 +513,14 @@ details p {
 .footer-grid a:hover {
   text-decoration: underline;
 }
+.footer-organisation {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 .footer-base {
   padding-top: 15px;
   border-top: 1px solid #ffffff39;

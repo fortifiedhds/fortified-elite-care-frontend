@@ -87,13 +87,13 @@ describe("portal deep links", () => {
         [patient, "/baseline", "Form section"],
         [patient, "/consent", "Your care choices"],
         [patient, "/agreement", "Review your service agreement"],
-        [patient, "/payments", "Compare care packages"],
+        [patient, "/payments", "Your care, your payment options"],
         [patient, "/notifications", "Inbox"],
         [doctor, "/available", "Requests in your service area"],
         [doctor, "/assigned", "Your assigned visits"],
         [doctor, "/assigned/visit-1", "Consultation note"],
         [doctor, "/assigned/visit-1/baseline", "Form section"],
-        [admin, "/enrolments", "Review enrolments"],
+        [admin, "/enrolments", "Enrolled patients and doctors"],
         [admin, "/enrolments/patient/review", "Official use"],
         [admin, "/visits", "Visit management"],
         [admin, "/extra-requests", "Additional checkup requests"],
@@ -111,6 +111,19 @@ describe("portal deep links", () => {
       }),
       "/visits/{id}/baseline": ok(record),
       "/admin/registrations/{id}": ok(record),
+      "/billing": ok({
+        prices: [{ name: "Silver", currency: "NGN" }],
+        bank: {
+          bankName: "Coming soon",
+          accountName: "Coming soon",
+          accountNumber: "Coming soon",
+        },
+        bankReady: false,
+        paystackReady: false,
+        registrationComplete: true,
+        invoices: [],
+      }),
+      "/admin/enrolments": ok({ items: [], total: 0, page: 1, pageSize: 25 }),
     });
     view(<Portal account={account} onSignOut={vi.fn()} />, "/portal" + path);
     expect(
@@ -235,12 +248,15 @@ describe("patient checkups, appointments and summaries", () => {
     expect(post).toHaveBeenCalledWith("/visits", {
       body: { month: "2099-07" },
     });
-    fireEvent.change(screen.getByLabelText("Preferred monthly visit day"), {
-      target: { value: "20" },
+    fireEvent.change(screen.getByLabelText("Week of the month"), {
+      target: { value: "3" },
+    });
+    fireEvent.change(screen.getByLabelText("Day of the week"), {
+      target: { value: "5" },
     });
     await user.click(screen.getByRole("button", { name: "Save monthly day" }));
     expect(patch).toHaveBeenCalledWith("/patients/preference", {
-      body: { dayOfMonth: 20 },
+      body: { week: 3, weekday: 5 },
     });
     await user.type(screen.getByLabelText("Reason"), extra.reason);
     await user.click(screen.getByRole("button", { name: "Send request" }));
@@ -329,9 +345,14 @@ describe("doctor claim and consultation", () => {
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(post).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: "Review request" }));
+    fireEvent.change(
+      screen.getByLabelText("Confirmed appointment time (Africa/Lagos)"),
+      { target: { value: "10:00" } },
+    );
     await user.click(screen.getByRole("button", { name: "Confirm claim" }));
     expect(post).toHaveBeenCalledWith("/visits/{id}/claim", {
       params: { path: { id: unaffiliated.id } },
+      body: { time: "10:00" },
     });
   });
 
@@ -442,6 +463,26 @@ describe("admin operations and notifications", () => {
     const patch = reply("PATCH", {
       "/admin/enrolments/{id}/approve": ok(true),
     });
+    reply("GET", {
+      "/admin/enrolments": ok({
+        items: [
+          {
+            id: patient.id,
+            name: patient.name,
+            role: patient.role,
+            area: "Central",
+            reviewStatus: "PENDING",
+            registrationSubmitted: true,
+            paid: true,
+          },
+          reviewed,
+        ],
+        total: 2,
+        page: 1,
+        pageSize: 25,
+      }),
+    });
+
     view(
       <Enrolments
         data={dashboard(admin, {
@@ -452,6 +493,8 @@ describe("admin operations and notifications", () => {
               role: patient.role,
               area: "Central",
               reviewStatus: "PENDING",
+              registrationSubmitted: true,
+              paid: true,
             },
             reviewed,
           ],
@@ -460,10 +503,12 @@ describe("admin operations and notifications", () => {
         busy={false}
       />,
     );
-    expect(screen.queryByRole("heading", { name: doctor.name })).toBeNull();
+    expect(
+      await screen.findByRole("heading", { name: doctor.name }),
+    ).toBeTruthy();
     expect(
       screen
-        .getByRole("link", { name: "View submitted registration" })
+        .getByRole("link", { name: "View / edit registration" })
         .getAttribute("href"),
     ).toBe("/portal/enrolments/patient/review");
     const user = userEvent.setup();
@@ -508,10 +553,13 @@ describe("admin operations and notifications", () => {
       within(select).queryByRole("option", { name: "Pending Doctor" }),
     ).toBeNull();
     await user.selectOptions(select, doctor.id);
+    fireEvent.change(screen.getByLabelText("Confirmed time (Africa/Lagos)"), {
+      target: { value: "10:00" },
+    });
     await user.click(screen.getByRole("button", { name: "Save assignment" }));
     expect(patch).toHaveBeenCalledWith("/admin/visits/{id}/assignment", {
       params: { path: { id: unaffiliated.id } },
-      body: { doctorId: doctor.id },
+      body: { doctorId: doctor.id, time: "10:00" },
     });
     await user.click(screen.getByRole("button", { name: "Release summary" }));
     expect(post).toHaveBeenCalledWith("/admin/visits/{id}/publish", {

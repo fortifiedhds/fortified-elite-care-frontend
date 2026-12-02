@@ -9,7 +9,7 @@ import { ErrorMessage } from "../../shared/ui/Feedback";
 import { AuthLayout } from "./components/AuthLayout";
 import type { Props } from "./types";
 import type { components } from "../../shared/api/schema";
-import { MonthlyDayField } from "../scheduling/MonthlyDayField";
+import { MonthlyPatternField } from "../scheduling/MonthlyPatternField";
 
 const consentChoices = [
   ["healthAssessment", "Routine health assessments"],
@@ -38,7 +38,8 @@ export function Register({
     email: googleProfile?.email ?? "",
     password: "",
     area: "",
-    preferredDayOfMonth: "",
+    preferredWeek: "",
+    preferredWeekday: "",
     sponsorName: "",
     credentialId: "",
   });
@@ -86,7 +87,8 @@ export function Register({
       name,
       area,
       credentialId,
-      preferredDayOfMonth,
+      preferredWeek,
+      preferredWeekday,
       sponsorName,
     } = details;
     setBusy(true);
@@ -114,7 +116,10 @@ export function Register({
                 body: {
                   name,
                   area,
-                  preferredDayOfMonth: Number(preferredDayOfMonth),
+                  preferredWeek: Number(
+                    preferredWeek,
+                  ) as PatientInput["preferredWeek"],
+                  preferredWeekday: Number(preferredWeekday),
                   sponsorName: sponsorName.trim() || undefined,
                   ...choices,
                 },
@@ -122,7 +127,10 @@ export function Register({
             : await api.POST("/auth/register/patient", {
                 body: {
                   ...base,
-                  preferredDayOfMonth: Number(preferredDayOfMonth),
+                  preferredWeek: Number(
+                    preferredWeek,
+                  ) as PatientInput["preferredWeek"],
+                  preferredWeekday: Number(preferredWeekday),
                   sponsorName: sponsorName.trim() || undefined,
                   ...choices,
                 },
@@ -154,8 +162,8 @@ export function Register({
         step === 2
           ? "Choose what you agree to. The care team will review your choices during enrolment."
           : role === "doctor"
-            ? "Step 1 of 2: enter your details. After verifying your email, upload your university medical certificate and MDCN Certificate of Registration to complete your application."
-            : "Enrol as a patient or apply to join as a doctor. The care team reviews each application."
+            ? "Create your account to get started with Fortified Elite Care."
+            : "Create your account to get started with Fortified Elite Care."
       }
     >
       <form className="stack" onSubmit={submit}>
@@ -253,9 +261,11 @@ export function Register({
                   </label>
                 ) : (
                   <>
-                    <MonthlyDayField
-                      value={details.preferredDayOfMonth}
-                      onChange={(value) => update("preferredDayOfMonth", value)}
+                    <MonthlyPatternField
+                      week={details.preferredWeek}
+                      weekday={details.preferredWeekday}
+                      onWeek={(value) => update("preferredWeek", value)}
+                      onWeekday={(value) => update("preferredWeekday", value)}
                     />
                     <label>
                       Sponsor name <small>(optional)</small>

@@ -1,3 +1,4 @@
+import { DoctorResources } from "../doctor-documents/DoctorResources";
 import { FileCheck2, FolderLock, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -41,6 +42,7 @@ export function AdminDocuments({ account }: { account: Account }) {
           </Link>
         </section>
       )}
+      {canAdmin(account, "ENROLMENTS_MANAGE") && <DoctorResources admin />}
       <div
         className="actions document-tabs"
         role="group"

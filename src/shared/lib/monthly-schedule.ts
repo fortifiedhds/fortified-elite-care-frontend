@@ -43,3 +43,52 @@ export function nextVisitMonth(
   while (bookedMonths.includes(month)) month = followingMonth(month);
   return month;
 }
+
+export const monthlyWeeks = [
+  { value: 1, label: "First" },
+  { value: 2, label: "Second" },
+  { value: 3, label: "Third" },
+  { value: 4, label: "Fourth" },
+  { value: -1, label: "Last" },
+];
+export const weekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+export function patternLabel(week: number, weekday: number) {
+  return `Every ${monthlyWeeks.find((option) => option.value === week)?.label.toLowerCase() ?? ""} ${weekdays[weekday - 1] ?? ""}`;
+}
+export function weekdayVisitDate(month: string, week: number, weekday: number) {
+  if (
+    !visitDate(month, 1) ||
+    ![-1, 1, 2, 3, 4].includes(week) ||
+    !Number.isInteger(weekday) ||
+    weekday < 1 ||
+    weekday > 7
+  )
+    return undefined;
+  const first = new Date(month + "-01T00:00:00Z");
+  let day = 1 + ((weekday - (first.getUTCDay() || 7) + 7) % 7);
+  if (week === -1) {
+    const last = Number(visitDate(month, 31)!.slice(8));
+    while (day + 7 <= last) day += 7;
+  } else day += (week - 1) * 7;
+  return month + "-" + String(day).padStart(2, "0");
+}
+export function nextPatternMonth(
+  today: string,
+  week: number,
+  weekday: number,
+  bookedMonths: string[] = [],
+) {
+  let month = today.slice(0, 7);
+  if ((weekdayVisitDate(month, week, weekday) ?? "") < today)
+    month = followingMonth(month);
+  while (bookedMonths.includes(month)) month = followingMonth(month);
+  return month;
+}

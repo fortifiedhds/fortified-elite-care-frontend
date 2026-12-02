@@ -108,6 +108,18 @@ describe("app entry and public navigation", () => {
   );
 });
 
+describe("parent company attribution", () => {
+  it("identifies the registered parent company in About and the shared footer", () => {
+    view(<PublicPage page="about" signedIn={false} />, "/about");
+    const company =
+      /Fortified Health and Development Solutions Limited · RC 8235307/;
+    expect(within(screen.getByRole("main")).getByText(company)).toBeTruthy();
+    expect(
+      within(screen.getByRole("contentinfo")).getByText(company),
+    ).toBeTruthy();
+  });
+});
+
 describe("sign-in and enrolment", () => {
   it("submits credentials and passes the returned account to the app", async () => {
     const onAccount = vi.fn();
@@ -188,7 +200,8 @@ describe("sign-in and enrolment", () => {
       ["Email address", patient.email],
       ["Password", "synthetic passphrase"],
       ["Area where you live", "Central"],
-      ["Preferred monthly visit day", "15"],
+      ["Week of the month", "2"],
+      ["Day of the week", "5"],
       [/Sponsor name/, "Test sponsor"],
     ] as const)
       fireEvent.change(
@@ -210,7 +223,8 @@ describe("sign-in and enrolment", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit application" }));
     expect(post).toHaveBeenCalledWith("/auth/register/patient", {
       body: expect.objectContaining({
-        preferredDayOfMonth: 15,
+        preferredWeek: 2,
+        preferredWeekday: 5,
         sponsorName: "Test sponsor",
         healthAssessment: true,
         homeVisits: true,

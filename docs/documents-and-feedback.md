@@ -8,11 +8,11 @@ The admin’s existing grants govern access: ENROLMENTS_MANAGE permits registrat
 
 Search matches document title or person name, ignoring case and surrounding whitespace. The type filter combines with the search. Both operate on the recent index returned by GET /admin/documents. The API bounds each source to 50 records; this page is not a complete historical archive.
 
-Review registration opens the existing enrolment review route, where the official-use fields remain editable. View record opens an accessible section below the index for read-only consent or summary details. Opening a record moves focus to its section; closing returns focus to the button that opened it. The request is cancelled on unmount or record change. A failed load offers Try again. Refresh records reloads the index.
+Review registration opens the existing enrolment review route, where official-use fields and registration answers are editable with a required amendment reason and retained history. View record opens an accessible section below the index for read-only consent or summary details. Opening a record moves focus to its section; closing returns focus to the button that opened it. The request is cancelled on unmount or record change. A failed load offers Try again. Refresh records reloads the index.
 
 Consent detail shows the latest saved revision, including withdrawals and authorised contacts. Initial signup choices also appear when no revised consent exists. These records are labelled recorded acknowledgements, not signed agreements. A signed summary shows doctor, patient, visit date, summary and release status; private clinical observations and original-note addenda are outside this admin view.
 
-Other users’ private files are never included. Patient and doctor Documents now provide role-relevant care records instead of private storage. There is currently no supporting-file submission workflow. See [document workflow audit](document-workflow-audit.md) for the source-material mapping. Agreement signing remains unavailable. Future submissions and executed agreements need explicit workflows before they can appear in this index.
+Other users’ private files are never included. Patient and doctor Documents now provide role-relevant care records instead of private storage. Doctor certificate submission and approved-doctor signing-document returns are implemented as explicit workflows. See [the current reference](enrolment-payments-and-visits.md). See [document workflow audit](document-workflow-audit.md) for the source-material mapping. Agreement signing remains unavailable. Future submissions and executed agreements need explicit workflows before they can appear in this index.
 
 ## Admin Billing removed
 

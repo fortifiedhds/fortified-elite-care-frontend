@@ -1,5 +1,7 @@
 # Operations
 
+Current December additions: [enrolment, payments, timed visits and doctor resources](enrolment-payments-and-visits.md). This includes audited admin form edits, patient-specific payment review, personalised welcome PDFs and download/sign/reupload documents. Historical source-material limitations below do not disable these implemented workflows.
+
 ## Local development
 
 Start the sibling API and migrate its database using the [backend runbook](../../fortified-elite-care-backend/docs/operations.md). With Node.js 24:

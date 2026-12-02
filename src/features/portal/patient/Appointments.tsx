@@ -1,3 +1,4 @@
+import { Rescheduling } from "../../scheduling/Rescheduling";
 import { Link } from "react-router-dom";
 import type { Dashboard } from "../../../shared/api/client";
 import { dateLabel } from "../../../shared/lib/dates";
@@ -84,6 +85,13 @@ export function PatientVisitDetail({
           Get scheduling help
         </Link>
       </Panel>
+      {visit.status !== "COMPLETED" && (
+        <Rescheduling
+          visitId={visit.id}
+          currentDate={visit.date}
+          today={data.serviceToday}
+        />
+      )}
       {visit.summary && (
         <Panel title="Released visit summary">
           <p className="preserve">{visit.summary}</p>

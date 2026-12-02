@@ -30,6 +30,21 @@ export function VisitRow({
             {visit.extra && " · Extra visit"}
             {visit.doctorName && ` · ${visit.doctorName}`}
           </p>
+          {visit.scheduledAt ? (
+            <p className="muted">
+              {new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Africa/Lagos",
+                hour: "2-digit",
+                minute: "2-digit",
+                hourCycle: "h23",
+              }).format(new Date(visit.scheduledAt))}{" "}
+              · Africa/Lagos
+            </p>
+          ) : (
+            visit.status !== "COMPLETED" && (
+              <p className="muted">Appointment time to be confirmed</p>
+            )
+          )}
         </div>
         <span className={`status ${visit.status.toLowerCase()}`}>
           {statusLabels[visit.status]}

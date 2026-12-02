@@ -106,6 +106,10 @@ export function Footer() {
           <Link to={siteHref("public", "/for-doctors")}>For doctors</Link>
         </nav>
       </div>
+      <p className="wrap footer-organisation">
+        Fortified Elite Care is a service of Fortified Health and Development
+        Solutions Limited · RC 8235307.
+      </p>
       <div className="wrap footer-base">
         <span>© Copyright 2026 Fortified Elite Care. All rights reserved.</span>
         <span>

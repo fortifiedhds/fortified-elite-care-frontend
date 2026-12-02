@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { messageFor } from "../../../shared/api/client";
 import { ErrorMessage } from "../../../shared/ui/Feedback";
 import type { Answers, Definition, DraftInput, RecordView } from "../types";
-import { Fields, Summary } from "./FormFields";
+import { Fields, Summary, fieldVisible } from "./FormFields";
 
 export function DraftWizard({
   definition,
@@ -16,6 +16,8 @@ export function DraftWizard({
   description,
   submitLabel,
   aside,
+  editableSubmitted = false,
+  afterSubmit,
 }: {
   definition: Definition;
   initial: RecordView;
@@ -24,6 +26,8 @@ export function DraftWizard({
   description: string;
   submitLabel: string;
   aside?: ReactNode;
+  editableSubmitted?: boolean;
+  afterSubmit?: { to: string; label: string };
 }) {
   const navigate = useNavigate();
   const [record, setRecord] = useState(initial);
@@ -52,7 +56,7 @@ export function DraftWizard({
   const form = useRef<HTMLFormElement>(null);
   const section = definition.sections[step];
   const last = step + 1 === definition.sections.length;
-  const locked = Boolean(record.submittedAt);
+  const locked = Boolean(record.submittedAt) && !editableSubmitted;
 
   function move(next: number) {
     setStep(next);
@@ -70,7 +74,23 @@ export function DraftWizard({
     return () => window.removeEventListener("fec:session-warning", saveDraft);
   }, []);
   async function save(submit: boolean, leave: boolean, automatic = false) {
-    if (busy || (!automatic && !form.current?.reportValidity())) return;
+    if (busy || (submit && !automatic && !form.current?.reportValidity()))
+      return;
+    if (submit) {
+      const missing = definition.sections.findIndex((section) =>
+        section.fields.some(
+          (field) =>
+            field.required &&
+            fieldVisible(field, answers) &&
+            !answers[field.id]?.length,
+        ),
+      );
+      if (missing >= 0) {
+        move(missing);
+        setError("Please complete the required fields in this section.");
+        return;
+      }
+    }
     setError("");
     setNotice("");
     setBusy(true);
@@ -84,7 +104,14 @@ export function DraftWizard({
       setRecord(saved);
       setAnswers(saved.answers);
       if (leave) navigate(exit);
-      else setNotice(submit ? "Form submitted for review." : "Draft saved.");
+      else
+        setNotice(
+          submit
+            ? editableSubmitted
+              ? "Enrolment corrections saved."
+              : "Thank you. Your details are safely saved."
+            : "Draft saved.",
+        );
     } catch (e) {
       setError(messageFor(e));
     } finally {
@@ -104,6 +131,12 @@ export function DraftWizard({
           needed.
         </p>
         <Summary answers={record.answers} definition={definition} />
+        {afterSubmit && (
+          <Link to={afterSubmit.to} className="button primary">
+            {afterSubmit.label}
+            <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        )}
         <Link to={exit} className="button outline">
           Back to workspace
         </Link>
@@ -144,7 +177,14 @@ export function DraftWizard({
               answers={answers}
               disabled={busy}
               update={(id, value) =>
-                setAnswers((old) => ({ ...old, [id]: value }))
+                setAnswers((old) => {
+                  const next = { ...old, [id]: value };
+                  for (const field of definition.sections.flatMap(
+                    (section) => section.fields,
+                  ))
+                    if (!fieldVisible(field, next)) delete next[field.id];
+                  return next;
+                })
               }
             />
           </div>

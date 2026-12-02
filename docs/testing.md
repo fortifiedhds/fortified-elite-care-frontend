@@ -23,3 +23,9 @@ The unit suite uses Vitest, jsdom and React Testing Library. It mounts route or 
 Use `test/fixtures.tsx` for synthetic role accounts and typed dashboard fixtures. Configure an explicit mock response for every API request the scenario is intended to make. Test by accessible role and label where possible. Assert both user feedback and the request shape for a workflow write. Use asynchronous queries for updates driven by a request or route transition.
 
 The backend integration suite verifies HTTP behavior and PostgreSQL transactions. Use the [smoke check](operations.md#full-workflow-smoke-check) when changing styling, route transitions or full workflows that need real browser sessions.
+
+## December meeting workflows
+
+New workflow coverage is described in [the implementation reference](enrolment-payments-and-visits.md). Run all unit/component suites and production builds using Node >=22.12. Backend integration fixtures must use an isolated local database ending `_test`; provider integrations are synthetic, not real email/payment/storage traffic.
+
+The manual [demo checklist](demo-checklist.md) records real staging provider and browser checks separately. The implementation session's desktop browser bridge was unavailable; automated component tests are not claimed as manual browser QA. Welcome and payment PDFs were rendered and visually inspected, including long and accented names.

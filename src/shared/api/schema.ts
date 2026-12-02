@@ -11,7 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["dashboard"];
+        get: operations["DashboardController_dashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -27,7 +27,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["csrf"];
+        get: operations["AuthController_csrf"];
         put?: never;
         post?: never;
         delete?: never;
@@ -45,7 +45,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["continueSession"];
+        post: operations["AuthController_continueSession"];
         delete?: never;
         options?: never;
         head?: never;
@@ -61,7 +61,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["requestSessionRevocation"];
+        post: operations["AuthController_requestSessionRevocation"];
         delete?: never;
         options?: never;
         head?: never;
@@ -77,7 +77,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["confirmSessionRevocation"];
+        post: operations["AuthController_confirmSessionRevocation"];
         delete?: never;
         options?: never;
         head?: never;
@@ -93,7 +93,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["patient"];
+        post: operations["AuthController_patient"];
         delete?: never;
         options?: never;
         head?: never;
@@ -109,7 +109,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["doctor"];
+        post: operations["AuthController_doctor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -125,7 +125,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["login"];
+        post: operations["AuthController_login"];
         delete?: never;
         options?: never;
         head?: never;
@@ -141,7 +141,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["adminLogin"];
+        post: operations["AuthController_adminLogin"];
         delete?: never;
         options?: never;
         head?: never;
@@ -155,7 +155,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["providers"];
+        get: operations["AuthController_providers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -171,7 +171,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["challenge"];
+        get: operations["AuthController_challenge"];
         put?: never;
         post?: never;
         delete?: never;
@@ -189,7 +189,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["resend"];
+        post: operations["AuthController_resend"];
         delete?: never;
         options?: never;
         head?: never;
@@ -205,7 +205,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["verify"];
+        post: operations["AuthController_verify"];
         delete?: never;
         options?: never;
         head?: never;
@@ -219,7 +219,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["security"];
+        get: operations["AuthController_security"];
         put?: never;
         post?: never;
         delete?: never;
@@ -237,7 +237,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["password"];
+        post: operations["AuthController_password"];
         delete?: never;
         options?: never;
         head?: never;
@@ -253,7 +253,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["confirmPassword"];
+        post: operations["AuthController_confirmPassword"];
         delete?: never;
         options?: never;
         head?: never;
@@ -267,7 +267,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["me"];
+        get: operations["AuthController_me"];
         put?: never;
         post?: never;
         delete?: never;
@@ -285,7 +285,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["logout"];
+        post: operations["AuthController_logout"];
         delete?: never;
         options?: never;
         head?: never;
@@ -299,7 +299,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["start"];
+        get: operations["GoogleController_start"];
         put?: never;
         post?: never;
         delete?: never;
@@ -315,7 +315,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["callback"];
+        get: operations["GoogleController_callback"];
         put?: never;
         post?: never;
         delete?: never;
@@ -331,7 +331,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["profile"];
+        get: operations["GoogleController_profile"];
         put?: never;
         post?: never;
         delete?: never;
@@ -349,7 +349,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["googlePatient"];
+        post: operations["GoogleController_googlePatient"];
         delete?: never;
         options?: never;
         head?: never;
@@ -365,7 +365,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["googleDoctor"];
+        post: operations["GoogleController_googleDoctor"];
         delete?: never;
         options?: never;
         head?: never;
@@ -381,7 +381,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["requestPasswordRecovery"];
+        post: operations["PasswordRecoveryController_requestPasswordRecovery"];
         delete?: never;
         options?: never;
         head?: never;
@@ -395,7 +395,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getRecoveryChallenge"];
+        get: operations["PasswordRecoveryController_getRecoveryChallenge"];
         put?: never;
         post?: never;
         delete?: never;
@@ -413,7 +413,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["verifyPasswordRecovery"];
+        post: operations["PasswordRecoveryController_verifyPasswordRecovery"];
         delete?: never;
         options?: never;
         head?: never;
@@ -427,7 +427,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getPasswordResetGrant"];
+        get: operations["PasswordRecoveryController_getPasswordResetGrant"];
         put?: never;
         post?: never;
         delete?: never;
@@ -445,7 +445,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["completePasswordRecovery"];
+        post: operations["PasswordRecoveryController_completePasswordRecovery"];
         delete?: never;
         options?: never;
         head?: never;
@@ -461,7 +461,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["request"];
+        post: operations["VisitsController_request"];
         delete?: never;
         options?: never;
         head?: never;
@@ -477,7 +477,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["claim"];
+        post: operations["VisitsController_claim"];
         delete?: never;
         options?: never;
         head?: never;
@@ -497,7 +497,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["assign"];
+        patch: operations["VisitsController_assign"];
         trace?: never;
     };
     "/visits/{id}/note": {
@@ -513,7 +513,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["draft"];
+        patch: operations["VisitsController_draft"];
         trace?: never;
     };
     "/visits/{id}/sign": {
@@ -525,7 +525,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["sign"];
+        post: operations["VisitsController_sign"];
         delete?: never;
         options?: never;
         head?: never;
@@ -541,7 +541,71 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["publish"];
+        post: operations["VisitsController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reschedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReschedulingController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ReschedulingController_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/reschedules/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ReschedulingController_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/enrolments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EnrolmentController_list"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -555,7 +619,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["medicalOfficerWelcome"];
+        get: operations["EnrolmentController_medicalOfficerWelcome"];
         put?: never;
         post?: never;
         delete?: never;
@@ -577,7 +641,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["approve"];
+        patch: operations["EnrolmentController_approve"];
         trace?: never;
     };
     "/patients/preference": {
@@ -593,7 +657,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["preference"];
+        patch: operations["EnrolmentController_preference"];
         trace?: never;
     };
     "/extra-visits": {
@@ -605,7 +669,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["extra"];
+        post: operations["SupportController_extra"];
         delete?: never;
         options?: never;
         head?: never;
@@ -621,7 +685,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["approveExtra"];
+        post: operations["SupportController_approveExtra"];
         delete?: never;
         options?: never;
         head?: never;
@@ -641,7 +705,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["markRead"];
+        patch: operations["NotificationsController_markRead"];
         trace?: never;
     };
     "/forms/{kind}/definition": {
@@ -651,7 +715,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["definition"];
+        get: operations["FormController_definition"];
         put?: never;
         post?: never;
         delete?: never;
@@ -667,13 +731,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["patientForm"];
+        get: operations["FormController_patientForm"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["savePatientForm"];
+        patch: operations["FormController_savePatientForm"];
         trace?: never;
     };
     "/patients/care-permissions": {
@@ -683,9 +747,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["carePermissions"];
+        get: operations["FormController_carePermissions"];
         put?: never;
-        post: operations["saveCarePermissions"];
+        post: operations["FormController_saveCarePermissions"];
         delete?: never;
         options?: never;
         head?: never;
@@ -699,13 +763,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["clinicianBaseline"];
+        get: operations["FormController_clinicianBaseline"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["saveClinicianBaseline"];
+        patch: operations["FormController_saveClinicianBaseline"];
         trace?: never;
     };
     "/admin/registrations/{id}": {
@@ -715,13 +779,29 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["submittedRegistration"];
+        get: operations["FormController_submittedRegistration"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["recordRegistrationReview"];
+        patch: operations["FormController_recordRegistrationReview"];
+        trace?: never;
+    };
+    "/admin/registrations/{id}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["FormController_amendRegistration"];
         trace?: never;
     };
     "/visits/{id}/addenda": {
@@ -731,9 +811,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["noteAddenda"];
+        get: operations["FormController_noteAddenda"];
         put?: never;
-        post: operations["addNoteAddendum"];
+        post: operations["FormController_addNoteAddendum"];
         delete?: never;
         options?: never;
         head?: never;
@@ -747,7 +827,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["live"];
+        get: operations["HealthController_live"];
         put?: never;
         post?: never;
         delete?: never;
@@ -763,7 +843,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["check"];
+        get: operations["HealthController_check"];
         put?: never;
         post?: never;
         delete?: never;
@@ -779,9 +859,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["adminList"];
+        get: operations["AdminController_adminList"];
         put?: never;
-        post: operations["create"];
+        post: operations["AdminController_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -797,7 +877,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["permissions"];
+        post: operations["AdminController_permissions"];
         delete?: never;
         options?: never;
         head?: never;
@@ -813,7 +893,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["confirm"];
+        post: operations["AdminController_confirm"];
         delete?: never;
         options?: never;
         head?: never;
@@ -827,9 +907,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["fileList"];
+        get: operations["FilesController_fileList"];
         put?: never;
-        post: operations["upload"];
+        post: operations["FilesController_upload"];
         delete?: never;
         options?: never;
         head?: never;
@@ -843,7 +923,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["download"];
+        get: operations["FilesController_download"];
         put?: never;
         post?: never;
         delete?: never;
@@ -859,7 +939,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        get: operations["DocumentsController_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -875,7 +955,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["detail"];
+        get: operations["DocumentsController_detail"];
         put?: never;
         post?: never;
         delete?: never;
@@ -893,7 +973,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["send"];
+        post: operations["ContactController_send"];
         delete?: never;
         options?: never;
         head?: never;
@@ -907,9 +987,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getDoctorCredentials"];
+        get: operations["CredentialsController_getDoctorCredentials"];
         put?: never;
-        post: operations["submitDoctorCredentials"];
+        post: operations["CredentialsController_submitDoctorCredentials"];
         delete?: never;
         options?: never;
         head?: never;
@@ -923,7 +1003,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getAdminDoctorCredentials"];
+        get: operations["CredentialsController_getAdminDoctorCredentials"];
         put?: never;
         post?: never;
         delete?: never;
@@ -939,7 +1019,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["downloadOwnDoctorCertificate"];
+        get: operations["CredentialsController_downloadOwnDoctorCertificate"];
         put?: never;
         post?: never;
         delete?: never;
@@ -955,7 +1035,263 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["downloadAdminDoctorCertificate"];
+        get: operations["CredentialsController_downloadAdminDoctorCertificate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BillingController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/patients/{id}/billing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BillingController_patient"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/invoices/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BillingController_document"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_issue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/patients/{id}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_quote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/invoices/{id}/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_checkout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/invoices/{id}/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_transfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/invoices/{id}/confirm-transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/paystack/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/paystack/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaystackWebhookController_webhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctor-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DoctorDocumentsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DoctorDocumentsController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctor-documents/{id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DoctorDocumentsController_download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctor-documents/{id}/signed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DoctorDocumentsController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-document-submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DoctorDocumentsController_submissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctor-document-submissions/{id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DoctorDocumentsController_signed"];
         put?: never;
         post?: never;
         delete?: never;
@@ -968,10 +1304,43 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        PopulationMetrics: {
+            /** @description Enabled patient, doctor and administrator accounts; includes pending accounts. */
+            totalUsers: number;
+            patients: number;
+            doctors: number;
+            approvedPatients: number;
+            approvedDoctors: number;
+            pendingPatients: number;
+            pendingDoctors: number;
+            incompleteRegistrations: number;
+            completedUnpaid: number;
+            completedPaid: number;
+        };
+        AdminDashboardMetrics: {
+            population?: components["schemas"]["PopulationMetrics"];
+            upcomingVisits?: number;
+            extraRequestsInReview?: number;
+        };
         /** @enum {string} */
         Role: "PATIENT" | "DOCTOR" | "ADMIN";
         /** @enum {string} */
         ReviewStatus: "PENDING" | "APPROVED";
+        AccountReview: {
+            email?: string;
+            phone?: string;
+            registrationSubmitted?: boolean;
+            paid?: boolean;
+            /** Format: date-time */
+            joinedAt?: string;
+            id: string;
+            name: string;
+            role: components["schemas"]["Role"];
+            reviewStatus: components["schemas"]["ReviewStatus"];
+            area: string;
+            credentialId?: string;
+            credentialsSubmitted?: boolean;
+        };
         /** @enum {string} */
         AdminPermission: "ENROLMENTS_MANAGE" | "VISITS_MANAGE" | "SUMMARIES_PUBLISH" | "EXTRA_VISITS_MANAGE" | "ADMINS_MANAGE";
         AccountView: {
@@ -987,6 +1356,9 @@ export interface components {
         /** @enum {string} */
         VisitStatus: "AVAILABLE" | "ASSIGNED" | "COMPLETED";
         VisitView: {
+            /** Format: date-time */
+            scheduledAt?: string;
+            scheduleRevision?: number;
             /** Format: uuid */
             id: string;
             /** Format: date */
@@ -1006,15 +1378,6 @@ export interface components {
             hasSignedNote?: boolean;
             published?: boolean;
         };
-        AccountReview: {
-            id: string;
-            name: string;
-            role: components["schemas"]["Role"];
-            reviewStatus: components["schemas"]["ReviewStatus"];
-            area: string;
-            credentialId?: string;
-            credentialsSubmitted?: boolean;
-        };
         SupportView: {
             id: string;
             reason: string;
@@ -1029,6 +1392,10 @@ export interface components {
             read: boolean;
         };
         DashboardView: {
+            adminMetrics?: components["schemas"]["AdminDashboardMetrics"];
+            eligibleDoctors?: components["schemas"]["AccountReview"][];
+            preferredWeek?: number;
+            preferredWeekday?: number;
             account: components["schemas"]["AccountView"];
             /** Format: date */
             serviceToday: string;
@@ -1067,7 +1434,10 @@ export interface components {
              * @description Preferred recurring day of each month. Shorter months use their last day. Appointments are confirmed separately.
              * @example 15
              */
-            preferredDayOfMonth: number;
+            preferredDayOfMonth?: number;
+            /** @enum {number} */
+            preferredWeek?: -1 | 1 | 2 | 3 | 4;
+            preferredWeekday?: number;
             sponsorName?: string;
             healthAssessment: boolean;
             homeVisits: boolean;
@@ -1122,7 +1492,10 @@ export interface components {
              * @description Preferred recurring day of each month. Shorter months use their last day. Appointments are confirmed separately.
              * @example 15
              */
-            preferredDayOfMonth: number;
+            preferredDayOfMonth?: number;
+            /** @enum {number} */
+            preferredWeek?: -1 | 1 | 2 | 3 | 4;
+            preferredWeekday?: number;
             sponsorName?: string;
             healthAssessment: boolean;
             homeVisits: boolean;
@@ -1161,7 +1534,13 @@ export interface components {
             /** @example 2027-01 */
             month: string;
         };
+        AppointmentTimeInput: {
+            /** @example 10:00 */
+            time: string;
+        };
         AssignInput: {
+            /** @example 10:00 */
+            time?: string;
             /** Format: uuid */
             doctorId: string;
         };
@@ -1172,13 +1551,44 @@ export interface components {
             observations: string;
             summary: string;
         };
+        RescheduleView: {
+            id: string;
+            visitId: string;
+            originalDate: string;
+            requestedDate: string;
+            reason: string;
+            status: string;
+            decision?: string | null;
+            patientName?: string;
+        };
+        RescheduleInput: {
+            /** Format: date */
+            date: string;
+            reason: string;
+        };
+        RescheduleDecisionInput: {
+            /** @example 10:00 */
+            time?: string;
+            decision: string;
+            /** @enum {string} */
+            action: "APPROVE" | "DECLINE";
+        };
+        EnrolmentPage: {
+            items: components["schemas"]["AccountReview"][];
+            total: number;
+            page: number;
+            pageSize: number;
+        };
         ApprovalInput: {
             /** @description Required for doctors: the certificate revision reviewed by the admin. */
             credentialsRevision?: number;
         };
         MonthlyPreferenceInput: {
             /** @example 15 */
-            dayOfMonth: number;
+            dayOfMonth?: number;
+            /** @enum {number} */
+            week?: -1 | 1 | 2 | 3 | 4;
+            weekday?: number;
         };
         SupportInput: {
             reason: string;
@@ -1192,6 +1602,9 @@ export interface components {
             decision: string;
         };
         FormField: {
+            required?: boolean;
+            dependsOn?: string;
+            showWhen?: string[];
             id: string;
             label: string;
             /** @enum {string} */
@@ -1286,6 +1699,15 @@ export interface components {
             clientNumber: string;
             /** @enum {string} */
             requestedPackage?: "Silver" | "Gold" | "Platinum";
+        };
+        AdminFormInput: {
+            version: string;
+            revision: number;
+            answers: {
+                [key: string]: string | string[];
+            };
+            submit: boolean;
+            reason: string;
         };
         AddendumView: {
             correction: string;
@@ -1387,6 +1809,8 @@ export interface components {
             format: string;
         };
         DoctorCredentialsView: {
+            email?: string;
+            area?: string;
             /** Format: uuid */
             doctorId: string;
             name: string;
@@ -1398,6 +1822,87 @@ export interface components {
             submittedAt: string | null;
             certificates: components["schemas"]["CertificateView"][];
         };
+        PriceView: {
+            name: string;
+            amount?: number;
+            currency: string;
+        };
+        BankView: {
+            bankName: string;
+            accountName: string;
+            accountNumber: string;
+        };
+        InvoiceView: {
+            id: string;
+            number: string;
+            userId: string;
+            package: string;
+            amount: number;
+            currency: string;
+            /** @enum {string} */
+            status: "DUE" | "TRANSFER_PENDING" | "PAID" | "VOID";
+            /** Format: date-time */
+            dueAt: string;
+            /** Format: date-time */
+            paidAt?: string;
+            receiptNumber?: string | null;
+            method?: string | null;
+            transferNote?: string | null;
+            coverageStart?: string | null;
+            coverageEnd?: string | null;
+        };
+        BillingView: {
+            prices: components["schemas"]["PriceView"][];
+            bank: components["schemas"]["BankView"];
+            paystackReady: boolean;
+            bankReady: boolean;
+            registrationComplete: boolean;
+            invoices: components["schemas"]["InvoiceView"][];
+        };
+        InvoiceInput: {
+            /** @enum {string} */
+            package: "Silver" | "Gold" | "Platinum";
+        };
+        AdminInvoiceInput: {
+            /** @enum {string} */
+            package: "Silver" | "Gold" | "Platinum";
+            /** @description Agreed total in NGN, e.g. 150000.00. Administrator only. */
+            amount?: string;
+        };
+        CheckoutView: {
+            url: string;
+            reference: string;
+        };
+        TransferInput: {
+            note: string;
+        };
+        VerifyInput: {
+            reference: string;
+        };
+        DoctorDocumentView: {
+            id: string;
+            title: string;
+            version: number;
+            requiresSignature: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            submitted?: boolean;
+            /** Format: date-time */
+            submittedAt?: string;
+        };
+        DownloadView: {
+            url: string;
+        };
+        DoctorSubmissionView: {
+            id: string;
+            doctorId: string;
+            doctorName: string;
+            doctorEmail: string;
+            title: string;
+            version: number;
+            /** Format: date-time */
+            submittedAt: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -1407,7 +1912,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    dashboard: {
+    DashboardController_dashboard: {
         parameters: {
             query?: never;
             header?: never;
@@ -1426,7 +1931,7 @@ export interface operations {
             };
         };
     };
-    csrf: {
+    AuthController_csrf: {
         parameters: {
             query?: never;
             header?: never;
@@ -1445,7 +1950,7 @@ export interface operations {
             };
         };
     };
-    continueSession: {
+    AuthController_continueSession: {
         parameters: {
             query?: never;
             header?: never;
@@ -1464,7 +1969,7 @@ export interface operations {
             };
         };
     };
-    requestSessionRevocation: {
+    AuthController_requestSessionRevocation: {
         parameters: {
             query?: never;
             header?: never;
@@ -1483,7 +1988,7 @@ export interface operations {
             };
         };
     };
-    confirmSessionRevocation: {
+    AuthController_confirmSessionRevocation: {
         parameters: {
             query?: never;
             header?: never;
@@ -1506,7 +2011,7 @@ export interface operations {
             };
         };
     };
-    patient: {
+    AuthController_patient: {
         parameters: {
             query?: never;
             header?: never;
@@ -1529,7 +2034,7 @@ export interface operations {
             };
         };
     };
-    doctor: {
+    AuthController_doctor: {
         parameters: {
             query?: never;
             header?: never;
@@ -1552,7 +2057,7 @@ export interface operations {
             };
         };
     };
-    login: {
+    AuthController_login: {
         parameters: {
             query?: never;
             header?: never;
@@ -1575,7 +2080,7 @@ export interface operations {
             };
         };
     };
-    adminLogin: {
+    AuthController_adminLogin: {
         parameters: {
             query?: never;
             header?: never;
@@ -1598,7 +2103,7 @@ export interface operations {
             };
         };
     };
-    providers: {
+    AuthController_providers: {
         parameters: {
             query?: never;
             header?: never;
@@ -1617,7 +2122,7 @@ export interface operations {
             };
         };
     };
-    challenge: {
+    AuthController_challenge: {
         parameters: {
             query?: never;
             header?: never;
@@ -1636,7 +2141,7 @@ export interface operations {
             };
         };
     };
-    resend: {
+    AuthController_resend: {
         parameters: {
             query?: never;
             header?: never;
@@ -1655,7 +2160,7 @@ export interface operations {
             };
         };
     };
-    verify: {
+    AuthController_verify: {
         parameters: {
             query?: never;
             header?: never;
@@ -1678,7 +2183,7 @@ export interface operations {
             };
         };
     };
-    security: {
+    AuthController_security: {
         parameters: {
             query?: never;
             header?: never;
@@ -1697,7 +2202,7 @@ export interface operations {
             };
         };
     };
-    password: {
+    AuthController_password: {
         parameters: {
             query?: never;
             header?: never;
@@ -1720,7 +2225,7 @@ export interface operations {
             };
         };
     };
-    confirmPassword: {
+    AuthController_confirmPassword: {
         parameters: {
             query?: never;
             header?: never;
@@ -1743,7 +2248,7 @@ export interface operations {
             };
         };
     };
-    me: {
+    AuthController_me: {
         parameters: {
             query?: never;
             header?: never;
@@ -1762,7 +2267,7 @@ export interface operations {
             };
         };
     };
-    logout: {
+    AuthController_logout: {
         parameters: {
             query?: never;
             header?: never;
@@ -1781,7 +2286,7 @@ export interface operations {
             };
         };
     };
-    start: {
+    GoogleController_start: {
         parameters: {
             query?: never;
             header?: never;
@@ -1798,7 +2303,7 @@ export interface operations {
             };
         };
     };
-    callback: {
+    GoogleController_callback: {
         parameters: {
             query: {
                 code: string;
@@ -1818,7 +2323,7 @@ export interface operations {
             };
         };
     };
-    profile: {
+    GoogleController_profile: {
         parameters: {
             query?: never;
             header?: never;
@@ -1837,7 +2342,7 @@ export interface operations {
             };
         };
     };
-    googlePatient: {
+    GoogleController_googlePatient: {
         parameters: {
             query?: never;
             header?: never;
@@ -1860,7 +2365,7 @@ export interface operations {
             };
         };
     };
-    googleDoctor: {
+    GoogleController_googleDoctor: {
         parameters: {
             query?: never;
             header?: never;
@@ -1883,7 +2388,7 @@ export interface operations {
             };
         };
     };
-    requestPasswordRecovery: {
+    PasswordRecoveryController_requestPasswordRecovery: {
         parameters: {
             query?: never;
             header?: never;
@@ -1913,7 +2418,7 @@ export interface operations {
             };
         };
     };
-    getRecoveryChallenge: {
+    PasswordRecoveryController_getRecoveryChallenge: {
         parameters: {
             query?: never;
             header?: never;
@@ -1932,7 +2437,7 @@ export interface operations {
             };
         };
     };
-    verifyPasswordRecovery: {
+    PasswordRecoveryController_verifyPasswordRecovery: {
         parameters: {
             query?: never;
             header?: never;
@@ -1955,7 +2460,7 @@ export interface operations {
             };
         };
     };
-    getPasswordResetGrant: {
+    PasswordRecoveryController_getPasswordResetGrant: {
         parameters: {
             query?: never;
             header?: never;
@@ -1974,7 +2479,7 @@ export interface operations {
             };
         };
     };
-    completePasswordRecovery: {
+    PasswordRecoveryController_completePasswordRecovery: {
         parameters: {
             query?: never;
             header?: never;
@@ -1997,7 +2502,7 @@ export interface operations {
             };
         };
     };
-    request: {
+    VisitsController_request: {
         parameters: {
             query?: never;
             header?: never;
@@ -2020,7 +2525,7 @@ export interface operations {
             };
         };
     };
-    claim: {
+    VisitsController_claim: {
         parameters: {
             query?: never;
             header?: never;
@@ -2029,7 +2534,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentTimeInput"];
+            };
+        };
         responses: {
             201: {
                 headers: {
@@ -2041,7 +2550,7 @@ export interface operations {
             };
         };
     };
-    assign: {
+    VisitsController_assign: {
         parameters: {
             query?: never;
             header?: never;
@@ -2066,7 +2575,7 @@ export interface operations {
             };
         };
     };
-    draft: {
+    VisitsController_draft: {
         parameters: {
             query?: never;
             header?: never;
@@ -2091,7 +2600,7 @@ export interface operations {
             };
         };
     };
-    sign: {
+    VisitsController_sign: {
         parameters: {
             query?: never;
             header?: never;
@@ -2116,7 +2625,7 @@ export interface operations {
             };
         };
     };
-    publish: {
+    VisitsController_publish: {
         parameters: {
             query?: never;
             header?: never;
@@ -2137,7 +2646,102 @@ export interface operations {
             };
         };
     };
-    medicalOfficerWelcome: {
+    ReschedulingController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RescheduleView"][];
+                };
+            };
+        };
+    };
+    ReschedulingController_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    ReschedulingController_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleDecisionInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    EnrolmentController_list: {
+        parameters: {
+            query?: {
+                search?: string;
+                status?: "ALL" | "PENDING" | "APPROVED";
+                role?: "ALL" | "PATIENT" | "DOCTOR";
+                progress?: "ALL" | "INCOMPLETE" | "UNPAID" | "PAID";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrolmentPage"];
+                };
+            };
+        };
+    };
+    EnrolmentController_medicalOfficerWelcome: {
         parameters: {
             query?: never;
             header?: never;
@@ -2156,7 +2760,7 @@ export interface operations {
             };
         };
     };
-    approve: {
+    EnrolmentController_approve: {
         parameters: {
             query?: never;
             header?: never;
@@ -2181,7 +2785,7 @@ export interface operations {
             };
         };
     };
-    preference: {
+    EnrolmentController_preference: {
         parameters: {
             query?: never;
             header?: never;
@@ -2204,7 +2808,7 @@ export interface operations {
             };
         };
     };
-    extra: {
+    SupportController_extra: {
         parameters: {
             query?: never;
             header?: never;
@@ -2227,7 +2831,7 @@ export interface operations {
             };
         };
     };
-    approveExtra: {
+    SupportController_approveExtra: {
         parameters: {
             query?: never;
             header?: never;
@@ -2252,7 +2856,7 @@ export interface operations {
             };
         };
     };
-    markRead: {
+    NotificationsController_markRead: {
         parameters: {
             query?: never;
             header?: never;
@@ -2273,7 +2877,7 @@ export interface operations {
             };
         };
     };
-    definition: {
+    FormController_definition: {
         parameters: {
             query?: never;
             header?: never;
@@ -2294,7 +2898,7 @@ export interface operations {
             };
         };
     };
-    patientForm: {
+    FormController_patientForm: {
         parameters: {
             query?: never;
             header?: never;
@@ -2315,7 +2919,7 @@ export interface operations {
             };
         };
     };
-    savePatientForm: {
+    FormController_savePatientForm: {
         parameters: {
             query?: never;
             header?: never;
@@ -2340,7 +2944,7 @@ export interface operations {
             };
         };
     };
-    carePermissions: {
+    FormController_carePermissions: {
         parameters: {
             query?: never;
             header?: never;
@@ -2359,7 +2963,7 @@ export interface operations {
             };
         };
     };
-    saveCarePermissions: {
+    FormController_saveCarePermissions: {
         parameters: {
             query?: never;
             header?: never;
@@ -2382,7 +2986,7 @@ export interface operations {
             };
         };
     };
-    clinicianBaseline: {
+    FormController_clinicianBaseline: {
         parameters: {
             query?: never;
             header?: never;
@@ -2403,7 +3007,7 @@ export interface operations {
             };
         };
     };
-    saveClinicianBaseline: {
+    FormController_saveClinicianBaseline: {
         parameters: {
             query?: never;
             header?: never;
@@ -2428,7 +3032,7 @@ export interface operations {
             };
         };
     };
-    submittedRegistration: {
+    FormController_submittedRegistration: {
         parameters: {
             query?: never;
             header?: never;
@@ -2449,7 +3053,7 @@ export interface operations {
             };
         };
     };
-    recordRegistrationReview: {
+    FormController_recordRegistrationReview: {
         parameters: {
             query?: never;
             header?: never;
@@ -2474,7 +3078,32 @@ export interface operations {
             };
         };
     };
-    noteAddenda: {
+    FormController_amendRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminFormInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormView"];
+                };
+            };
+        };
+    };
+    FormController_noteAddenda: {
         parameters: {
             query?: never;
             header?: never;
@@ -2495,7 +3124,7 @@ export interface operations {
             };
         };
     };
-    addNoteAddendum: {
+    FormController_addNoteAddendum: {
         parameters: {
             query?: never;
             header?: never;
@@ -2520,7 +3149,7 @@ export interface operations {
             };
         };
     };
-    live: {
+    HealthController_live: {
         parameters: {
             query?: never;
             header?: never;
@@ -2541,7 +3170,7 @@ export interface operations {
             };
         };
     };
-    check: {
+    HealthController_check: {
         parameters: {
             query?: never;
             header?: never;
@@ -2562,7 +3191,7 @@ export interface operations {
             };
         };
     };
-    adminList: {
+    AdminController_adminList: {
         parameters: {
             query?: never;
             header?: never;
@@ -2581,7 +3210,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    AdminController_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -2604,7 +3233,7 @@ export interface operations {
             };
         };
     };
-    permissions: {
+    AdminController_permissions: {
         parameters: {
             query?: never;
             header?: never;
@@ -2627,7 +3256,7 @@ export interface operations {
             };
         };
     };
-    confirm: {
+    AdminController_confirm: {
         parameters: {
             query?: never;
             header?: never;
@@ -2650,7 +3279,7 @@ export interface operations {
             };
         };
     };
-    fileList: {
+    FilesController_fileList: {
         parameters: {
             query?: never;
             header?: never;
@@ -2669,7 +3298,7 @@ export interface operations {
             };
         };
     };
-    upload: {
+    FilesController_upload: {
         parameters: {
             query?: never;
             header?: never;
@@ -2695,7 +3324,7 @@ export interface operations {
             };
         };
     };
-    download: {
+    FilesController_download: {
         parameters: {
             query?: never;
             header?: never;
@@ -2714,7 +3343,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    DocumentsController_list: {
         parameters: {
             query?: never;
             header?: never;
@@ -2733,7 +3362,7 @@ export interface operations {
             };
         };
     };
-    detail: {
+    DocumentsController_detail: {
         parameters: {
             query?: never;
             header?: never;
@@ -2755,7 +3384,7 @@ export interface operations {
             };
         };
     };
-    send: {
+    ContactController_send: {
         parameters: {
             query?: never;
             header?: never;
@@ -2778,7 +3407,7 @@ export interface operations {
             };
         };
     };
-    getDoctorCredentials: {
+    CredentialsController_getDoctorCredentials: {
         parameters: {
             query?: never;
             header?: never;
@@ -2797,7 +3426,7 @@ export interface operations {
             };
         };
     };
-    submitDoctorCredentials: {
+    CredentialsController_submitDoctorCredentials: {
         parameters: {
             query?: never;
             header?: never;
@@ -2825,7 +3454,7 @@ export interface operations {
             };
         };
     };
-    getAdminDoctorCredentials: {
+    CredentialsController_getAdminDoctorCredentials: {
         parameters: {
             query?: never;
             header?: never;
@@ -2846,7 +3475,7 @@ export interface operations {
             };
         };
     };
-    downloadOwnDoctorCertificate: {
+    CredentialsController_downloadOwnDoctorCertificate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2865,7 +3494,7 @@ export interface operations {
             };
         };
     };
-    downloadAdminDoctorCertificate: {
+    CredentialsController_downloadAdminDoctorCertificate: {
         parameters: {
             query?: never;
             header?: never;
@@ -2882,6 +3511,365 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    BillingController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingView"];
+                };
+            };
+        };
+    };
+    BillingController_patient: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingView"];
+                };
+            };
+        };
+    };
+    BillingController_document: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    BillingController_issue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceView"];
+                };
+            };
+        };
+    };
+    BillingController_quote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminInvoiceInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceView"];
+                };
+            };
+        };
+    };
+    BillingController_checkout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutView"];
+                };
+            };
+        };
+    };
+    BillingController_transfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    BillingController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceView"];
+                };
+            };
+        };
+    };
+    BillingController_verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceView"];
+                };
+            };
+        };
+    };
+    PaystackWebhookController_webhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DoctorDocumentsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorDocumentView"][];
+                };
+            };
+        };
+    };
+    DoctorDocumentsController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    title: string;
+                    /** @enum {string} */
+                    requiresSignature: "true" | "false";
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorDocumentView"];
+                };
+            };
+        };
+    };
+    DoctorDocumentsController_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadView"];
+                };
+            };
+        };
+    };
+    DoctorDocumentsController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    DoctorDocumentsController_submissions: {
+        parameters: {
+            query?: {
+                doctorId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorSubmissionView"][];
+                };
+            };
+        };
+    };
+    DoctorDocumentsController_signed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadView"];
+                };
             };
         };
     };

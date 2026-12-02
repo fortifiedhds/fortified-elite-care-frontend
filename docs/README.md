@@ -1,5 +1,11 @@
 # Fortified Elite Care web documentation
 
+See the [meeting requirements audit](meeting-requirements-audit.md) for the full checklist, approved-user access and dashboard metric definitions.
+
+See [Paystack staging](paystack-staging.md) for callback routing and the shared setup guide.
+
+Start with the [December enrolment, payments and visits reference](enrolment-payments-and-visits.md) and [demo checklist](demo-checklist.md) for the current end-to-end workflow, configuration, permissions and release limits.
+
 See [first-party authentication](first-party-auth.md) for the Vercel API proxy, iPhone cookie fix, Google callback relay and release checks.
 
 See [password recovery](password-recovery.md) for forgot-password screens, OTP verification, Google-only accounts, expiry and deployment.

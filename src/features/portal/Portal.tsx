@@ -1,3 +1,4 @@
+import { DoctorResources } from "../doctor-documents/DoctorResources";
 import { LogOut, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { matchPath, Navigate, NavLink, useLocation } from "react-router-dom";
@@ -6,6 +7,7 @@ import { api, messageFor, readResponse } from "../../shared/api/client";
 import { Brand } from "../../shared/ui/Brand";
 import { ErrorMessage } from "../../shared/ui/Feedback";
 import { ServiceAgreement } from "../agreements/ServiceAgreement";
+import { PaymentReturn } from "../billing/PaymentReturn";
 import { Billing } from "../billing/Billing";
 import { RegistrationReview } from "../care-forms/admin/RegistrationReview";
 import { ClinicianBaseline } from "../care-forms/doctor/ClinicianBaseline";
@@ -130,6 +132,13 @@ export function Portal({
   );
   const portalPath = (path: string) =>
     path ? basePath + "/" + path : basePath;
+  const paymentReturn =
+    account.role === "PATIENT" &&
+    location.pathname === "/portal/payments/return";
+  const patientPayments =
+    account.role === "ADMIN"
+      ? matchPath(basePath + "/enrolments/:id/payments", location.pathname)
+      : null;
   const baselineMatch =
     account.role === "DOCTOR"
       ? matchPath("/portal/assigned/:id/baseline", location.pathname)
@@ -150,14 +159,17 @@ export function Portal({
     account.role === "DOCTOR"
       ? matchPath("/portal/assigned/:id", location.pathname)
       : null;
-  const parentPath =
-    baselineMatch || doctorVisit
-      ? "assigned"
-      : reviewMatch || certificatesMatch
-        ? "enrolments"
-        : patientVisit
-          ? "appointments"
-          : undefined;
+  const parentPath = paymentReturn
+    ? "payments"
+    : patientPayments
+      ? "enrolments"
+      : baselineMatch || doctorVisit
+        ? "assigned"
+        : reviewMatch || certificatesMatch
+          ? "enrolments"
+          : patientVisit
+            ? "appointments"
+            : undefined;
   const current = parentPath
     ? tabs.find((tab) => tab.path === parentPath)
     : tabs.find(
@@ -181,12 +193,23 @@ export function Portal({
         <p role="status">Loading your workspace…</p>
       );
     const props = { data, act, busy };
+    if (paymentReturn) return <PaymentReturn />;
+    if (patientPayments?.params.id)
+      return (
+        <Billing
+          key={patientPayments.params.id}
+          patientId={patientPayments.params.id}
+        />
+      );
     if (certificatesMatch?.params.id)
       return (
-        <DoctorCredentials
-          key={certificatesMatch.params.id}
-          doctorId={certificatesMatch.params.id}
-        />
+        <div className="stack">
+          <DoctorCredentials
+            key={certificatesMatch.params.id}
+            doctorId={certificatesMatch.params.id}
+          />
+          <DoctorResources admin doctorId={certificatesMatch.params.id} />
+        </div>
       );
     if (baselineMatch?.params.id)
       return (

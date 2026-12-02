@@ -64,6 +64,11 @@ export function PatientForm({
         )
       }
       exit="/portal"
+      afterSubmit={
+        kind === "REGISTRATION"
+          ? { to: "/portal/payments", label: "Continue to payment" }
+          : undefined
+      }
       description={
         kind === "REGISTRATION"
           ? "You can pause and come back. Sponsorship and report preferences do not grant anyone access."
@@ -71,14 +76,14 @@ export function PatientForm({
       }
       submitLabel={
         kind === "REGISTRATION"
-          ? "Send for review"
+          ? "Complete enrolment"
           : "Share with your care team"
       }
       aside={
         kind === "REGISTRATION" ? (
           <p className="muted">
-            First name, surname and email are needed for review. You can update
-            care permissions separately.
+            Complete all applicable fields before submitting. You can save a
+            partial draft at any time. Care permissions are recorded separately.
           </p>
         ) : (
           <Link to="/contact">Ask for help</Link>

@@ -17,6 +17,7 @@ export function AvailableVisits({
   act: Action;
   busy: boolean;
 }) {
+  const [time, setTime] = useState("");
   const [reviewing, setReviewing] = useState<string | null>(null);
   return (
     <Panel
@@ -33,6 +34,21 @@ export function AvailableVisits({
                     Confirm you can cover {visit.area} on{" "}
                     {dateLabel(visit.date)}.
                   </p>
+                  <label>
+                    Confirmed appointment time (Africa/Lagos)
+                    <input
+                      type="time"
+                      required
+                      value={time}
+                      onChange={(event) => setTime(event.target.value)}
+                      disabled={busy}
+                    />
+                  </label>
+                  <p className="muted">
+                    Confirm this time with the care team. The patient and doctor
+                    receive reminders 24 hours and one hour before the
+                    appointment.
+                  </p>
                   <div className="actions">
                     <button
                       className="button outline small"
@@ -45,15 +61,15 @@ export function AvailableVisits({
                     <button
                       className="button primary small"
                       type="button"
-                      disabled={busy}
+                      disabled={busy || !time}
                       onClick={async () => {
                         await act(
                           async () =>
                             readResponse(
-                              await api.POST(
-                                "/visits/{id}/claim",
-                                pathParams(visit.id),
-                              ),
+                              await api.POST("/visits/{id}/claim", {
+                                ...pathParams(visit.id),
+                                body: { time },
+                              }),
                             ),
                           "Visit claimed. Find it under Assigned visits.",
                         );
@@ -69,7 +85,10 @@ export function AvailableVisits({
                   className="button primary small"
                   type="button"
                   disabled={busy}
-                  onClick={() => setReviewing(visit.id)}
+                  onClick={() => {
+                    setTime("");
+                    setReviewing(visit.id);
+                  }}
                 >
                   Review request <ArrowRight size={16} aria-hidden="true" />
                 </button>

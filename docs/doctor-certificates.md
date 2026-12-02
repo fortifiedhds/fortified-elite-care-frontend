@@ -1,5 +1,7 @@
 # Doctor application certificates
 
+Current December additions: [enrolment, payments, timed visits and doctor resources](enrolment-payments-and-visits.md). This includes audited admin form edits, patient-specific payment review, personalised welcome PDFs and download/sign/reupload documents. Historical source-material limitations below do not disable these implemented workflows.
+
 ## Registration experience
 
 The doctor registration label is **MDCN Folio Number**. The API property stays `credentialId` to preserve the existing contract and stored values.

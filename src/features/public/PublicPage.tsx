@@ -61,8 +61,8 @@ export function PublicPage({
             <>
               <Steps />
               <p className="feedback">
-                Choose a preferred day each month. In shorter months, we use the
-                last day. Your appointment is confirmed separately.
+                Choose a monthly pattern, such as every third Friday. We’ll
+                confirm your doctor and appointment time separately.
               </p>
             </>
           )}
@@ -80,28 +80,34 @@ export function PublicPage({
             </>
           )}
           {page === "about" && (
-            <Steps
-              entries={[
-                {
-                  icon: Heart,
-                  title: "Care with time to listen",
-                  detail:
-                    "The programme supports preventive care, routine monitoring and wellbeing in familiar surroundings.",
-                },
-                {
-                  icon: House,
-                  title: "Support at home",
-                  detail:
-                    "Scheduled doctor visits make routine checks easier to arrange.",
-                },
-                {
-                  icon: UserRound,
-                  title: "Families and carers",
-                  detail:
-                    "With the client’s permission, family members and carers can be included in care conversations.",
-                },
-              ]}
-            />
+            <>
+              <p className="lede">
+                Fortified Elite Care is a service of Fortified Health and
+                Development Solutions Limited · RC 8235307.
+              </p>
+              <Steps
+                entries={[
+                  {
+                    icon: Heart,
+                    title: "Care with time to listen",
+                    detail:
+                      "The programme supports preventive care, routine monitoring and wellbeing in familiar surroundings.",
+                  },
+                  {
+                    icon: House,
+                    title: "Support at home",
+                    detail:
+                      "Scheduled doctor visits make routine checks easier to arrange.",
+                  },
+                  {
+                    icon: UserRound,
+                    title: "Families and carers",
+                    detail:
+                      "With the client’s permission, family members and carers can be included in care conversations.",
+                  },
+                ]}
+              />
+            </>
           )}
           {page === "for-families" && (
             <>
@@ -157,10 +163,13 @@ export function PublicPage({
               <section className="panel">
                 <h2>Before your first visit</h2>
                 <p>
-                  Share your service area and professional registration number.
-                  The care team reviews your application before enabling visit
-                  access. The welcome pack is available in the portal after
-                  approval.
+                  Create your account and verify your email, then add your MDCN
+                  Folio Number and service area. In My application, upload your
+                  University Medical Certificate and MDCN Certificate of
+                  Registration. Our team will help you through credential
+                  review. Once approved, you can access visit requests and your
+                  FEC welcome resources, including any documents to download,
+                  sign and return.
                 </p>
               </section>
             </>

@@ -1,10 +1,5 @@
-import {
-  Bell,
-  CalendarDays,
-  ClipboardCheck,
-  FileText,
-  Users,
-} from "lucide-react";
+import { patternLabel } from "../../shared/lib/monthly-schedule";
+import { Bell, CalendarDays, ClipboardCheck, FileText } from "lucide-react";
 import type { Dashboard } from "../../shared/api/client";
 import { apiBase } from "../../shared/api/client";
 import { dateLabel } from "../../shared/lib/dates";
@@ -14,7 +9,7 @@ import { PatientFormsPanel } from "../care-forms/patient/PatientForm";
 import { Panel } from "./components/Panel";
 import { VisitRow } from "./components/VisitRow";
 import { usePortalPath, roleNames } from "./navigation";
-import { canAdmin } from "./permissions";
+import { AdminMetrics } from "./admin/AdminMetrics";
 
 export function Overview({ data }: { data: Dashboard }) {
   const portalPath = usePortalPath();
@@ -29,28 +24,7 @@ export function Overview({ data }: { data: Dashboard }) {
   const unread = data.notifications.filter((item) => !item.read).length;
   const metrics =
     role === "ADMIN"
-      ? [
-          {
-            label: "Awaiting approval",
-            value: data.enrolments.filter(
-              (account) => account.reviewStatus === "PENDING",
-            ).length,
-            path: "enrolments",
-            icon: Users,
-          },
-          {
-            label: "Visits to manage",
-            value: data.visits.length,
-            path: "visits",
-            icon: CalendarDays,
-          },
-          {
-            label: "Extra requests in review",
-            value: data.support.filter((request) => !request.approved).length,
-            path: "extra-requests",
-            icon: ClipboardCheck,
-          },
-        ]
+      ? []
       : role === "DOCTOR"
         ? [
             {
@@ -110,6 +84,12 @@ export function Overview({ data }: { data: Dashboard }) {
                 ? "Find eligible home visits and document your completed checkups."
                 : "Manage your routine checkups and see updates from the care team."}
         </p>
+        {data.preferredWeek != null && data.preferredWeekday != null && (
+          <p>
+            {patternLabel(data.preferredWeek, data.preferredWeekday)} of the
+            month
+          </p>
+        )}
         {data.preferredDayOfMonth && (
           <span className="portal-preference">
             <CalendarDays size={17} aria-hidden="true" /> Preferred visit day:{" "}
@@ -147,20 +127,11 @@ export function Overview({ data }: { data: Dashboard }) {
         </Panel>
       )}
       {role === "PATIENT" && <PatientFormsPanel />}
-      <div className="three-columns">
-        {metrics
-          .filter(
-            (metric) =>
-              role !== "ADMIN" ||
-              (metric.path === "enrolments" &&
-                canAdmin(data.account, "ENROLMENTS_MANAGE")) ||
-              (metric.path === "visits" &&
-                (canAdmin(data.account, "VISITS_MANAGE") ||
-                  canAdmin(data.account, "SUMMARIES_PUBLISH"))) ||
-              (metric.path === "extra-requests" &&
-                canAdmin(data.account, "EXTRA_VISITS_MANAGE")),
-          )
-          .map(({ label, value, path, icon: Icon }) => (
+      {role === "ADMIN" ? (
+        <AdminMetrics data={data} />
+      ) : (
+        <div className="three-columns">
+          {metrics.map(({ label, value, path, icon: Icon }) => (
             <article className="metric" key={label}>
               <span className="icon-box">
                 <Icon size={22} aria-hidden="true" />
@@ -169,7 +140,8 @@ export function Overview({ data }: { data: Dashboard }) {
               <TextLink to={portalPath(path)}>{label}</TextLink>
             </article>
           ))}
-      </div>
+        </div>
+      )}
       {role === "DOCTOR" && data.account.reviewStatus === "APPROVED" && (
         <Panel
           title="Medical officer welcome pack"

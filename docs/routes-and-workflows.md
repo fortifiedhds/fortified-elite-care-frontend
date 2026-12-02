@@ -1,5 +1,7 @@
 # Routes and workflows
 
+Current December additions: [enrolment, payments, timed visits and doctor resources](enrolment-payments-and-visits.md). This includes audited admin form edits, patient-specific payment review, personalised welcome PDFs and download/sign/reupload documents. Historical source-material limitations below do not disable these implemented workflows.
+
 API paths below omit the common `/api/v1` prefix.
 
 ## Public routes
@@ -37,7 +39,7 @@ All portal routes require a valid session. On entry `GET /auth/me` determines th
 | `/baseline`                           | Approved patient self-report via the same form routes with `BASELINE_SELF`.                                                                               |
 | `/consent`                            | `GET/POST /patients/care-permissions`. Explicit choices, named contacts and last saved date.                                                              |
 | `/agreement`                          | Review information for the service agreement. No signing action is available.                                                                             |
-| `/payments`                           | Package comparison and quote enquiry.                                                                                                                     |
+| `/payments`                           | Monthly package invoices, Paystack/direct transfer and PDF receipts; see the December reference.                                                          |
 | `/notifications`                      | In-app updates and `PATCH /notifications/{id}/read`.                                                                                                      |
 
 ## Doctor portal

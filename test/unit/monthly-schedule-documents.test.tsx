@@ -68,7 +68,7 @@ describe("monthly day preferences", () => {
       />,
     );
     expect(
-      screen.getByText(/In shorter months, we use the last day/),
+      screen.getByText(/Your existing preference is the 31st/),
     ).toBeTruthy();
     expect(screen.getByRole("status").textContent).toContain("28 Feb 2027");
     expect(screen.getByRole("status").textContent).toContain(
@@ -78,12 +78,15 @@ describe("monthly day preferences", () => {
     expect(post).toHaveBeenCalledWith("/visits", {
       body: { month: "2027-02" },
     });
-    fireEvent.change(screen.getByLabelText("Preferred monthly visit day"), {
-      target: { value: "30" },
+    fireEvent.change(screen.getByLabelText("Week of the month"), {
+      target: { value: "2" },
+    });
+    fireEvent.change(screen.getByLabelText("Day of the week"), {
+      target: { value: "5" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save monthly day" }));
     expect(patch).toHaveBeenCalledWith("/patients/preference", {
-      body: { dayOfMonth: 30 },
+      body: { week: 2, weekday: 5 },
     });
   });
   it("requires a saved preference before booking and leaves pending patients unable to request visits", () => {

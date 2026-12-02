@@ -1,15 +1,15 @@
-# Monthly visit preference
+# Monthly visit scheduling
 
-Patient signup, including Google onboarding, uses the Preferred monthly visit day dropdown with 1st through 31st. Patients save the recurring day rather than a complete date.
+New patients choose an ordinal week and weekday, for example every third Friday. Supported weeks are first, second, third, fourth and last. Weekdays are Monday–Sunday. The backend calculates each month's actual appointment date from the stored preference. Second Friday in December 2026 is 11 December; third Friday in January 2027 is 15 January.
 
-Choosing the 29th, 30th or 31st displays the shorter-month explanation. If a month has fewer days, its last day is used. The saved day is not changed: a 31st preference returns to the 31st in months that have one.
+The database stores preferredWeek (1–4 or -1 for last) and preferredWeekday (ISO 1 Monday through 7 Sunday). No fifth-week option is offered because not every month has that occurrence. Existing preferredDayOfMonth values remain compatible, including their shorter-month last-day fallback. A newly saved ordinal pattern clears the legacy day field.
 
-The dashboard overview describes the preference as a day of every month. My checkups separates changing the monthly day from requesting an actual visit. Saving a preference leaves existing appointments unchanged.
+A preference is a requested schedule, not a confirmed time. Approval plus required care consent allocates the next routine request; signing a completed visit requests the following month. An approved doctor claims or staff assigns a service-area visit with a confirmed future time. scheduledAt stores the UTC instant. FEC displays and calculates in Africa/Lagos.
 
-The routine request chooses a month and previews the actual calculated date. It explains any last-day adjustment and makes clear that the care team confirms the appointment. The request sends only the month; the API independently uses the saved preference. A draft dropdown change does not affect booking until it is saved.
+The unique patient/standardMonth entitlement prevents duplicate routine visits. Preference edits affect future requests and never move an existing appointment. A patient's reschedule request requires admin approval and time confirmation; the original service-month entitlement remains attached to the moved visit. An approved request replaces reminder jobs and notifies both parties.
 
-The default month is the next applicable month with no known standard visit already requested. A preferred day that has passed moves the default to the following month. Extra visits keep their separate review process.
+Both patient and doctor receive persisted dashboard/email reminders 24 hours and one hour before the confirmed time. Elapsed windows are skipped. Reassignment/rescheduling cancels unsent old jobs; stale jobs recheck schedule revision and completion before email delivery.
 
-Implementation: features/scheduling/MonthlyDayField.tsx is the shared dropdown; shared/lib/monthly-schedule.ts provides ordinal labels, short-month dates and default month calculation. The backend is authoritative for permissions, dates and monthly uniqueness.
+The additive migration is 20261202180000_enrolment_billing_and_visits. Preserve prior applied migrations and actual appointment dates. Run npm run db:migrate with the correct database URL; never reset a deployed database.
 
-No automatic future appointments or confirmed series are created by this preference. See the backend [monthly scheduling reference](../../fortified-elite-care-backend/docs/monthly-scheduling.md) for API and migration details.
+See [implementation reference](enrolment-payments-and-visits.md) for helpers, endpoints, validation, reminder delivery and operational limits. Unit tests cover ordinal dates, leap/short months, timezone instants and stale reminders; PostgreSQL integration tests exercise allocation, matching and rescheduling.
