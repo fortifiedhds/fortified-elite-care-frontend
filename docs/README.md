@@ -1,5 +1,7 @@
 # Fortified Elite Care web documentation
 
+See [report choices, payment previews and notification refinements](payment-and-report-refinements.md) for the latest UI changes and existing sharing limits.
+
 See the [meeting requirements audit](meeting-requirements-audit.md) for the full checklist, approved-user access and dashboard metric definitions.
 
 See [Paystack staging](paystack-staging.md) for callback routing and the shared setup guide.

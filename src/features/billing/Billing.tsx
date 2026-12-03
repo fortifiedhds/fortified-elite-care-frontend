@@ -21,6 +21,8 @@ import { Loading } from "../care-forms/components/FormFields";
 import { useLoad } from "../care-forms/hooks/useFormResource";
 import { PackageCards } from "./PackageCards";
 import { money } from "./money";
+import { InvoicePreview } from "./InvoicePreview";
+import { billingDate, billingPeriod } from "./billing-dates";
 import "./billing.css";
 
 export type Invoice = components["schemas"]["InvoiceView"];
@@ -213,11 +215,10 @@ export function Billing({ patientId }: { patientId?: string }) {
                 </span>
               </div>
               <p className="muted">
-                Due {new Date(invoice.dueAt).toLocaleDateString("en-NG")}
-                {invoice.coverageStart &&
-                  ` · Care period begins ${invoice.coverageStart}`}
-                {invoice.coverageEnd &&
-                  ` · Next renewal ${invoice.coverageEnd}`}
+                Due {billingDate(invoice.dueAt)}
+                <br />
+                Billing period:{" "}
+                {billingPeriod(invoice.coverageStart, invoice.coverageEnd)}
               </p>
               <div className="actions">
                 <button
@@ -384,54 +385,10 @@ export function Billing({ patientId }: { patientId?: string }) {
         )}
       </section>
       {selected && (
-        <section
-          className="panel stack payment-document"
-          aria-label="Payment document"
-        >
-          <div className="list-row">
-            <h2>
-              {selected.status === "PAID" ? "Payment receipt" : "Invoice"}
-            </h2>
-            <button
-              className="button outline small"
-              onClick={() => setSelected(undefined)}
-            >
-              Close document
-            </button>
-          </div>
-          <p className="eyebrow">Fortified Elite Care</p>
-          <h3>{selected.package} monthly care</h3>
-          <dl>
-            <dt>
-              {selected.status === "PAID" ? "Receipt number" : "Invoice number"}
-            </dt>
-            <dd className="invoice-reference">
-              {selected.receiptNumber ?? selected.number}
-            </dd>
-            <dt>Total</dt>
-            <dd className="payment-total">{money(selected.amount)}</dd>
-            <dt>Status</dt>
-            <dd>
-              {selected.status === "PAID"
-                ? "Payment confirmed — thank you"
-                : "Payment outstanding"}
-            </dd>
-            {selected.paidAt && (
-              <>
-                <dt>Paid on</dt>
-                <dd>{new Date(selected.paidAt).toLocaleDateString("en-NG")}</dd>
-              </>
-            )}
-          </dl>
-          <p>A little support. A stronger everyday.</p>
-          <a
-            className="button outline"
-            href={`${apiBase}/billing/invoices/${selected.id}/pdf`}
-          >
-            <Download size={17} aria-hidden="true" />
-            Download document
-          </a>
-        </section>
+        <InvoicePreview
+          invoice={selected}
+          onClose={() => setSelected(undefined)}
+        />
       )}
       {!admin && <PackageCards />}
     </div>

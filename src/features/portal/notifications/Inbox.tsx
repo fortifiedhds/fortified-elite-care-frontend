@@ -1,3 +1,4 @@
+import "./inbox.css";
 import type { Dashboard } from "../../../shared/api/client";
 import { api, pathParams, readResponse } from "../../../shared/api/client";
 import { Empty } from "../../../shared/ui/Feedback";
@@ -21,7 +22,7 @@ export function Inbox({
       {data.notifications.length ? (
         <div className="stack">
           {data.notifications.map((item) => (
-            <div className="list-row record" key={item.id}>
+            <div className="notification-row record" key={item.id}>
               <p>{item.message}</p>
               {!item.read && (
                 <button

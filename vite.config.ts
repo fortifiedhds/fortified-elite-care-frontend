@@ -13,6 +13,8 @@ export default defineConfig({
   test: {
     include: ["test/unit/**/*.test.{ts,tsx}"],
     environment: "jsdom",
+    // Preserve the notification CSS for the non-shrinking action regression check.
+    css: { include: [/inbox\.css(?:\?|$)/] },
     pool: "threads",
     maxWorkers: 2,
     testTimeout: 20000,

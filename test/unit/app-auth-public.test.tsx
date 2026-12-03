@@ -114,9 +114,16 @@ describe("parent company attribution", () => {
     const company =
       /Fortified Health and Development Solutions Limited · RC 8235307/;
     expect(within(screen.getByRole("main")).getByText(company)).toBeTruthy();
-    expect(
-      within(screen.getByRole("contentinfo")).getByText(company),
-    ).toBeTruthy();
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.textContent).toMatch(company);
+    const parentLink = within(footer).getByRole("link", {
+      name: "Fortified Health and Development Solutions Limited (opens in a new tab)",
+    });
+    expect(parentLink.getAttribute("href")).toBe(
+      "https://www.fortifiedhds.com/",
+    );
+    expect(parentLink.getAttribute("target")).toBe("_blank");
+    expect(parentLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 });
 

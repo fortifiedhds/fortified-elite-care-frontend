@@ -107,8 +107,16 @@ export function Footer() {
         </nav>
       </div>
       <p className="wrap footer-organisation">
-        Fortified Elite Care is a service of Fortified Health and Development
-        Solutions Limited · RC 8235307.
+        Fortified Elite Care is a service of{" "}
+        <a
+          href="https://www.fortifiedhds.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Fortified Health and Development Solutions Limited (opens in a new tab)"
+        >
+          Fortified Health and Development Solutions Limited
+        </a>{" "}
+        · RC 8235307.
       </p>
       <div className="wrap footer-base">
         <span>© Copyright 2026 Fortified Elite Care. All rights reserved.</span>

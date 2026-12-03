@@ -27,7 +27,16 @@ export function Fields({
         .map((field) => {
           const stored = answers[field.id];
           const value = typeof stored === "string" ? stored : "";
-          const selected = Array.isArray(stored) ? stored : [];
+          const legacyChoice =
+            field.id === "report-recipient-preference" &&
+            stored === "Client only"
+              ? "Client"
+              : stored;
+          const selected = Array.isArray(legacyChoice)
+            ? legacyChoice
+            : typeof legacyChoice === "string"
+              ? [legacyChoice]
+              : [];
           if (field.type === "checks")
             return (
               <fieldset

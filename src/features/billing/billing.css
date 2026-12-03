@@ -48,9 +48,19 @@
 }
 .payment-document {
   border-top: 5px solid #0d5965;
+  padding-top: 20px;
+}
+.payment-document dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.45fr) minmax(0, 1fr);
+  gap: 14px 20px;
+}
+.payment-document dt {
+  font-weight: 700;
 }
 .payment-document dd {
-  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  margin: 0;
 }
 .payment-option dd {
   margin: 0 0 0.7rem;
