@@ -27,8 +27,15 @@ export function PackageCards({
             <p className="eyebrow">CARE PACKAGE 0{i + 1}</p>
             <h3>{name}</h3>
             <p>{subtitle}</p>
-            <p>
-              <strong>{money(rates.ONE_ADULT["1"])} / month</strong> · one adult
+            <p className="package-rates">
+              <span>
+                <strong>{money(rates.ONE_ADULT["1"])} / month</strong> · one
+                adult
+              </span>
+              <span>
+                <strong>{money(rates.ONE_ADULT["12"])} / year</strong> · one
+                adult
+              </span>
             </p>
             <ul>
               {items.map((item) => (
@@ -48,10 +55,10 @@ export function PackageCards({
         ))}
       </MobileCardStack>
       <p className="muted">
-        Monthly, quarterly, six-month and annual payment options are available,
-        including plans for two adults at the same or separate locations. Extra
-        visits, specialist care, nurses, carers, additional tests and hospital
-        services are charged separately.{" "}
+        Discounted quarterly, six-month and annual payment options are
+        available, including plans for two adults at the same or separate
+        locations. Extra visits, specialist care, nurses, carers, additional
+        tests and hospital services are charged separately.{" "}
         {learnMore && (
           <Link to="/services" className="text-link">
             Learn more <ArrowRight size={16} aria-hidden="true" />

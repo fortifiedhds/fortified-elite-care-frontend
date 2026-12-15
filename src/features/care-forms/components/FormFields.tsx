@@ -99,15 +99,31 @@ export function Fields({
                   type={field.type}
                   disabled={disabled}
                   value={value}
-                  onChange={(e) => update(field.id, e.target.value)}
+                  onChange={(e) => {
+                    e.target.setCustomValidity("");
+                    update(field.id, e.target.value);
+                  }}
+                  onInvalid={(e) => {
+                    if (
+                      field.validationMessage &&
+                      !e.currentTarget.validity.valueMissing
+                    )
+                      e.currentTarget.setCustomValidity(
+                        field.validationMessage,
+                      );
+                  }}
                   maxLength={
                     field.type === "date" || field.type === "number"
                       ? undefined
                       : 254
                   }
-                  min={field.type === "number" ? 0 : undefined}
-                  max={field.type === "number" ? 1000 : undefined}
-                  step={field.type === "number" ? "any" : undefined}
+                  min={field.type === "number" ? (field.min ?? 0) : undefined}
+                  max={
+                    field.type === "number" ? (field.max ?? 1000) : undefined
+                  }
+                  step={
+                    field.type === "number" ? (field.step ?? "any") : undefined
+                  }
                 />
               )}
             </label>

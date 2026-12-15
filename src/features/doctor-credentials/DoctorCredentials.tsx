@@ -307,7 +307,7 @@ export function DoctorCredentials({ doctorId }: { doctorId?: string }) {
 
                             target="_blank"
 
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                           >
                             <Download size={16} aria-hidden="true" /> Open{" "}
                             {c.title}

@@ -93,7 +93,7 @@ describe("Google login and first-time onboarding", () => {
       (screen.getByLabelText("Email address") as HTMLInputElement).readOnly,
     ).toBe(true);
     expect(screen.queryByLabelText(/Password/)).toBeNull();
-    change("Area you cover for home visits", "Central");
+    change("City/Town", "Central");
     change("MDCN Folio Number", "MDCN123");
     fireEvent.click(
       screen.getByRole("button", { name: "Continue registration" }),

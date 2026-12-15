@@ -196,6 +196,7 @@ export function Enrolments({
                     <Link
                       className="text-link"
                       to={portalPath("enrolments/" + account.id + "/payments")}
+                      state={{ enrolmentsSearch: params.toString() }}
                     >
                       View payments
                     </Link>

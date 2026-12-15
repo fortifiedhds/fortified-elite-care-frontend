@@ -44,4 +44,10 @@ The sibling API repository contains the server contract and the [checkout and ag
 
 See [medical officer onboarding, documents and revised pricing](team-documents-and-pricing.md) for the current flows and manual test checklist.
 
+See [dashboard PDF previews](pdf-previews.md) for new-tab document viewing and browser download/print controls.
+
 FEC is currently an **internal pilot**, not launched to market. The intended branches are `develop` for pilot and `main` for market production once launch is confirmed. See [pilot names and document review](pilot-name-and-document-review.md).
+
+See [patient payment review and qualification-year correction](patient-payment-review.md) for the read-only admin history, transfer confirmation and numeric-field validation.
+
+See [doctor bank details](doctor-bank-verification.md) for the bank selector, account-name lookup, draft/retry behaviour and server verification.

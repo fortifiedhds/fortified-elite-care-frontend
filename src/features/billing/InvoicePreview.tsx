@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { apiBase } from "../../shared/api/client";
 
@@ -117,9 +117,11 @@ export function InvoicePreview({
           className="button outline"
 
           href={`${apiBase}/billing/invoices/${invoice.id}/pdf`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <Download size={17} aria-hidden="true" />
-          Download {paid ? "receipt" : "invoice"}
+          <ExternalLink size={17} aria-hidden="true" />
+          Open {paid ? "receipt" : "invoice"} PDF
         </a>
       </section>
     </Modal>

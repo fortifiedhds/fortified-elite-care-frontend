@@ -3,13 +3,7 @@ import { DoctorResources } from "../doctor-documents/DoctorResources";
 import { FileCheck2, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {
-  api,
-  apiBase,
-  pathParams,
-  messageFor,
-  readResponse,
-} from "../../shared/api/client";
+import { api, apiBase, readResponse } from "../../shared/api/client";
 import type { Account } from "../../shared/api/client";
 import type { components } from "../../shared/api/schema";
 import { useLoad } from "../care-forms/hooks/useFormResource";
@@ -70,7 +64,6 @@ function SubmittedDocuments({ account }: { account: Account }) {
   const [searchParams] = useSearchParams();
   const [selected, setSelected] = useState<DetailRecord>();
   const [registrationId, setRegistrationId] = useState<string>();
-  const [downloadError, setDownloadError] = useState("");
   const [filter, setFilter] = useState(searchParams.get("type") ?? "ALL");
   const [query, setQuery] = useState(searchParams.get("search") ?? "");
   const [serverQuery, setServerQuery] = useState(
@@ -163,7 +156,6 @@ function SubmittedDocuments({ account }: { account: Account }) {
                 </select>
               </label>
             </div>
-            {downloadError && <p role="alert">{downloadError}</p>}
             {!result.data ? (
               <Loading error={result.error} retry={result.reload} />
             ) : (
@@ -203,7 +195,7 @@ function SubmittedDocuments({ account }: { account: Account }) {
                               className="button outline small"
                               href={apiBase + row.downloadPath}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                             >
                               Open document
                             </a>
@@ -224,25 +216,14 @@ function SubmittedDocuments({ account }: { account: Account }) {
                             View registration
                           </button>
                         ) : row.kind === "DOCTOR_SIGNED_DOCUMENT" ? (
-                          <button
+                          <a
                             className="button outline small"
-                            onClick={async () => {
-                              setDownloadError("");
-                              try {
-                                const file = readResponse(
-                                  await api.GET(
-                                    "/doctor-document-submissions/{id}/download",
-                                    pathParams(row.id),
-                                  ),
-                                );
-                                window.location.assign(file.url);
-                              } catch (error) {
-                                setDownloadError(messageFor(error));
-                              }
-                            }}
+                            href={`${apiBase}/doctor-document-submissions/${row.id}/preview`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                           >
                             Open signed copy
-                          </button>
+                          </a>
                         ) : row.kind === "REGISTRATION" ? (
                           <Link
                             className="button outline small"

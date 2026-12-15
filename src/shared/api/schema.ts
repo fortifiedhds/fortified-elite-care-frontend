@@ -996,6 +996,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/doctors/banks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CredentialsController_banksList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctors/bank-account/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CredentialsController_resolveBank"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/doctors/registration": {
         parameters: {
             query?: never;
@@ -1188,22 +1220,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/patients/{id}/invoices": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["BillingController_quote"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/billing/invoices/{id}/checkout": {
         parameters: {
             query?: never;
@@ -1356,6 +1372,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["DoctorDocumentsController_signed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/doctor-document-submissions/{id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DoctorDocumentsController_previewSigned"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1687,6 +1719,10 @@ export interface components {
             decision: string;
         };
         FormField: {
+            min?: number;
+            max?: number;
+            step?: number;
+            validationMessage?: string;
             required?: boolean;
             dependsOn?: string;
             showWhen?: string[];
@@ -1895,7 +1931,27 @@ export interface components {
             /** @enum {boolean} */
             sent: true;
         };
+        BankOptionView: {
+            name: string;
+            code: string;
+        };
+        BankAccountInput: {
+            bankCode: string;
+            accountNumber: string;
+        };
+        ResolvedAccountView: {
+            bankCode: string;
+            bankName: string;
+            accountNumber: string;
+            accountName: string;
+            /** @enum {string} */
+            mode: "TEST" | "LIVE";
+        };
         DoctorRegistrationView: {
+            bankCode?: string;
+            bankVerifiedAt?: string;
+            /** @enum {string} */
+            bankVerificationMode?: "TEST" | "LIVE";
             recordedName?: string;
             needsNameDetails?: boolean;
             version: string;
@@ -1909,6 +1965,7 @@ export interface components {
             sections: components["schemas"]["FormSection"][];
         };
         DoctorRegistrationInput: {
+            bankCode?: string;
             version: string;
             revision: number;
             submit: boolean;
@@ -2000,6 +2057,11 @@ export interface components {
             coverageEnd?: string | null;
         };
         BillingView: {
+            patient?: {
+                id?: string;
+                name?: string;
+                email?: string;
+            };
             viewerId: string;
             rateCard: {
                 [key: string]: unknown;
@@ -2027,25 +2089,6 @@ export interface components {
             secondPatientConfirmed?: boolean;
             /** @enum {string} */
             package: "Silver" | "Platinum";
-        };
-        AdminInvoiceInput: {
-            /**
-             * @default 1
-             * @enum {number}
-             */
-            interval: 1 | 3 | 6 | 12;
-            /**
-             * @default ONE_ADULT
-             * @enum {string}
-             */
-            coverageMode: "ONE_ADULT" | "TWO_SAME_LOCATION" | "TWO_SEPARATE_LOCATIONS";
-            /** Format: uuid */
-            secondPatientId?: string;
-            secondPatientConfirmed?: boolean;
-            /** @enum {string} */
-            package: "Silver" | "Platinum";
-            /** @description Agreed total in NGN, e.g. 150000.00. Administrator only. */
-            amount?: string;
         };
         CheckoutView: {
             url: string;
@@ -3580,6 +3623,48 @@ export interface operations {
             };
         };
     };
+    CredentialsController_banksList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankOptionView"][];
+                };
+            };
+        };
+    };
+    CredentialsController_resolveBank: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankAccountInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResolvedAccountView"];
+                };
+            };
+        };
+    };
     CredentialsController_registrationForm: {
         parameters: {
             query?: never;
@@ -3890,31 +3975,6 @@ export interface operations {
             };
         };
     };
-    BillingController_quote: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminInvoiceInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InvoiceView"];
-                };
-            };
-        };
-    };
     BillingController_checkout: {
         parameters: {
             query?: never;
@@ -4133,6 +4193,26 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DownloadView"];
                 };
+            };
+        };
+    };
+    DoctorDocumentsController_previewSigned: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Open an authorised, short-lived document preview. */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
