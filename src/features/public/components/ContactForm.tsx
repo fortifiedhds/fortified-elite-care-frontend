@@ -101,7 +101,7 @@ export function ContactForm() {
   return (
     <section className="panel contact-form" id="contact-form" tabIndex={-1}>
       <div className="stack contact-form-intro">
-        <p className="eyebrow">WE’RE LISTENING</p>
+        {/* <p className="eyebrow">WE’RE LISTENING</p> */}
         <h2>Send us a message</h2>
         <p className="muted">
           Tell us how we can help. Fields marked * are required.

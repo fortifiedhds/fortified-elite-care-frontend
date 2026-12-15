@@ -82,7 +82,7 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
           </div>
         </div>
         <section className="wrap section">
-          <div className="section-intro">
+          <div className="section-intro wide">
             {/* <p className="eyebrow">HOW IT WORKS</p> */}
             <h2>From enrolment to your first checkup</h2>
             <p>
@@ -93,7 +93,7 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
         </section>
         <section className="package-section" id="packages">
           <div className="wrap section">
-            <div className="section-intro">
+            <div className="section-intro wide">
               {/* <p className="eyebrow">CARE PACKAGES</p> */}
               <h2>Choose the level of support you need</h2>
               <p>
@@ -101,7 +101,7 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
                 what’s included and request a quote.
               </p>
             </div>
-            <PackageCards mobileStack />
+            <PackageCards mobileStack learnMore />
           </div>
         </section>
         <section className="wrap section faq">

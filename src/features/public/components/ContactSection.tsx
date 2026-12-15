@@ -21,7 +21,7 @@ export function ContactSection() {
     <div className="contact-grid">
       <aside className="panel contact-details">
         <div>
-          <p className="eyebrow">LET’S TALK</p>
+          {/* <p className="eyebrow">LET’S TALK</p> */}
           <h2>
             A little guidance.
             <br />A helpful next step.

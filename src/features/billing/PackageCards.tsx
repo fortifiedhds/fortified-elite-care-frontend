@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import catalog from "./package-pricing.json";
 import { money } from "./money";
@@ -9,8 +9,10 @@ export const packages = catalog.packages.map((plan) => ({
 }));
 export function PackageCards({
   mobileStack = false,
+  learnMore = false,
 }: {
   mobileStack?: boolean;
+  learnMore?: boolean;
 }) {
   return (
     <div className="stack">
@@ -49,7 +51,12 @@ export function PackageCards({
         Monthly, quarterly, six-month and annual payment options are available,
         including plans for two adults at the same or separate locations. Extra
         visits, specialist care, nurses, carers, additional tests and hospital
-        services are charged separately.
+        services are charged separately.{" "}
+        {learnMore && (
+          <Link to="/services" className="text-link">
+            Learn more <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
       </p>
     </div>
   );

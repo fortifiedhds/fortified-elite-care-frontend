@@ -16,6 +16,7 @@ import { Footer, PublicHeader } from "./components/PublicLayout";
 import { publicInfo } from "./content";
 import { ContactSection } from "./components/ContactSection";
 import { DoctorOnboardingJourney } from "./components/DoctorOnboardingJourney";
+import { CarePricing } from "./components/CarePricing";
 
 export function PublicPage({
   page,
@@ -34,7 +35,9 @@ export function PublicPage({
           className={
             art
               ? `sub-hero has-art ${art === "how-it-works" ? "has-frame" : "has-cutout"}`
-              : "sub-hero"
+              : page === "services" || page === "about" || page === "contact"
+                ? "sub-hero wide-copy"
+                : "sub-hero"
           }
         >
           <div className={art ? "wrap sub-hero-grid" : "wrap stack"}>
@@ -74,6 +77,7 @@ export function PublicPage({
                 <h2>What’s included in each package</h2>
               </div>
               <PackageCards mobileStack />
+              <CarePricing />
               <p className="feedback">
                 Routine services don’t replace hospital care. For emergencies,
                 seek immediate medical care.

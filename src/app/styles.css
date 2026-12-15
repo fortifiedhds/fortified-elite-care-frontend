@@ -519,11 +519,130 @@ p {
 .package .text-link {
   margin-top: 10px;
 }
+.care-pricing,
+.additional-care {
+  min-width: 0;
+  margin-top: 32px;
+}
+/* Services page: intro text spans the full content width */
+.sub-hero.wide-copy h1,
+.wide-copy .lede,
+.care-pricing > .section-intro,
+.additional-care > .section-intro,
+.section-intro.wide {
+  max-width: none;
+}
+.pricing-groups {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.pricing-group {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+.pricing-group-heading {
+  display: grid;
+  gap: 6px;
+  padding: 20px 24px;
+}
+.pricing-group-heading h3 {
+  color: var(--dark);
+}
+.pricing-group-heading p {
+  font-size: 0.9rem;
+}
+.pricing-table-scroll {
+  overflow-x: auto;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.pricing-table-scroll:focus-visible {
+  outline-offset: -4px;
+}
+.pricing-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.pricing-table th,
+.pricing-table td {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+.pricing-table thead th {
+  background: var(--tint);
+  color: var(--brand-strong);
+  font-size: 0.9rem;
+}
+.pricing-table th:first-child {
+  text-align: left;
+}
+.pricing-table tbody th {
+  color: var(--dark);
+}
+.pricing-scroll-hint {
+  display: none;
+  font-size: 0.9rem;
+}
+.additional-care-list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+.additional-care-list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 0;
+}
+.additional-care-list > li + li {
+  border-top: 1px solid var(--border);
+}
+.additional-care-list .stack {
+  gap: 6px;
+  min-width: 0;
+}
+.additional-care-list h3 {
+  font-size: 1.1rem;
+}
+@media (max-width: 700px) {
+  .pricing-scroll-hint {
+    display: block;
+  }
+  .pricing-group-heading {
+    padding: 18px;
+  }
+  .pricing-table th,
+  .pricing-table td {
+    padding: 14px 18px;
+  }
+  .additional-care-list {
+    padding: 0 18px;
+  }
+  .additional-care-list > li {
+    gap: 14px;
+  }
+}
 .faq {
   display: grid;
   grid-template-columns: 0.7fr 1fr;
   align-items: start;
   gap: 22px;
+}
+/* The FAQ already pads its bottom edge; don't add the join band's top padding
+   on top of it, or the gap doubles. */
+.faq + .join-section {
+  padding-top: 0;
 }
 details {
   border-top: 1px solid var(--border);
@@ -1846,6 +1965,11 @@ h2 {
 .join-band h2 {
   max-width: 20ch;
 }
+/* Inside a .stack (16px gap) add 16px more so the band sits 32px below the
+   cards, matching the block spacing used on the Services page. */
+.stack > .join-band {
+  margin-top: 32px;
+}
 .join-band p:not(.eyebrow) {
   color: var(--on-dark);
 }
@@ -1855,6 +1979,8 @@ h2 {
 }
 .sub-hero h1 {
   max-width: 22ch;
+  /* One size for every sub-page hero heading */
+  font-size: clamp(2.5rem, 4.4vw, 4.1rem);
 }
 
 /* ---- Sub-page hero artwork (how-it-works, for-families, for-doctors) ---- */
@@ -1871,7 +1997,6 @@ h2 {
 }
 .sub-hero.has-art h1 {
   max-width: 15ch;
-  font-size: clamp(2.5rem, 4.4vw, 4.1rem);
 }
 /* Cut-outs stand on the bottom edge of the band */
 .sub-hero.has-cutout {

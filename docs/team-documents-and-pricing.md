@@ -12,6 +12,10 @@ Both patients see the shared invoice/receipt. Only the payer sees the Paystack/t
 
 The checked-in `src/features/billing/package-pricing.json` mirrors the server's approved catalogue so public pages work without waiting for API access. When rates/features change, update the backend source, run `npm run generate:catalog` in this repo, review the diff and deploy the matching pair. Vercel builds use the checked-in copy and do not require the sibling repository. The server always calculates the final charge. No Paystack secret/public key is added to the frontend; hosted checkout uses the existing API.
 
+The public Services/Compare Packages page shows the full rate card below the two package feature cards: one adult, two adults at the same location, and two adults at separate locations, each with monthly, quarterly, six-month and yearly totals for Silver and Platinum (24 prices). Amounts are NGN totals for the whole selected period; the two-adult amounts cover both adults together. `CarePricing` reads these values from the same checked-in catalogue. Tables retain row/column headings and named keyboard-focusable horizontal scroll regions on small screens.
+
+The following separate section lists all five additional services from the source document: extra doctor visits; specialist/consultant home visits; nurses/carers; additional tests/imaging; and hospital referrals/in-hospital consultation. The document does not supply fixed prices for these services, so the page explains the extra cost and links to Contact for a quote. No invented fee or additional checkout item is introduced. Component tests verify every published rate against the supplied document, coverage/period labels, table accessibility, all five descriptions and the enquiry link.
+
 ## Doctor journey
 
 After verified signup or Google onboarding, My application combines a four-section registration with seven required document kinds. Registration drafts save/resume with optimistic revisions. Verified email is read-only. Typed name plus accuracy confirmation and server timestamp acknowledge the online form; they are not advertised as certified electronic signatures.
