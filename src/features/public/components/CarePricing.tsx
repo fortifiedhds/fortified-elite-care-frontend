@@ -99,7 +99,8 @@ export function CarePricing() {
           {/* <p className="eyebrow">ADDITIONAL CARE</p> */}
           <h2 id="additional-care-title">Other services we can arrange</h2>
           <p className="muted">
-            These services are arranged at an extra cost. Contact our care team to discuss your needs, availability and a quote.
+            These services are arranged at an extra cost. Contact our care team
+            to discuss your needs, availability and a quote.
           </p>
         </div>
         <ul
