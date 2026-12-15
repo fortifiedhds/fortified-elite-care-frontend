@@ -373,7 +373,7 @@ describe("sign-in and enrolment", () => {
       ["Surname (last name)", "Doctor"],
       ["Email address", doctor.email],
       ["Password", "synthetic passphrase"],
-      ["Area you cover for home visits", "Central"],
+      ["City/Town", "Central"],
       ["MDCN Folio Number", "MDCN123"],
     ])
       fireEvent.change(

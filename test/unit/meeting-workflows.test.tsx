@@ -356,14 +356,16 @@ describe("meeting requirements", () => {
     });
     view(<Billing />);
     const unpaid = await screen.findByRole("link", {
-      name: "Download invoice",
+      name: "Open invoice PDF",
     });
     expect(unpaid.getAttribute("href")).toBe(
       apiBase + "/billing/invoices/invoice/pdf",
     );
+    expect(unpaid.getAttribute("target")).toBe("_blank");
+    expect(unpaid.getAttribute("rel")).toBe("noopener noreferrer");
     expect(
       screen
-        .getByRole("link", { name: "Download receipt" })
+        .getByRole("link", { name: "Open receipt PDF" })
         .getAttribute("href"),
     ).toBe(apiBase + "/billing/invoices/paid-invoice/pdf");
     expect(document.querySelector("script")).toBeNull();
@@ -459,12 +461,20 @@ describe("meeting requirements", () => {
     await screen.findByRole("heading", { name: "FEC Doctor Agreement" });
     expect(screen.getAllByLabelText("Signed copy")).toHaveLength(1);
     const downloads = screen.getAllByRole("link", {
-      name: "Download document",
+      name: "Open document",
     });
     expect(downloads.map((link) => link.getAttribute("href"))).toEqual([
       apiBase + "/doctor-documents/agreement/download",
       apiBase + "/doctor-documents/welcome/download",
     ]);
+    expect(
+      downloads.every((link) => link.getAttribute("target") === "_blank"),
+    ).toBe(true);
+    expect(
+      downloads.every(
+        (link) => link.getAttribute("rel") === "noopener noreferrer",
+      ),
+    ).toBe(true);
     expect(
       screen.getByText("For your reference", { exact: false }),
     ).toBeTruthy();

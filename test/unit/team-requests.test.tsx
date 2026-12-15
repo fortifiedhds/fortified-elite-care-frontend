@@ -12,7 +12,7 @@ it("requires lookup and explicit second-patient confirmation before issuing the 
     "/billing/patients/lookup": ok({ id: "second", name: "Ada Okafor" }),
   });
   const issue = vi.fn(async () => {});
-  view(<PackageSelection disabled={false} admin={false} issue={issue} />);
+  view(<PackageSelection disabled={false} issue={issue} />);
   fireEvent.change(screen.getByLabelText("Payment period"), {
     target: { value: "3" },
   });
@@ -46,7 +46,7 @@ it("requires lookup and explicit second-patient confirmation before issuing the 
 });
 it("removes the second patient when switching back to one adult", async () => {
   const issue = vi.fn(async () => {});
-  view(<PackageSelection disabled={false} admin={false} issue={issue} />);
+  view(<PackageSelection disabled={false} issue={issue} />);
   fireEvent.change(screen.getByLabelText("Who is this payment for?"), {
     target: { value: "TWO_SEPARATE_LOCATIONS" },
   });
@@ -70,7 +70,7 @@ it("shows lookup errors without enabling joint payment", async () => {
       response: new Response(null, { status: 404 }),
     },
   });
-  view(<PackageSelection disabled={false} admin={false} issue={vi.fn()} />);
+  view(<PackageSelection disabled={false} issue={vi.fn()} />);
   fireEvent.change(screen.getByLabelText("Who is this payment for?"), {
     target: { value: "TWO_SAME_LOCATION" },
   });
@@ -115,12 +115,43 @@ const registration = {
       description: "Enter bank details",
       fields: [
         { id: "bank-name", label: "Bank name", type: "text", required: true },
+        {
+          id: "account-number",
+          label: "Account number",
+          type: "text",
+          required: true,
+        },
+        {
+          id: "account-name",
+          label: "Account name",
+          type: "text",
+          required: true,
+        },
+        {
+          id: "confirmation",
+          label: "Confirmation",
+          type: "checks",
+          required: true,
+          options: ["My bank details are accurate"],
+        },
       ],
     },
   ],
 };
 it("saves separate name fields and submits registration without repeating the applicant name", async () => {
-  reply("GET", { "/doctors/registration": ok(registration) });
+  reply("GET", {
+    "/doctors/registration": ok(registration),
+    "/doctors/banks": ok([{ code: "058", name: "Test bank" }]),
+  });
+  reply("POST", {
+    "/doctors/bank-account/resolve": ok({
+      bankCode: "058",
+      bankName: "Test bank",
+      accountNumber: "0123456789",
+      accountName: "ADA AKERELE",
+      mode: "TEST",
+    }),
+  });
   reply("PATCH", {
     "/doctors/registration": ok({ ...registration, revision: 3 }),
   });
@@ -146,9 +177,15 @@ it("saves separate name fields and submits registration without repeating the ap
     },
   });
   fireEvent.click(screen.getByRole("button", { name: "Next section" }));
+  await screen.findByRole("option", { name: "Test bank" });
   fireEvent.change(screen.getByLabelText("Bank name"), {
-    target: { value: "Test bank" },
+    target: { value: "058" },
   });
+  fireEvent.change(screen.getByLabelText("Account number"), {
+    target: { value: "0123456789" },
+  });
+  await screen.findByDisplayValue("ADA AKERELE");
+  fireEvent.click(screen.getByLabelText("My bank details are accurate"));
   fireEvent.click(screen.getByRole("button", { name: "Submit registration" }));
   await waitFor(() =>
     expect(api.PATCH).toHaveBeenLastCalledWith("/doctors/registration", {
@@ -156,10 +193,14 @@ it("saves separate name fields and submits registration without repeating the ap
         version: "v1",
         revision: 3,
         submit: true,
+        bankCode: "058",
         answers: {
           "first-name": "Ada",
           surname: "Akerele",
           "bank-name": "Test bank",
+          "account-number": "0123456789",
+          "account-name": "ADA AKERELE",
+          confirmation: ["My bank details are accurate"],
         },
       },
     }),
@@ -241,7 +282,7 @@ it("tells doctors to upload only the signed acknowledgement page and offers the 
   ).toBeTruthy();
   expect(
     screen
-      .getByRole("link", { name: /Download your welcome pack/ })
+      .getByRole("link", { name: /View your welcome pack/ })
       .getAttribute("href"),
   ).toBe(apiBase + "/resources/medical-officer-welcome");
   expect(

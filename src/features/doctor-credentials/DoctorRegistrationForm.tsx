@@ -5,6 +5,7 @@ import { ErrorMessage } from "../../shared/ui/Feedback";
 import { Fields, Loading, Summary } from "../care-forms/components/FormFields";
 import { useLoad } from "../care-forms/hooks/useFormResource";
 import type { Answers } from "../care-forms/types";
+import { BankAccountFields } from "./BankAccountFields";
 
 type Registration = components["schemas"]["DoctorRegistrationView"];
 export function DoctorRegistrationForm({
@@ -30,6 +31,13 @@ export function DoctorRegistrationForm({
   );
   const [data, setData] = useState<Registration>();
   const [answers, setAnswers] = useState<Answers>({});
+  const [bankCode, setBankCode] = useState("");
+  const [bankVerified, setBankVerified] = useState(false);
+  const update = useCallback(
+    (id: string, value: string | string[]) =>
+      setAnswers((old) => ({ ...old, [id]: value })),
+    [],
+  );
   const [step, setStep] = useState(0),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -38,11 +46,13 @@ export function DoctorRegistrationForm({
     if (resource.data) {
       setData(resource.data);
       setAnswers(resource.data.answers as Answers);
+      setBankCode(resource.data.bankCode ?? "");
     }
   }, [resource.data]);
   if (!data) return <Loading error={resource.error} retry={resource.reload} />;
   const readonly = Boolean(doctorId || data.submittedAt),
     section = data.sections[step];
+  const bankSection = section.fields.some((field) => field.id === "bank-name");
   async function save(submit: boolean) {
     if (!data) return;
     setBusy(true);
@@ -56,6 +66,7 @@ export function DoctorRegistrationForm({
             revision: data.revision,
             submit,
             answers,
+            ...(bankCode ? { bankCode } : {}),
           },
         }),
       );
@@ -104,7 +115,7 @@ export function DoctorRegistrationForm({
       {data.submittedAt && (
         <p className="feedback success">
           Submitted {new Date(data.submittedAt).toLocaleDateString("en-NG")}.
-          Contact the care team if a correction is needed.
+          {!doctorId && " Contact the care team if a correction is needed."}
         </p>
       )}
       {!doctorId && data.submittedAt && data.needsNameDetails && (
@@ -138,12 +149,29 @@ export function DoctorRegistrationForm({
           </p>
           <h3>{section.title}</h3>
           <p className="muted">{section.description}</p>
+          {bankSection && (
+            <BankAccountFields
+              answers={answers}
+              bankCode={bankCode}
+              onBankCode={setBankCode}
+              update={update}
+              onVerified={setBankVerified}
+              disabled={busy}
+            />
+          )}
           <Fields
-            fields={section.fields}
-            answers={answers}
-            update={(id, value) =>
-              setAnswers((old) => ({ ...old, [id]: value }))
+            fields={
+              bankSection
+                ? section.fields.filter(
+                    (field) =>
+                      !["bank-name", "account-name", "account-number"].includes(
+                        field.id,
+                      ),
+                  )
+                : section.fields
             }
+            answers={answers}
+            update={update}
             disabled={busy}
           />
           <div className="actions">
@@ -165,7 +193,10 @@ export function DoctorRegistrationForm({
             >
               Save registration draft
             </button>
-            <button className="button primary" disabled={busy}>
+            <button
+              className="button primary"
+              disabled={busy || (bankSection && !bankVerified)}
+            >
               {busy
                 ? "Saving…"
                 : step < data.sections.length - 1

@@ -220,7 +220,7 @@ describe("verification recovery", () => {
       ["Surname (last name)", "Doctor"],
       ["Email address", "doctor@example.test"],
       ["Password", "synthetic passphrase"],
-      ["Area you cover for home visits", "Central"],
+      ["City/Town", "Central"],
       ["MDCN Folio Number", "MDCN123"],
     ])
       fireEvent.change(

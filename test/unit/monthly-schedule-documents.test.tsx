@@ -139,9 +139,14 @@ describe("care records instead of personal file storage", () => {
     ).toBe("/portal/assigned");
     expect(
       screen
-        .getByRole("link", { name: "Download your welcome pack (PDF)" })
+        .getByRole("link", { name: "View your welcome pack (PDF)" })
         .getAttribute("href"),
     ).toBe(apiBase + "/resources/medical-officer-welcome");
+    const welcomeLink = screen.getByRole("link", {
+      name: "View your welcome pack (PDF)",
+    });
+    expect(welcomeLink.getAttribute("target")).toBe("_blank");
+    expect(welcomeLink.getAttribute("rel")).toBe("noopener noreferrer");
     expect(
       screen.queryByRole("button", { name: "Upload document" }),
     ).toBeNull();
@@ -149,7 +154,7 @@ describe("care records instead of personal file storage", () => {
   it("keeps restricted clinical resources unavailable before doctor approval", () => {
     view(<CareDocuments account={pending(doctor)} />);
     expect(
-      screen.queryByRole("link", { name: "Download your welcome pack (PDF)" }),
+      screen.queryByRole("link", { name: "View your welcome pack (PDF)" }),
     ).toBeNull();
     expect(
       screen.queryByRole("link", {

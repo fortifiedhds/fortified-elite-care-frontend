@@ -3,7 +3,7 @@ import { PackageSelection } from "./PackageSelection";
 import {
   ArrowRight,
   CreditCard,
-  Download,
+  ExternalLink,
   Landmark,
   Receipt,
 } from "lucide-react";
@@ -31,6 +31,8 @@ import { Loading } from "../care-forms/components/FormFields";
 import { useLoad } from "../care-forms/hooks/useFormResource";
 
 import { PackageCards } from "./PackageCards";
+import { PaymentOptionsComparison } from "./PaymentOptionsComparison";
+import { PatientPayments } from "./PatientPayments";
 
 import { money } from "./money";
 
@@ -43,20 +45,19 @@ import "./billing.css";
 export type Invoice = components["schemas"]["InvoiceView"];
 
 export function Billing({ patientId }: { patientId?: string }) {
+  return patientId ? (
+    <PatientPayments patientId={patientId} />
+  ) : (
+    <PatientBilling />
+  );
+}
+
+function PatientBilling() {
   const resource = useLoad(
     useCallback(
-      async (signal) =>
-        readResponse(
-          patientId
-            ? await api.GET("/admin/patients/{id}/billing", {
-                ...pathParams(patientId),
+      async (signal) => readResponse(await api.GET("/billing", { signal })),
 
-                signal,
-              })
-            : await api.GET("/billing", { signal }),
-        ),
-
-      [patientId],
+      [],
     ),
   );
 
@@ -94,8 +95,6 @@ export function Billing({ patientId }: { patientId?: string }) {
 
   if (!data) return <Loading error={resource.error} retry={resource.reload} />;
 
-  const admin = Boolean(patientId);
-
   const selected = data.invoices.find((invoice) => invoice.id === selectedId);
 
   return (
@@ -105,9 +104,7 @@ export function Billing({ patientId }: { patientId?: string }) {
           <div>
             <p className="eyebrow">A stronger everyday</p>
 
-            <h2>
-              {admin ? "Patient payments" : "Your care, your payment options"}
-            </h2>
+            <h2>Your care, your payment options</h2>
           </div>
 
           <Receipt aria-hidden="true" />
@@ -127,11 +124,9 @@ export function Billing({ patientId }: { patientId?: string }) {
         {!data.registrationComplete && (
           <p className="feedback">
             Complete the six enrolment steps before payment.{" "}
-            {!admin && (
-              <Link to="/portal/registration">
-                Continue enrolment <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            )}
+            <Link to="/portal/registration">
+              Continue enrolment <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </p>
         )}
 
@@ -145,17 +140,11 @@ export function Billing({ patientId }: { patientId?: string }) {
 
         <PackageSelection
           disabled={busy || !data.registrationComplete}
-          admin={admin}
           issue={(input) =>
             act(
               async () =>
                 readResponse(
-                  admin
-                    ? await api.POST("/admin/patients/{id}/invoices", {
-                        ...pathParams(patientId!),
-                        body: input,
-                      })
-                    : await api.POST("/billing/invoices", { body: input }),
+                  await api.POST("/billing/invoices", { body: input }),
                 ),
               "Your invoice is ready below.",
             )
@@ -220,7 +209,7 @@ export function Billing({ patientId }: { patientId?: string }) {
                 </p>
               )}
 
-              {!admin && data.viewerId && invoice.userId !== data.viewerId && (
+              {data.viewerId && invoice.userId !== data.viewerId && (
                 <p className="muted">
                   This joint invoice is managed by the patient who arranged the
                   payment. Your care coverage and receipt are available here.
@@ -241,15 +230,16 @@ export function Billing({ patientId }: { patientId?: string }) {
                   className="button outline small"
 
                   href={`${apiBase}/billing/invoices/${invoice.id}/pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <Download size={16} aria-hidden="true" />
-                  Download {invoice.status === "PAID" ? "receipt" : "invoice"}
+                  <ExternalLink size={16} aria-hidden="true" />
+                  Open {invoice.status === "PAID" ? "receipt" : "invoice"} PDF
                 </a>
               </div>
 
               {invoice.status === "DUE" &&
                 new Date(invoice.dueAt) <= new Date() &&
-                !admin &&
                 (!data.viewerId || invoice.userId === data.viewerId) && (
                   <div className="payment-options">
                     <div className="payment-option stack">
@@ -372,66 +362,10 @@ export function Billing({ patientId }: { patientId?: string }) {
                 )}
 
               {invoice.status === "TRANSFER_PENDING" && (
-                <div className="stack">
-                  <p>
-                    {admin
-                      ? `Transfer details: ${invoice.transferNote ?? "Not supplied"}`
-                      : "Thank you. Our team is checking your transfer. We’ll email your receipt once it is confirmed."}
-                  </p>
-
-                  {admin && (
-                    <form
-                      className="stack"
-
-                      onSubmit={(event) => {
-                        event.preventDefault();
-
-                        const note = String(
-                          new FormData(event.currentTarget).get("note"),
-                        );
-
-                        void act(
-                          async () =>
-                            readResponse(
-                              await api.POST(
-                                "/admin/invoices/{id}/confirm-transfer",
-
-                                { ...pathParams(invoice.id), body: { note } },
-                              ),
-                            ),
-
-                          "Transfer confirmed. The patient’s receipt has been queued for email.",
-                        );
-                      }}
-                    >
-                      <label>
-                        Reconciliation reference
-                        <input
-                          name="note"
-
-                          required
-
-                          minLength={5}
-
-                          maxLength={200}
-
-                          placeholder="Reference checked against the bank statement"
-
-                          disabled={busy}
-                        />
-                      </label>
-
-                      <label className="form-choice">
-                        <input type="checkbox" required disabled={busy} />I have
-                        confirmed the full amount in FEC’s bank account.
-                      </label>
-
-                      <button className="button primary" disabled={busy}>
-                        Confirm received payment
-                      </button>
-                    </form>
-                  )}
-                </div>
+                <p className="feedback">
+                  Thank you. Our team is checking your transfer. We’ll email
+                  your receipt once it is confirmed.
+                </p>
               )}
             </article>
           ))
@@ -450,7 +384,8 @@ export function Billing({ patientId }: { patientId?: string }) {
         />
       )}
 
-      {!admin && <PackageCards />}
+      <PackageCards />
+      <PaymentOptionsComparison />
     </div>
   );
 }

@@ -273,9 +273,7 @@ export function Register({
                   </label>
                 )}
                 <label>
-                  {role === "doctor"
-                    ? "Area you cover for home visits"
-                    : "Area where you live"}
+                  {role === "doctor" ? "City/Town" : "Area where you live"}
                   <input
                     value={details.area}
                     onChange={(event) => update("area", event.target.value)}

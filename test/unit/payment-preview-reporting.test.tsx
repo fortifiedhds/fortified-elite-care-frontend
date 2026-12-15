@@ -118,9 +118,14 @@ it("shows the paid receipt, preserves PDF downloading and dismisses via Escape c
   expect(within(modal).getByText("FEC-RCT-PAID")).toBeTruthy();
   expect(
     within(modal)
-      .getByRole("link", { name: "Download receipt" })
+      .getByRole("link", { name: "Open receipt PDF" })
       .getAttribute("href"),
   ).toBe(apiBase + "/billing/invoices/renewal/pdf");
+  expect(
+    within(modal)
+      .getByRole("link", { name: "Open receipt PDF" })
+      .getAttribute("target"),
+  ).toBe("_blank");
   fireEvent.click(
     within(modal).getByRole("heading", { name: "Gold · 1-month care" }),
   );

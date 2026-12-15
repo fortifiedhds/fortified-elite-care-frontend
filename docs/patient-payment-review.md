@@ -1,0 +1,11 @@
+# Administrator patient payment review
+
+`Billing` now delegates admin patient routes to `PatientPayments`; the patient's self-service checkout stays in a separate component. The admin screen reads `/admin/patients/:id/billing` and displays patient name/email, existing package/amount, payment and coverage periods, status, payment method, invoice number and paid receipt details. View opens the read-only invoice/receipt modal; Open PDF uses the protected preview in a new tab. Back to enrolments preserves the list's search/filter/page state.
+
+No package selector, amount override, invoice creation, second-patient lookup, Paystack checkout or transfer declaration appears in the admin view. Empty history stays empty rather than showing a default Silver selection. The package-selection component itself no longer accepts an admin/amount override mode. Patient checkout and the detailed rate comparison remain available in the patient's own Payments page.
+
+The agreed exception is Review bank transfer for `TRANSFER_PENDING` records. Its disclosure shows the patient's transfer note, the existing invoice total and a reconciliation-reference input. The operator confirms the full amount against FEC's bank statement. Only `/admin/invoices/:id/confirm-transfer` is submitted, with the invoice ID and note. Successful confirmation reloads the history and removes the pending action; failed confirmation preserves the pending record and shows a safe error. Plan/price/period are never sent by this action.
+
+Tests cover all read-only controls, empty history, receipt/PDF links, no automatic writes, successful confirmation payload and failed confirmation. See the backend's [permissions and route changes](../../fortified-elite-care-backend/docs/patient-payment-review.md). No migration or environment change is needed.
+
+The same round fixes the doctor's Year obtained field. Numeric controls now consume field-specific `min`, `max`, `step` and validation-message metadata. The doctor API supplies 1900 through the current UTC year, with whole-year increments; valid modern years no longer inherit a maximum of 1000. A corrected entry clears an earlier validation error. Other clinical numbers keep their existing defaults. Component tests exercise the actual registration wizard and browser validity checks.

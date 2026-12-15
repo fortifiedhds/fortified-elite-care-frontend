@@ -6,12 +6,10 @@ import { money } from "./money";
 type Input = components["schemas"]["InvoiceInput"];
 export function PackageSelection({
   disabled,
-  admin,
   issue,
 }: {
   disabled: boolean;
-  admin: boolean;
-  issue: (input: Input & { amount?: string }) => Promise<unknown>;
+  issue: (input: Input) => Promise<unknown>;
 }) {
   const [plan, setPlan] = useState<Input["package"]>("Silver"),
     [months, setMonths] = useState<NonNullable<Input["interval"]>>(1),
@@ -30,9 +28,6 @@ export function PackageSelection({
       className="stack"
       onSubmit={(event) => {
         event.preventDefault();
-        const amount = String(
-          new FormData(event.currentTarget).get("amount") ?? "",
-        );
         void issue({
           package: plan,
           interval: months,
@@ -40,7 +35,6 @@ export function PackageSelection({
           ...(pair && person
             ? { secondPatientId: person.id, secondPatientConfirmed: confirmed }
             : {}),
-          ...(amount ? { amount } : {}),
         });
       }}
     >
@@ -168,25 +162,11 @@ export function PackageSelection({
         calendar date after this period; shorter months use their last day.
         Payments do not automatically debit your card.
       </p>
-      {admin && (
-        <label>
-          Agreed total for this period (NGN)
-          <input
-            name="amount"
-            type="number"
-            min="1"
-            max="20000000"
-            step="0.01"
-            disabled={disabled}
-            placeholder="Leave blank for approved rate"
-          />
-        </label>
-      )}
       <button
         className="button primary"
         disabled={disabled || (pair && (!person || !confirmed))}
       >
-        {admin ? "Issue invoice" : "Continue to payment"}
+        Continue to payment
       </button>
     </form>
   );

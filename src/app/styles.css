@@ -519,6 +519,10 @@ p {
 .package .text-link {
   margin-top: 10px;
 }
+.package-rates {
+  display: grid;
+  gap: 4px;
+}
 .care-pricing,
 .additional-care {
   min-width: 0;

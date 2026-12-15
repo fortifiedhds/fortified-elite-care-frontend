@@ -112,7 +112,7 @@ it("keeps the source manual available before signing without showing technical v
   });
   view(<DoctorResources />);
   expect(
-    await screen.findByRole("link", { name: "Download document" }),
+    await screen.findByRole("link", { name: "Open document" }),
   ).toBeTruthy();
   expect(screen.getByLabelText("Signed acknowledgement page")).toBeTruthy();
   expect(screen.queryByText(/version 2/i)).toBeNull();
@@ -147,9 +147,14 @@ it("shows signed returns in Documents only after a doctor submits one and suppor
   );
   get.mockResolvedValue(ok([row]));
   fireEvent.click(screen.getByRole("button", { name: "Refresh records" }));
-  expect(
-    await screen.findByRole("button", { name: "Open signed copy" }),
-  ).toBeTruthy();
+  const signedLink = await screen.findByRole("link", {
+    name: "Open signed copy",
+  });
+  expect(signedLink.getAttribute("href")).toMatch(
+    /\/doctor-document-submissions\/signed\/preview$/,
+  );
+  expect(signedLink.getAttribute("target")).toBe("_blank");
+  expect(signedLink.getAttribute("rel")).toBe("noopener noreferrer");
   expect(screen.queryByText("Version 2")).toBeNull();
 });
 it("does not guess name parts from a Google display name when provider name parts are absent", () => {

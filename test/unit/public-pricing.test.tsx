@@ -1,10 +1,11 @@
 import { screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { PublicPage } from "../../src/features/public/PublicPage";
+import { PaymentOptionsComparison } from "../../src/features/billing/PaymentOptionsComparison";
 import { view } from "../fixtures";
 
-it("publishes all 24 approved prices with their payment periods and adult coverage", () => {
-  view(<PublicPage page="services" signedIn={false} />, "/services");
+it("publishes all 24 approved prices with their payment periods and adult coverage on the patient payments view", () => {
+  view(<PaymentOptionsComparison />, "/portal/payments");
   const rates = [
     {
       coverage: "One adult",
@@ -76,4 +77,9 @@ it("lists all five additional services separately with a quote enquiry instead o
       .getByRole("link", { name: "Ask about additional care" })
       .getAttribute("href"),
   ).toBe("/contact");
+  expect(screen.queryAllByRole("table")).toHaveLength(0);
+  expect(screen.getByText(/₦85,000\.00 \/ month/)).toBeTruthy();
+  expect(screen.getByText(/₦816,000\.00 \/ year/)).toBeTruthy();
+  expect(screen.getByText(/₦130,000\.00 \/ month/)).toBeTruthy();
+  expect(screen.getByText(/₦1,248,000\.00 \/ year/)).toBeTruthy();
 });

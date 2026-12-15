@@ -1,4 +1,4 @@
-import { Download, FileCheck2 } from "lucide-react";
+import { ExternalLink, FileCheck2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import {
   api,
@@ -62,7 +62,7 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
       <p>
         {admin
           ? "Original documents provided by FEC for doctors to read or sign. Signed copies returned by doctors appear in Submitted records."
-          : "Download the documents provided by FEC. For the practice manual, print and sign the final acknowledgement page, then upload that signed page below. Required signed documents must be submitted before you can accept visits."}
+          : "Open the documents below to read, download and sign them. Required signed documents must be submitted before you can accept visits."}
       </p>
       <ErrorMessage>{error || templates.error}</ErrorMessage>
       {notice && (
@@ -74,8 +74,10 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
         <a
           className="button outline small"
           href={apiBase + "/resources/medical-officer-welcome"}
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          Download your welcome pack (PDF)
+          View your welcome pack (PDF)
         </a>
       )}
       {templates.data?.map((template) => (
@@ -91,9 +93,11 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
           <a
             className="button outline small"
             href={`${apiBase}/doctor-documents/${template.id}/download`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <Download size={17} aria-hidden="true" />
-            Download document
+            <ExternalLink size={17} aria-hidden="true" />
+            Open document
           </a>
           {!admin &&
             template.requiresSignature &&
@@ -126,6 +130,10 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
                     disabled={busy}
                   />
                 </label>
+                <p className="muted">
+                  You can upload the full signed document or just the signed
+                  page.
+                </p>
                 <label className="form-choice">
                   <input type="checkbox" required disabled={busy} />
                   This is my signed copy of the document provided above.
