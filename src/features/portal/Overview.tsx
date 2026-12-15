@@ -76,7 +76,7 @@ export function Overview({ data }: { data: Dashboard }) {
         <p>
           {data.account.reviewStatus === "PENDING"
             ? role === "DOCTOR" && !data.credentialsSubmitted
-              ? "Upload both medical certificates to complete your application."
+              ? "Complete your registration and required supporting documents."
               : "Your enrolment is awaiting care team review."
             : role === "ADMIN"
               ? "Review enrolments, coordinate home visits, and manage exceptions."
@@ -102,11 +102,21 @@ export function Overview({ data }: { data: Dashboard }) {
         !data.credentialsSubmitted && (
           <Panel
             title="Complete your doctor application"
-            detail="Your university medical certificate and MDCN Certificate of Registration are required."
+            detail="Complete your medical officer registration and upload all required supporting documents."
           >
             <TextLink to={portalPath("credentials")}>
-              Upload your certificates
+              Complete registration
             </TextLink>
+          </Panel>
+        )}
+      {role === "DOCTOR" &&
+        data.account.reviewStatus === "APPROVED" &&
+        data.doctorDocumentsComplete === false && (
+          <Panel
+            title="Sign your manual acknowledgement"
+            detail="Read the practice manual and upload its signed acknowledgement page before accepting visits."
+          >
+            <TextLink to={portalPath("documents")}>Open Documents</TextLink>
           </Panel>
         )}
       {nextVisit && (

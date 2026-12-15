@@ -428,29 +428,29 @@ describe("care permissions, consultation and official review", () => {
     await user.type(screen.getByLabelText("Client number"), "FEC-100");
     await user.selectOptions(
       screen.getByLabelText("Requested package"),
-      "Gold",
+      "Platinum",
     );
     await user.click(screen.getByRole("button", { name: "Save review" }));
     expect(patch).toHaveBeenCalledWith("/admin/registrations/{id}", {
       params: { path: { id: patient.id } },
-      body: { clientNumber: "FEC-100", requestedPackage: "Gold" },
+      body: { clientNumber: "FEC-100", requestedPackage: "Platinum" },
     });
     expect(await screen.findByText("Review recorded.")).toBeTruthy();
   });
 });
 
 describe("quote and agreement pages", () => {
-  it("shows monthly packages while prices remain unavailable and does not attempt checkout", async () => {
+  it("shows the two approved packages and enables invoice creation after enrolment", async () => {
     reply("GET", {
       "/billing": ok({
-        prices: ["Silver", "Gold", "Platinum"].map((name) => ({
-          name,
-          currency: "NGN",
-        })),
+        prices: [
+          { name: "Silver", amount: 8500000, currency: "NGN" },
+          { name: "Platinum", amount: 13000000, currency: "NGN" },
+        ],
         bank: {
-          bankName: "Bank details coming soon",
-          accountName: "To be provided",
-          accountNumber: "Not yet available",
+          bankName: "Coming soon",
+          accountName: "FEC",
+          accountNumber: "Unavailable",
         },
         bankReady: false,
         paystackReady: false,
@@ -459,18 +459,16 @@ describe("quote and agreement pages", () => {
       }),
     });
     view(<Billing />);
-    for (const name of ["Silver", "Gold", "Platinum"])
-      expect(await screen.findByRole("heading", { name })).toBeTruthy();
-    expect(
-      screen.getByText(/Monthly billing renews on the same calendar date/),
-    ).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Silver" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Platinum" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Gold" })).toBeNull();
     expect(
       (
         screen.getByRole("button", {
           name: "Continue to payment",
         }) as HTMLButtonElement
       ).disabled,
-    ).toBe(true);
+    ).toBe(false);
     expect(api.POST).not.toHaveBeenCalled();
   });
 

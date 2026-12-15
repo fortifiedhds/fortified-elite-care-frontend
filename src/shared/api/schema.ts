@@ -52,6 +52,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AuthController_sessionDevices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/sessions/revoke": {
         parameters: {
             query?: never;
@@ -909,7 +925,7 @@ export interface paths {
         };
         get: operations["FilesController_fileList"];
         put?: never;
-        post: operations["FilesController_upload"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -980,6 +996,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/doctors/registration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CredentialsController_registrationForm"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["CredentialsController_saveRegistration"];
+        trace?: never;
+    };
+    "/doctors/registration/name": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["CredentialsController_confirmName"];
+        trace?: never;
+    };
+    "/admin/doctors/{id}/registration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CredentialsController_reviewRegistration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/doctors/credentials": {
         parameters: {
             query?: never;
@@ -1038,6 +1102,22 @@ export interface paths {
         get: operations["CredentialsController_downloadAdminDoctorCertificate"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/billing/patients/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BillingController_lookup"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1220,22 +1300,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/doctor-documents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["DoctorDocumentsController_publish"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/doctor-documents/{id}/download": {
         parameters: {
             query?: never;
@@ -1347,6 +1411,9 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+            firstName?: string | null;
+            lastName?: string | null;
+            otherNames?: string | null;
             email: string;
             role: components["schemas"]["Role"];
             reviewStatus: components["schemas"]["ReviewStatus"];
@@ -1392,6 +1459,8 @@ export interface components {
             read: boolean;
         };
         DashboardView: {
+            doctorDocumentsComplete?: boolean;
+            doctorRegistrationSubmitted?: boolean;
             adminMetrics?: components["schemas"]["AdminDashboardMetrics"];
             eligibleDoctors?: components["schemas"]["AccountReview"][];
             preferredWeek?: number;
@@ -1410,6 +1479,12 @@ export interface components {
         CsrfView: {
             token: string;
         };
+        SessionDeviceView: {
+            device: string;
+            current: boolean;
+            /** Format: date-time */
+            signedInAt?: string;
+        };
         /** @enum {string} */
         ChallengePurpose: "PASSWORD_RESET" | "SESSION_REVOKE" | "SIGNUP" | "VERIFY_EMAIL" | "GOOGLE_LINK" | "GOOGLE_EMAIL" | "PASSWORD_CHANGE" | "ADMIN_CHANGE" | "ADMIN_LOGIN";
         ChallengeView: {
@@ -1427,7 +1502,9 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
-            name: string;
+            firstName: string;
+            lastName: string;
+            otherNames?: string;
             /** @example Ibadan North */
             area: string;
             /**
@@ -1455,7 +1532,9 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
-            name: string;
+            firstName: string;
+            lastName: string;
+            otherNames?: string;
             /** @example Ibadan North */
             area: string;
             /** @description MDCN Folio Number */
@@ -1481,11 +1560,15 @@ export interface components {
             currentPassword?: string;
         };
         GoogleProfileView: {
+            firstName?: string | null;
+            lastName?: string | null;
             name: string;
             email: string;
         };
         GooglePatientInput: {
-            name: string;
+            firstName: string;
+            lastName: string;
+            otherNames?: string;
             /** @example Ibadan North */
             area: string;
             /**
@@ -1505,7 +1588,9 @@ export interface components {
             emergencyContact: boolean;
         };
         GoogleDoctorInput: {
-            name: string;
+            firstName: string;
+            lastName: string;
+            otherNames?: string;
             /** @example Ibadan North */
             area: string;
             /** @description MDCN Folio Number */
@@ -1698,7 +1783,7 @@ export interface components {
         RegistrationInput: {
             clientNumber: string;
             /** @enum {string} */
-            requestedPackage?: "Silver" | "Gold" | "Platinum";
+            requestedPackage?: "Silver" | "Platinum";
         };
         AdminFormInput: {
             version: string;
@@ -1751,13 +1836,18 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION";
+            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT";
             title: string;
             personName: string;
+            personEmail?: string;
             /** @enum {string} */
             personRole: "PATIENT" | "DOCTOR";
             /** Format: uuid */
-            patientId: string;
+            patientId?: string;
+            /** Format: uuid */
+            doctorId?: string;
+            downloadPath?: string;
+            filename?: string;
             /** Format: date-time */
             recordedAt: string;
             version: string;
@@ -1767,13 +1857,18 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION";
+            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT";
             title: string;
             personName: string;
+            personEmail?: string;
             /** @enum {string} */
             personRole: "PATIENT" | "DOCTOR";
             /** Format: uuid */
-            patientId: string;
+            patientId?: string;
+            /** Format: uuid */
+            doctorId?: string;
+            downloadPath?: string;
+            filename?: string;
             /** Format: date-time */
             recordedAt: string;
             version: string;
@@ -1800,8 +1895,41 @@ export interface components {
             /** @enum {boolean} */
             sent: true;
         };
+        DoctorRegistrationView: {
+            recordedName?: string;
+            needsNameDetails?: boolean;
+            version: string;
+            revision: number;
+            answers: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            submittedAt?: string | null;
+            email: string;
+            sections: components["schemas"]["FormSection"][];
+        };
+        DoctorRegistrationInput: {
+            version: string;
+            revision: number;
+            submit: boolean;
+            answers: {
+                [key: string]: unknown;
+            };
+        };
+        DoctorNameInput: {
+            firstName: string;
+            lastName: string;
+            otherNames?: string;
+            revision: number;
+        };
         /** @enum {string} */
-        DoctorCertificateKind: "MEDICAL_DEGREE" | "MDCN_REGISTRATION";
+        DoctorCertificateKind: "MEDICAL_DEGREE" | "MDCN_REGISTRATION" | "PRACTISING_LICENCE" | "GOVERNMENT_ID" | "CURRICULUM_VITAE" | "PROFESSIONAL_INDEMNITY" | "PASSPORT_PHOTOGRAPH";
+        RequiredDoctorDocumentView: {
+            kind: components["schemas"]["DoctorCertificateKind"];
+            field: string;
+            title: string;
+            detail: string;
+        };
         CertificateView: {
             kind: components["schemas"]["DoctorCertificateKind"];
             name: string;
@@ -1809,6 +1937,10 @@ export interface components {
             format: string;
         };
         DoctorCredentialsView: {
+            registrationNameConfirmed?: boolean;
+            /** Format: date-time */
+            registrationSubmittedAt?: string | null;
+            requiredDocuments?: components["schemas"]["RequiredDoctorDocumentView"][];
             email?: string;
             area?: string;
             /** Format: uuid */
@@ -1822,6 +1954,14 @@ export interface components {
             submittedAt: string | null;
             certificates: components["schemas"]["CertificateView"][];
         };
+        PatientLookupInput: {
+            email: string;
+        };
+        PatientLookupView: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
         PriceView: {
             name: string;
             amount?: number;
@@ -1833,6 +1973,14 @@ export interface components {
             accountNumber: string;
         };
         InvoiceView: {
+            interval?: number;
+            /** @enum {string} */
+            coverageMode?: "ONE_ADULT" | "TWO_SAME_LOCATION" | "TWO_SEPARATE_LOCATIONS";
+            priceVersion?: string;
+            beneficiaries?: {
+                patientId?: string;
+                name?: string;
+            }[];
             id: string;
             number: string;
             userId: string;
@@ -1852,6 +2000,10 @@ export interface components {
             coverageEnd?: string | null;
         };
         BillingView: {
+            viewerId: string;
+            rateCard: {
+                [key: string]: unknown;
+            };
             prices: components["schemas"]["PriceView"][];
             bank: components["schemas"]["BankView"];
             paystackReady: boolean;
@@ -1860,12 +2012,38 @@ export interface components {
             invoices: components["schemas"]["InvoiceView"][];
         };
         InvoiceInput: {
+            /**
+             * @default 1
+             * @enum {number}
+             */
+            interval: 1 | 3 | 6 | 12;
+            /**
+             * @default ONE_ADULT
+             * @enum {string}
+             */
+            coverageMode: "ONE_ADULT" | "TWO_SAME_LOCATION" | "TWO_SEPARATE_LOCATIONS";
+            /** Format: uuid */
+            secondPatientId?: string;
+            secondPatientConfirmed?: boolean;
             /** @enum {string} */
-            package: "Silver" | "Gold" | "Platinum";
+            package: "Silver" | "Platinum";
         };
         AdminInvoiceInput: {
+            /**
+             * @default 1
+             * @enum {number}
+             */
+            interval: 1 | 3 | 6 | 12;
+            /**
+             * @default ONE_ADULT
+             * @enum {string}
+             */
+            coverageMode: "ONE_ADULT" | "TWO_SAME_LOCATION" | "TWO_SEPARATE_LOCATIONS";
+            /** Format: uuid */
+            secondPatientId?: string;
+            secondPatientConfirmed?: boolean;
             /** @enum {string} */
-            package: "Silver" | "Gold" | "Platinum";
+            package: "Silver" | "Platinum";
             /** @description Agreed total in NGN, e.g. 150000.00. Administrator only. */
             amount?: string;
         };
@@ -1890,9 +2068,6 @@ export interface components {
             /** Format: date-time */
             submittedAt?: string;
         };
-        DownloadView: {
-            url: string;
-        };
         DoctorSubmissionView: {
             id: string;
             doctorId: string;
@@ -1902,6 +2077,9 @@ export interface components {
             version: number;
             /** Format: date-time */
             submittedAt: string;
+        };
+        DownloadView: {
+            url: string;
         };
     };
     responses: never;
@@ -1965,6 +2143,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": boolean;
+                };
+            };
+        };
+    };
+    AuthController_sessionDevices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionDeviceView"][];
                 };
             };
         };
@@ -3298,32 +3495,6 @@ export interface operations {
             };
         };
     };
-    FilesController_upload: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** Format: binary */
-                    file: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FileView"];
-                };
-            };
-        };
-    };
     FilesController_download: {
         parameters: {
             query?: never;
@@ -3345,7 +3516,9 @@ export interface operations {
     };
     DocumentsController_list: {
         parameters: {
-            query?: never;
+            query?: {
+                search?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3407,6 +3580,92 @@ export interface operations {
             };
         };
     };
+    CredentialsController_registrationForm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorRegistrationView"];
+                };
+            };
+        };
+    };
+    CredentialsController_saveRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DoctorRegistrationInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorRegistrationView"];
+                };
+            };
+        };
+    };
+    CredentialsController_confirmName: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DoctorNameInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorRegistrationView"];
+                };
+            };
+        };
+    };
+    CredentialsController_reviewRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DoctorRegistrationView"];
+                };
+            };
+        };
+    };
     CredentialsController_getDoctorCredentials: {
         parameters: {
             query?: never;
@@ -3437,9 +3696,19 @@ export interface operations {
             content: {
                 "multipart/form-data": {
                     /** Format: binary */
-                    medicalDegree: string;
+                    medicalDegree?: string;
                     /** Format: binary */
-                    mdcnRegistration: string;
+                    mdcnRegistration?: string;
+                    /** Format: binary */
+                    practisingLicence?: string;
+                    /** Format: binary */
+                    governmentId?: string;
+                    /** Format: binary */
+                    curriculumVitae?: string;
+                    /** Format: binary */
+                    professionalIndemnity?: string;
+                    /** Format: binary */
+                    passportPhotograph?: string;
                 };
             };
         };
@@ -3511,6 +3780,29 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    BillingController_lookup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatientLookupInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientLookupView"];
+                };
             };
         };
     };
@@ -3753,35 +4045,6 @@ export interface operations {
             };
         };
     };
-    DoctorDocumentsController_publish: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** Format: binary */
-                    file: string;
-                    title: string;
-                    /** @enum {string} */
-                    requiresSignature: "true" | "false";
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DoctorDocumentView"];
-                };
-            };
-        };
-    };
     DoctorDocumentsController_download: {
         parameters: {
             query?: never;
@@ -3798,7 +4061,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DownloadView"];
+                    "application/pdf": string;
                 };
             };
         };

@@ -1,7 +1,12 @@
-import { DoctorResources } from "../doctor-documents/DoctorResources";
-import { LogOut, Menu, X } from "lucide-react";
+import { ArrowLeft, LogOut, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { matchPath, Navigate, NavLink, useLocation } from "react-router-dom";
+import {
+  Link,
+  matchPath,
+  Navigate,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
 import type { Account, Dashboard } from "../../shared/api/client";
 import { api, messageFor, readResponse } from "../../shared/api/client";
 import { Brand } from "../../shared/ui/Brand";
@@ -132,6 +137,14 @@ export function Portal({
   );
   const portalPath = (path: string) =>
     path ? basePath + "/" + path : basePath;
+  // Carry only the list query, never a caller-supplied destination or history jump.
+  const enrolmentsSearch = new URLSearchParams(
+    typeof location.state?.enrolmentsSearch === "string"
+      ? location.state.enrolmentsSearch
+      : "role=DOCTOR",
+  ).toString();
+  const enrolmentsReturnPath =
+    portalPath("enrolments") + (enrolmentsSearch ? "?" + enrolmentsSearch : "");
   const paymentReturn =
     account.role === "PATIENT" &&
     location.pathname === "/portal/payments/return";
@@ -208,7 +221,6 @@ export function Portal({
             key={certificatesMatch.params.id}
             doctorId={certificatesMatch.params.id}
           />
-          <DoctorResources admin doctorId={certificatesMatch.params.id} />
         </div>
       );
     if (baselineMatch?.params.id)
@@ -361,6 +373,12 @@ export function Portal({
           id="main-content"
           key={location.pathname}
         >
+          {certificatesMatch && (
+            <Link className="text-link" to={enrolmentsReturnPath}>
+              <ArrowLeft size={18} aria-hidden="true" />
+              Back to enrolments
+            </Link>
+          )}
           <div className="page-title list-row">
             <div>
               <p className="eyebrow">{roleNames[account.role].toUpperCase()}</p>

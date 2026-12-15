@@ -89,7 +89,7 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
               A straightforward process, with someone to help at every step.
             </p>
           </div>
-          <Steps />
+          <Steps mobileStack />
         </section>
         <section className="package-section" id="packages">
           <div className="wrap section">
@@ -101,7 +101,7 @@ export function PublicHome({ signedIn }: { signedIn: boolean }) {
                 what’s included and request a quote.
               </p>
             </div>
-            <PackageCards />
+            <PackageCards mobileStack />
           </div>
         </section>
         <section className="wrap section faq">

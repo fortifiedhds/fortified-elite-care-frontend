@@ -34,7 +34,9 @@ export function Register({
   );
   const [step, setStep] = useState(1);
   const [details, setDetails] = useState({
-    name: googleProfile?.name ?? "",
+    firstName: googleProfile?.firstName ?? "",
+    lastName: googleProfile?.lastName ?? "",
+    otherNames: "",
     email: googleProfile?.email ?? "",
     password: "",
     area: "",
@@ -84,7 +86,9 @@ export function Register({
     const {
       email,
       password,
-      name,
+      firstName,
+      lastName,
+      otherNames,
       area,
       credentialId,
       preferredWeek,
@@ -93,12 +97,17 @@ export function Register({
     } = details;
     setBusy(true);
     try {
-      const base = { email, password, name, area };
+      const names = {
+        firstName,
+        lastName,
+        ...(otherNames.trim() ? { otherNames: otherNames.trim() } : {}),
+      };
+      const base = { email, password, ...names, area };
       if (role === "doctor") {
         const result = readResponse(
           googleProfile
             ? await api.POST("/auth/google/register/doctor", {
-                body: { name, area, credentialId },
+                body: { ...names, area, credentialId },
               })
             : await api.POST("/auth/register/doctor", {
                 body: { ...base, credentialId },
@@ -114,7 +123,7 @@ export function Register({
           googleProfile
             ? await api.POST("/auth/google/register/patient", {
                 body: {
-                  name,
+                  ...names,
                   area,
                   preferredWeek: Number(
                     preferredWeek,
@@ -196,14 +205,43 @@ export function Register({
             </fieldset>
             {role && (
               <>
+                {googleProfile && (
+                  <p className="muted">
+                    Google account: {googleProfile.name}. Check your name
+                    details below.
+                  </p>
+                )}
                 <label>
-                  Full name
+                  First name
                   <input
-                    value={details.name}
-                    onChange={(event) => update("name", event.target.value)}
+                    value={details.firstName}
+                    onChange={(event) =>
+                      update("firstName", event.target.value)
+                    }
                     required
-                    minLength={2}
+                    maxLength={80}
+                    autoComplete="given-name"
+                  />
+                </label>
+                <label>
+                  Surname (last name)
+                  <input
+                    value={details.lastName}
+                    onChange={(event) => update("lastName", event.target.value)}
+                    required
+                    maxLength={80}
+                    autoComplete="family-name"
+                  />
+                </label>
+                <label>
+                  Other names <small>(optional)</small>
+                  <input
+                    value={details.otherNames}
+                    onChange={(event) =>
+                      update("otherNames", event.target.value)
+                    }
                     maxLength={100}
+                    autoComplete="additional-name"
                   />
                 </label>
                 <label>
@@ -325,7 +363,7 @@ export function Register({
                 ? "Continue to care permissions"
                 : role === "doctor"
                   ? googleProfile
-                    ? "Continue to certificates"
+                    ? "Continue registration"
                     : "Verify email and continue"
                   : "Submit application"}{" "}
             <ArrowRight size={17} aria-hidden="true" />

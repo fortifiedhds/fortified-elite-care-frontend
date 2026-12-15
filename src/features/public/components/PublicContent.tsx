@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { questions, steps } from "../content";
 import { siteHref } from "../../../shared/lib/sites";
+import { MobileCardStack } from "../../../shared/ui/MobileCardStack";
 
 export function Start({
   role = "patient",
@@ -23,9 +24,15 @@ export function Start({
   );
 }
 
-export function Steps({ entries = steps }: { entries?: typeof steps }) {
+export function Steps({
+  entries = steps,
+  mobileStack = false,
+}: {
+  entries?: typeof steps;
+  mobileStack?: boolean;
+}) {
   return (
-    <div className="three-columns">
+    <MobileCardStack enabled={mobileStack} className="three-columns">
       {entries.map(({ icon: Icon, title, detail }, i) => (
         <article className="step" key={title}>
           <div className="step-top">
@@ -40,7 +47,7 @@ export function Steps({ entries = steps }: { entries?: typeof steps }) {
           <p>{detail}</p>
         </article>
       ))}
-    </div>
+    </MobileCardStack>
   );
 }
 

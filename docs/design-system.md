@@ -39,3 +39,21 @@ Page entrances and interactive transitions use CSS. The stylesheet contains a `p
 The visual handoff is in the parent workspace at `design/fec-redesign`. Source and browser behavior are the implementation reference for the current routes.
 
 See [mobile navigation](mobile-navigation.md) for the rectangular transparent toggle, matching full-screen menu surfaces, responsive breakpoints and keyboard/scroll behaviour.
+
+## Public-page mobile card stack
+
+The home page opts its enrolment steps and care-package cards into `MobileCardStack` through `mobileStack`. The three-card groups on How it works, About, For families and For doctors use the same effect, as do the Services package cards. At widths up to 740px, with no reduced-motion preference, cards use native `position: sticky` and overlap during normal page scrolling. Step cards leave only each preceding icon/number row plus 8px visible, fully covering earlier titles. Care packages retain approximately 40% of the preceding card's height. Step cards use their natural content height, without an artificial minimum or extra bottom padding. Desktop rows keep their existing layouts.
+
+The hook uses ResizeObserver to recalculate content heights after wrapping, font loading or resizing. It does not intercept touch/wheel input, listen for scroll events, auto-advance or fix card heights. Tall first cards use a lower sticky anchor so their lower content can be read before pinning. Each card has a wrapper with a measured trailing spacer and a compensating negative margin. These give the cards separate sticky exit boundaries, so the complete deck scrolls away with all earlier header strips still visible rather than collapsing behind the last card. Wrappers use display: contents in the normal layout. The group has 16px gaps and a 24px end spacer (40px total beyond the last card). Focused cards rise above their neighbours so package links are not obscured during keyboard use; transparent spacer areas do not intercept pointer input.
+
+Reduced motion, a wider viewport or unavailable browser APIs leave the normal vertical card layout. Preference changes remove sticky metadata and stop observers; unmounting removes listeners and pending frames. Check the effect by scrolling down and back up on the local home page at 390×844 and 375×667, reading both packages through their Choose buttons. Unit checks cover resize, preference changes, cleanup and the unsupported-browser fallback; physical overlap is verified in the browser.
+
+## Doctor preparation journey
+
+Use a plain white panel and solid connection lines. Keep this section simple, without gradients.
+
+`DoctorOnboardingJourney` replaces the long Before your first visit paragraph with four ordered milestones: create and verify an account; complete medical officer registration and upload credentials; receive the team's review update; download the welcome pack/manual and return the signed acknowledgement. The application action links to doctor registration. A footer explains that approval and the signed return are needed before accepting visits.
+
+The seven required supporting documents sit in a native details disclosure under the application milestone. This keeps the overview readable while allowing doctors to prepare all required files. The disclosure uses normal keyboard/browser behaviour and does not load data or submit an application.
+
+The panel is a static infographic, separate from `MobileCardStack`. Desktop milestones form a four-column row linked by a decorative horizontal line. At widths up to 1000px, they form a vertical timeline with a connecting rail, numbered icon markers and wrapping text. No sticky positioning, progress animation or completion state is applied to this informational journey. The line and icons are decorative; the ordered list, headings, disclosure and registration link remain accessible. Check mobile expansion, long document labels, desktop connections and keyboard focus when adjusting its CSS.

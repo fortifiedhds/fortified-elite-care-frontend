@@ -97,6 +97,7 @@ export function reply(
 ) {
   return vi.mocked(api[method]).mockImplementation(async (path) => {
     const defaults: Record<string, Reply> = {
+      "/auth/sessions": ok([]),
       "/doctor-documents": ok([]),
       "/admin/doctor-document-submissions": ok([]),
       "/reschedules": ok([]),

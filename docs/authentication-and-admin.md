@@ -22,7 +22,7 @@ For direct Vercel-to-Render requests, set `NODE_ENV=production` and `COOKIE_SAME
 | /console-7c6e4b9f2a83/verify-email   | Administrator mailbox verification within the console                                                   |
 | /google/onboarding                   | Verified Google profile, followed by patient or doctor role selection and details                       |
 | /portal/settings                     | Create password for a Google-only account, or change an existing password                               |
-| /portal/documents                    | Owner-scoped private uploads and downloads                                                              |
+| /portal/documents                    | Role-relevant records, doctor documents and existing admin file history                                 |
 | /console-7c6e4b9f2a83                | Separate administrator login and dashboard                                                              |
 | /console-7c6e4b9f2a83/administrators | Create separate administrators and edit permissions                                                     |
 | /console-7c6e4b9f2a83/settings       | Administrator password change with OTP                                                                  |
@@ -51,9 +51,9 @@ The first administrator and provider credentials are configured in the backend e
 
 ## Documents
 
-Administrator Documents now opens submitted records with a separate My private files tab. See [documents and feedback](documents-and-feedback.md) for permissions, signed summaries, consent choices and agreement limitations.
+Administrator Documents opens Submitted records, with FEC reference documents available to enrolment reviewers. The private-file history tab has been removed; existing stored files are preserved. See [documents and feedback](documents-and-feedback.md) for permissions, signed summaries, consent choices and agreement limitations.
 
-The administrator private-file area posts one file to /files using FormData and browser credentials. Accepted file types are PDF, PNG and JPEG up to 10 MB. The UI reports upload status, reloads the metadata list and clears the file picker after success.
+The administrator file history lists existing owner-private files and authenticated downloads. It has no upload form or POST /files endpoint. Doctors retain their dedicated medical-certificate and signed-return uploads.
 
 Download links go through /files/{id}/download. The API checks ownership before issuing a temporary signed Cloudinary URL. See the [storage reference](../../fortified-elite-care-backend/docs/email-and-storage.md).
 

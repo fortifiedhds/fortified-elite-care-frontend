@@ -6,7 +6,6 @@ import { Register } from "../../src/features/auth/Register";
 import { GoogleOnboarding } from "../../src/features/auth/GoogleOnboarding";
 import { VerificationForm } from "../../src/features/auth/VerificationForm";
 import { Settings } from "../../src/features/settings/Settings";
-import { Documents } from "../../src/features/files/Documents";
 import { Administrators } from "../../src/features/portal/admin/Administrators";
 import { Portal } from "../../src/features/portal/Portal";
 import { adminConsolePath } from "../../src/shared/lib/admin";
@@ -74,7 +73,12 @@ describe("Google login and first-time onboarding", () => {
   it("collects doctor credentials after Google with a locked email and no password field", async () => {
     const onAccount = vi.fn();
     reply("GET", {
-      "/auth/google/profile": ok({ name: doctor.name, email: doctor.email }),
+      "/auth/google/profile": ok({
+        name: doctor.name,
+        email: doctor.email,
+        firstName: "Test",
+        lastName: "Doctor",
+      }),
     });
     const post = reply("POST", {
       "/auth/google/register/doctor": ok({ account: pending(doctor) }, 201),
@@ -92,13 +96,18 @@ describe("Google login and first-time onboarding", () => {
     change("Area you cover for home visits", "Central");
     change("MDCN Folio Number", "MDCN123");
     fireEvent.click(
-      screen.getByRole("button", { name: "Continue to certificates" }),
+      screen.getByRole("button", { name: "Continue registration" }),
     );
     await waitFor(() =>
       expect(onAccount).toHaveBeenCalledWith(pending(doctor)),
     );
     expect(post).toHaveBeenCalledWith("/auth/google/register/doctor", {
-      body: { name: doctor.name, area: "Central", credentialId: "MDCN123" },
+      body: {
+        firstName: "Test",
+        lastName: "Doctor",
+        area: "Central",
+        credentialId: "MDCN123",
+      },
     });
   });
 
@@ -111,7 +120,12 @@ describe("Google login and first-time onboarding", () => {
       <Register
         account={null}
         onAccount={onAccount}
-        googleProfile={{ name: patient.name, email: patient.email }}
+        googleProfile={{
+          name: patient.name,
+          email: patient.email,
+          firstName: "Test",
+          lastName: "Patient",
+        }}
       />,
       "/google/onboarding",
     );
@@ -362,90 +376,5 @@ describe("administrator console and private files", () => {
       },
     });
     expect(refresh).toHaveBeenCalledTimes(1);
-  });
-
-  it("lists private documents and rejects oversized uploads before sending them", async () => {
-    reply("GET", {
-      "/files": ok([
-        {
-          id: "file",
-          name: "test.pdf",
-          bytes: 1024,
-          format: "pdf",
-          createdAt: "2026-11-19T10:00:00Z",
-        },
-      ]),
-    });
-    const fetch = vi.spyOn(globalThis, "fetch");
-    view(<Documents />);
-    expect(
-      (await screen.findByRole("link", { name: "test.pdf" })).getAttribute(
-        "href",
-      ),
-    ).toBe(apiBase + "/files/file/download");
-    const file = new File(["%PDF-test"], "large.pdf", {
-      type: "application/pdf",
-    });
-    Object.defineProperty(file, "size", { value: 11 * 1024 * 1024 });
-    fireEvent.change(screen.getByLabelText("Choose a document"), {
-      target: { files: [file] },
-    });
-    fireEvent.submit(
-      screen.getByRole("button", { name: "Upload document" }).closest("form")!,
-    );
-    expect(screen.getByRole("alert").textContent).toBe(
-      "Choose a file up to 10 MB.",
-    );
-    expect(fetch).not.toHaveBeenCalled();
-  });
-
-  it("uploads a document with credentials, refreshes its metadata and clears the picker", async () => {
-    let uploaded = false;
-    const metadata = {
-      id: "new-file",
-      name: "new.pdf",
-      bytes: 12,
-      format: "pdf",
-      createdAt: "2026-11-19T10:00:00Z",
-    };
-    reply("GET", { "/files": () => ok(uploaded ? [metadata] : []) });
-    const fetch = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async (url) => {
-        if (String(url).endsWith("/auth/csrf"))
-          return new Response(JSON.stringify({ token: "synthetic-csrf" }));
-        uploaded = true;
-        return new Response(JSON.stringify(metadata), {
-          status: 201,
-          headers: { "content-type": "application/json" },
-        });
-      });
-    view(<Documents />);
-    await screen.findByText("Your uploaded documents will appear here.");
-    fireEvent.change(screen.getByLabelText("Choose a document"), {
-      target: {
-        files: [new File(["%PDF-1.7"], "new.pdf", { type: "application/pdf" })],
-      },
-    });
-    fireEvent.submit(
-      screen.getByRole("button", { name: "Upload document" }).closest("form")!,
-    );
-    await screen.findByText("Your document is uploaded.");
-    expect(screen.getByRole("link", { name: "new.pdf" })).toBeTruthy();
-    expect(fetch).toHaveBeenCalledWith(
-      apiBase + "/files",
-      expect.objectContaining({
-        method: "POST",
-        credentials: "include",
-        body: expect.any(FormData),
-      }),
-    );
-    expect(
-      (
-        screen.getByRole("button", {
-          name: "Upload document",
-        }) as HTMLButtonElement
-      ).disabled,
-    ).toBe(true);
   });
 });

@@ -21,7 +21,7 @@ After OTP verification or Google onboarding, a pending patient signs into the po
 
 The catalog supplies labels, options, visibility and requirement metadata. A controlling No hides its dependent fields and clears their answers. “Other” shows an explanation only when selected. Caregiver relationship is removed. Sponsor details require the explicit sponsor choice. Old drafts can contain retired keys, but those are hidden/ignored and not returned as active questions.
 
-Submission thanks the patient and provides a Continue to payment action. The acknowledgement email is warm and explains the next step. Pending patients who sign in without submitting receive reminders after four and eight hours. Completion cancels unsent reminders. These timings are backend-owned; the page does not run long-lived reminder timers.
+Submission thanks the patient and provides a Continue to payment action. The acknowledgement email is warm and explains the next step. Pending patients receive one two-message reminder sequence, due four and eight hours after their first authenticated session. Signing in again does not restart it. The backend counts successful historical deliveries across old pilot cycles and suppresses queued extras after two. Completion cancels unsent reminders. These timings are backend-owned; the page does not run long-lived reminder timers.
 
 ## Payments screen
 
@@ -82,7 +82,7 @@ Approved doctors find a personalised welcome pack in Documents. The two-page PDF
 
 The same area lists published FEC resource PDFs. Where signing is required, the doctor downloads, signs and returns PDF/PNG/JPEG up to 10 MB. A submitted copy is bound to that exact document version. A new version requires a new return. The interface does not present this as an electronic signature or witness service.
 
-Admin Documents publishes approved PDFs with a title and signature requirement, and lists returned documents. Opening a doctor profile shows that doctor's returns. Admin private files remain separate. Patient/doctor Documents do not gain a general private storage area. Pending source documents should be supplied and approved before publication; do not upload speculative legal content as an executed agreement.
+The backend engineer supplies the source PDFs and their version/signature metadata in the backend catalogue. Admin Documents lists sources read-only under FEC reference documents and returned signed copies under Submitted records. A doctor profile links to that doctor's submitted records. The private-file history interface has been removed; existing stored files are preserved and new generic uploads remain unavailable. Patient/doctor Documents do not gain a general private storage area. Pending source documents should be supplied and approved before publication; do not upload speculative legal content as an executed agreement.
 
 ## Notifications and customer language
 

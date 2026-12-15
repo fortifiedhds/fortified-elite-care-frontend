@@ -458,11 +458,20 @@ describe("meeting requirements", () => {
     view(<DoctorResources />);
     await screen.findByRole("heading", { name: "FEC Doctor Agreement" });
     expect(screen.getAllByLabelText("Signed copy")).toHaveLength(1);
+    const downloads = screen.getAllByRole("link", {
+      name: "Download document",
+    });
+    expect(downloads.map((link) => link.getAttribute("href"))).toEqual([
+      apiBase + "/doctor-documents/agreement/download",
+      apiBase + "/doctor-documents/welcome/download",
+    ]);
     expect(
       screen.getByText("For your reference", { exact: false }),
     ).toBeTruthy();
     expect(
-      screen.getByRole("checkbox", { name: /my signed copy of version 2/ }),
+      screen.getByRole("checkbox", {
+        name: /my signed copy of the document provided above/,
+      }),
     ).toBeTruthy();
   });
 });

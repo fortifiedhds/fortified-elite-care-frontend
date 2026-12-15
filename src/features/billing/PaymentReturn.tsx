@@ -51,7 +51,9 @@ export function PaymentReturn() {
       {paid && resource.data && (
         <div className="payment-summary">
           <strong>{money(resource.data.amount)}</strong>
-          <p>{resource.data.package} monthly care</p>
+          <p>
+            {resource.data.package} · {resource.data.interval ?? 1}-month care
+          </p>
           <span className="invoice-reference">
             {resource.data.receiptNumber}
           </span>

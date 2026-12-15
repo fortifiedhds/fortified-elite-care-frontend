@@ -106,7 +106,7 @@ describe("doctor application certificates", () => {
     expect((button as HTMLButtonElement).disabled).toBe(true);
     await choose();
     fireEvent.submit(button.closest("form")!);
-    await screen.findByText(/Both certificates have been submitted/);
+    await screen.findByText(/Your supporting documents have been saved/);
     expect(upload).toHaveBeenCalledTimes(2);
     const [url, options] = upload.mock.calls[1];
     expect(url).toBe(apiBase + "/doctors/credentials");
@@ -133,7 +133,7 @@ describe("doctor application certificates", () => {
         .getByRole("button", { name: "Submit both certificates" })
         .closest("form")!,
     );
-    await screen.findByText("Choose both certificates, up to 10 MB each.");
+    await screen.findByText("Choose documents up to 10 MB each.");
     expect(upload).not.toHaveBeenCalled();
   });
   it("allows retry after a failed upload without clearing the selected files", async () => {
@@ -225,7 +225,8 @@ describe("doctor application certificates", () => {
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Approve doctor" }));
     await screen.findByText(/The certificates have changed/);
-    await screen.findByText(/Version 2/);
+    await screen.findByText(/Last submitted/);
+    expect(screen.queryByText(/Version 2/)).toBeNull();
     expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(
       false,
     );

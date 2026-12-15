@@ -4,6 +4,8 @@ Current December additions: [enrolment, payments, timed visits and doctor resour
 
 ## Local development
 
+Use the [local manual testing guide](../../fortified-elite-care-backend/docs/local-manual-testing.md) to prepare the API with `npm run local:setup` and preserve your existing `.env`. Local API: `http://127.0.0.1:3000/api/v1`; browser: `http://127.0.0.1:5173`. After a backend pull, migrate/build before restarting it. Frontend changes use Vite's live reload; environment changes require restarting the corresponding process.
+
 Start the sibling API and migrate its database using the [backend runbook](../../fortified-elite-care-backend/docs/operations.md). With Node.js 24:
 
 ```sh

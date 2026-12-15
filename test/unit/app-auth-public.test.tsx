@@ -104,16 +104,116 @@ describe("app entry and public navigation", () => {
       expect(
         screen.getByRole("heading", { level: 1, name: heading }),
       ).toBeTruthy();
+      if (
+        [
+          "about",
+          "how-it-works",
+          "services",
+          "for-families",
+          "for-doctors",
+        ].includes(page)
+      ) {
+        expect(document.querySelectorAll(".mobile-card-stack")).toHaveLength(1);
+      }
     },
   );
 });
 
+describe("doctor preparation journey", () => {
+  it("explains the four milestones in order and keeps the journey outside the scrolling deck", () => {
+    view(<PublicPage page="for-doctors" signedIn={false} />, "/for-doctors");
+    const journey = screen.getByRole("region", {
+      name: "Before your first visit",
+    });
+    const list = within(journey).getByRole("list", {
+      name: "Doctor onboarding steps",
+    });
+    expect(
+      within(list)
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      "Create your account",
+      "Tell us about your practice",
+      "Hear from our team",
+      "Read, sign and get ready",
+    ]);
+    expect(journey.closest(".mobile-card-stack")).toBeNull();
+    expect(journey.querySelector(".mobile-card-stack")).toBeNull();
+    expect(within(journey).getByText(/MDCN Folio Number/)).toBeTruthy();
+    expect(
+      within(journey).getByText(
+        /approved your application and received your signed acknowledgement/,
+      ),
+    ).toBeTruthy();
+    expect(
+      within(journey)
+        .getByRole("link", { name: "Start your application" })
+        .getAttribute("href"),
+    ).toBe("/register?role=doctor");
+  });
+
+  it("lets doctors expand the required documents without leaving the preparation steps", async () => {
+    const user = userEvent.setup();
+    view(<PublicPage page="for-doctors" signedIn={false} />, "/for-doctors");
+    const summary = screen.getByText("7 documents to prepare");
+    const details = summary.closest("details")!;
+    expect(details.open).toBe(false);
+    await user.click(summary);
+    expect(details.open).toBe(true);
+    const items = within(details).getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      "University Medical Certificate",
+      "MDCN Certificate of Registration",
+      "Current practising licence",
+      "Government-issued ID",
+      "Curriculum vitae (CV)",
+      "Professional indemnity certificate",
+      "Passport photograph",
+    ]);
+    await user.click(summary);
+    expect(details.open).toBe(false);
+  });
+});
+
 describe("parent company attribution", () => {
+  it("explains the purpose, ongoing care and non-emergency scope", () => {
+    view(<PublicPage page="about" signedIn={false} />, "/about");
+    expect(
+      screen.getByRole("heading", { name: "Bringing routine care closer." }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Care that stays connected." }),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        /not an emergency service or a substitute for hospital care/,
+      ),
+    ).toBeTruthy();
+    const parent = screen.getByRole("link", {
+      name: /Meet our parent organisation/,
+    });
+    expect(parent.getAttribute("href")).toBe("https://www.fortifiedhds.com/");
+    expect(parent.getAttribute("target")).toBe("_blank");
+  });
   it("identifies the registered parent company in About and the shared footer", () => {
     view(<PublicPage page="about" signedIn={false} />, "/about");
     const company =
       /Fortified Health and Development Solutions Limited · RC 8235307/;
-    expect(within(screen.getByRole("main")).getByText(company)).toBeTruthy();
+    const affiliation = within(
+      screen.getByRole("region", { name: "Our approach and organisation" }),
+    );
+    expect(
+      affiliation.getByRole("heading", {
+        name: "Part of Fortified Health and Development Solutions Limited",
+      }),
+    ).toBeTruthy();
+    expect(
+      affiliation.getByText(
+        /parent company, registered in Nigeria as RC 8235307/,
+      ),
+    ).toBeTruthy();
+    expect(within(screen.getByRole("main")).queryByText(company)).toBeNull();
     const footer = screen.getByRole("contentinfo");
     expect(footer.textContent).toMatch(company);
     const parentLink = within(footer).getByRole("link", {
@@ -203,7 +303,8 @@ describe("sign-in and enrolment", () => {
     });
     view(<App />, "/register?role=patient");
     for (const [label, value] of [
-      ["Full name", patient.name],
+      ["First name", "Test"],
+      ["Surname (last name)", "Patient"],
       ["Email address", patient.email],
       ["Password", "synthetic passphrase"],
       ["Area where you live", "Central"],
@@ -212,9 +313,7 @@ describe("sign-in and enrolment", () => {
       [/Sponsor name/, "Test sponsor"],
     ] as const)
       fireEvent.change(
-        screen.getByLabelText(
-          typeof label === "string" ? new RegExp("^" + label) : label,
-        ),
+        screen.getByLabelText(label === "Password" ? /^Password/ : label),
         { target: { value } },
       );
     fireEvent.click(
@@ -270,16 +369,15 @@ describe("sign-in and enrolment", () => {
       "/register?role=doctor",
     );
     for (const [label, value] of [
-      ["Full name", doctor.name],
+      ["First name", "Test"],
+      ["Surname (last name)", "Doctor"],
       ["Email address", doctor.email],
       ["Password", "synthetic passphrase"],
       ["Area you cover for home visits", "Central"],
       ["MDCN Folio Number", "MDCN123"],
     ])
       fireEvent.change(
-        screen.getByLabelText(
-          typeof label === "string" ? new RegExp("^" + label) : label,
-        ),
+        screen.getByLabelText(label === "Password" ? /^Password/ : label),
         { target: { value } },
       );
     await user.click(
@@ -287,7 +385,8 @@ describe("sign-in and enrolment", () => {
     );
     expect(post).toHaveBeenCalledWith("/auth/register/doctor", {
       body: {
-        name: doctor.name,
+        firstName: "Test",
+        lastName: "Doctor",
         email: doctor.email,
         password: "synthetic passphrase",
         area: "Central",

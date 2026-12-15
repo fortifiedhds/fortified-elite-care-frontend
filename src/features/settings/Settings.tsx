@@ -6,6 +6,7 @@ import type { components } from "../../shared/api/schema";
 import { ErrorMessage } from "../../shared/ui/Feedback";
 import { VerificationForm } from "../auth/VerificationForm";
 import type { Challenge } from "../auth/VerificationForm";
+import { SignedInDevices } from "./SignedInDevices";
 
 export function Settings({ onSignOut }: { onSignOut?: () => void } = {}) {
   const [security, setSecurity] =
@@ -174,7 +175,7 @@ export function Settings({ onSignOut }: { onSignOut?: () => void } = {}) {
       )}
       {security && !challenge && (
         <div className="stack">
-          <h3>Signed-in devices</h3>
+          <SignedInDevices />
           <p>
             Sign out every device, including this one. An email code will
             confirm your request.

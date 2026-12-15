@@ -101,9 +101,7 @@ function ReviewEditor({ id, initial }: { id: string; initial: Registration }) {
     const form = new FormData(e.currentTarget);
     const choice = String(form.get("requestedPackage") ?? "");
     const requestedPackage =
-      choice === "Silver" || choice === "Gold" || choice === "Platinum"
-        ? choice
-        : undefined;
+      choice === "Silver" || choice === "Platinum" ? choice : undefined;
     setBusy(true);
     setError("");
     setSaved(false);
@@ -157,7 +155,6 @@ function ReviewEditor({ id, initial }: { id: string; initial: Registration }) {
           >
             <option value="">Not decided</option>
             <option>Silver</option>
-            <option>Gold</option>
             <option>Platinum</option>
           </select>
         </label>

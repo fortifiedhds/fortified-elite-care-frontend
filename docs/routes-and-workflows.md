@@ -69,4 +69,4 @@ All roles have `/settings` and `/documents` under their own portal base. Setting
 
 The form catalogue is loaded via `GET /forms/{kind}/definition`. It defines the labels and answer controls for registration, baseline and structured consultation. See [API integration](api-integration.md) for the form save protocol.
 
-Admin Documents opens submitted registrations, care permissions and signed summaries with GET /admin/documents. Its My private files tab retains owner-private uploads. See [documents and feedback](documents-and-feedback.md) for review permissions and unavailable agreement signing.
+Admin Documents opens submitted registrations, care permissions and signed summaries with GET /admin/documents. Enrolment reviewers can also open FEC reference documents. The private-file history tab has been removed; existing stored files are preserved. New generic uploads are unavailable. See [documents and feedback](documents-and-feedback.md) for review permissions and unavailable agreement signing.

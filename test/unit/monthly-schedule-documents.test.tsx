@@ -139,7 +139,7 @@ describe("care records instead of personal file storage", () => {
     ).toBe("/portal/assigned");
     expect(
       screen
-        .getByRole("link", { name: "Download welcome pack (PDF)" })
+        .getByRole("link", { name: "Download your welcome pack (PDF)" })
         .getAttribute("href"),
     ).toBe(apiBase + "/resources/medical-officer-welcome");
     expect(
@@ -149,7 +149,7 @@ describe("care records instead of personal file storage", () => {
   it("keeps restricted clinical resources unavailable before doctor approval", () => {
     view(<CareDocuments account={pending(doctor)} />);
     expect(
-      screen.queryByRole("link", { name: "Download welcome pack (PDF)" }),
+      screen.queryByRole("link", { name: "Download your welcome pack (PDF)" }),
     ).toBeNull();
     expect(
       screen.queryByRole("link", {

@@ -36,7 +36,7 @@ export const questions = [
   ],
   [
     "What do the packages cost?",
-    "Contact the care team for the current rate card and a quote for your preferred package.",
+    "Silver starts at ₦85,000 and Platinum at ₦130,000 per month for one adult. Discounted quarterly, six-month, annual and two-adult options are available in Payments.",
   ],
   [
     "Can I use this in an emergency?",
@@ -44,7 +44,7 @@ export const questions = [
   ],
   [
     "How can doctors join?",
-    "Apply as a doctor. You can access assigned patient records and claim visits after verification.",
+    "Apply as a doctor. Complete the medical officer registration and required supporting documents. After approval, read the practice manual and return its signed acknowledgement before accepting visits.",
   ],
 ] as const;
 

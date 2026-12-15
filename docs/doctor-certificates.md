@@ -31,7 +31,11 @@ Admin Enrolments shows whether a doctor has submitted certificates. Review certi
 
 Approval sends `credentialsRevision` to the existing enrolment approval route. A stale or missing pair is rejected by the backend even if a caller bypasses the UI. After a failed approval the screen reloads and clears the acknowledgement. Approved doctors remain accessible through the All accounts enrolment filter and View certificates link. Admin Documents has a Doctor certificates section pointing to enrolment reviews.
 
-Only admins with ENROLMENTS_MANAGE can access this workflow. Generic private document uploads remain admin-only. Doctor credentials are a purpose-specific shared review workflow, not a private file library.
+The profile has a **Back to enrolments** link above its heading. Opening either Review certificates or View certificates from the registry carries its search query, approval status, role/progress filters and page in router state. The back link returns to that exact list. A direct profile visit without list state returns to `<console>/enrolments?role=DOCTOR`. It uses the current portal base and a fixed internal destination, so it does not rely on browser Back or an external return URL. The link remains visible if certificate loading fails.
+
+The second panel is **FEC documents for doctors**. The backend engineer provides the source PDFs through the backend catalogue. Admins can view/download them and review **Signed copies from this doctor**, without uploading/publishing anything. Doctors download, sign externally and upload their signed copies where required. This is separate from medical credentials and digital consultation notes. See [backend-managed doctor documents](backend-managed-doctor-documents.md).
+
+Only admins with ENROLMENTS_MANAGE can access this workflow. Existing private files remain readable to their owning administrator; new generic private uploads are removed. Doctor credentials are a purpose-specific shared review workflow, not a private file library.
 
 ## Code and hosting
 
@@ -44,3 +48,5 @@ Deploy the backend migration and API first. No new frontend environment variable
 ## Tests
 
 The doctor credential component suite covers multipart payloads, both required fields, file-size checks, upload retries, approved read-only views, mandatory admin acknowledgement, reviewed revision submission, stale-review recovery and both portal routes. Existing password and Google registration tests verify the new label and continuation actions.
+
+`test/unit/doctor-review-navigation.test.tsx` checks direct-link fallbacks, back navigation for pending/approved doctors, preserved search/pagination, an unfiltered source list, certificate-load failures, and the document-management/profile copy and scope.

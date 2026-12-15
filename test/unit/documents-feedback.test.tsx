@@ -66,7 +66,10 @@ describe("administrator submitted documents", () => {
       adminConsolePath + "/enrolments/patient/review",
     );
     expect(
-      screen.queryByRole("heading", { name: "Your private documents" }),
+      screen.queryByRole("heading", { name: "Private file history" }),
+    ).toBeNull();
+    expect(
+      screen.queryByText(/Agreement signing is not yet available/),
     ).toBeNull();
     fireEvent.change(screen.getByLabelText("Search records"), {
       target: { value: "Dr Ada" },
@@ -114,14 +117,14 @@ describe("administrator submitted documents", () => {
     );
     expect(await screen.findByText("Not agreed / withdrawn")).toBeTruthy();
     expect(screen.getByText(/Bola · Daughter/)).toBeTruthy();
-    expect(screen.getByText(/not signed agreements/)).toBeTruthy();
+    expect(screen.getByText(/Latest recorded choices/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Close record" }));
     expect(
       screen.queryByRole("region", { name: "Document details" }),
     ).toBeNull();
   });
-  it("opens a signed doctor summary and keeps private uploads in their own tab", async () => {
-    reply("GET", {
+  it("opens a signed doctor summary and offers only submitted records and FEC references", async () => {
+    const get = reply("GET", {
       "/admin/documents": ok([signed]),
       "/admin/documents/{kind}/{id}": ok({
         ...signed,
@@ -129,7 +132,7 @@ describe("administrator submitted documents", () => {
         patientName: "Ada",
         visitDate: "2026-11-20",
       }),
-      "/files": ok([]),
+      "/doctor-documents": ok([]),
     });
     view(<AdminDocuments account={reviewer} />);
     fireEvent.click(
@@ -138,13 +141,23 @@ describe("administrator submitted documents", () => {
       }),
     );
     expect(await screen.findByText("Signed summary for review")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "My private files" }));
     expect(
-      await screen.findByRole("heading", { name: "Your private documents" }),
-    ).toBeTruthy();
+      screen.queryByRole("button", { name: "Private file history" }),
+    ).toBeNull();
+    const library = screen.getByRole("group", { name: "Document library" });
+    expect(within(library).getAllByRole("button")).toHaveLength(2);
+    fireEvent.click(
+      within(library).getByRole("button", { name: "FEC reference documents" }),
+    );
+    await screen.findByRole("heading", { name: "FEC reference documents" });
     expect(
       screen.queryByRole("heading", { name: "Submitted records" }),
     ).toBeNull();
+    expect(
+      (get.mock.calls as unknown as [string, unknown][]).some(
+        ([path]) => path === "/files",
+      ),
+    ).toBe(false);
   });
   it("explains restricted access and recovers after a temporary service problem", async () => {
     const get = reply("GET", {

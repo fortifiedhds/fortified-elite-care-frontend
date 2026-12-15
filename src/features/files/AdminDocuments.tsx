@@ -1,15 +1,21 @@
+import { DoctorRegistrationForm } from "../doctor-credentials/DoctorRegistrationForm";
 import { DoctorResources } from "../doctor-documents/DoctorResources";
-import { FileCheck2, FolderLock, RotateCw } from "lucide-react";
+import { FileCheck2, RotateCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { api, readResponse } from "../../shared/api/client";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  api,
+  apiBase,
+  pathParams,
+  messageFor,
+  readResponse,
+} from "../../shared/api/client";
 import type { Account } from "../../shared/api/client";
 import type { components } from "../../shared/api/schema";
 import { useLoad } from "../care-forms/hooks/useFormResource";
 import { Loading } from "../care-forms/components/FormFields";
 import { canAdmin } from "../portal/permissions";
 import { usePortalPath } from "../portal/navigation";
-import { Documents } from "./Documents";
 
 type RecordView = components["schemas"]["AdminDocumentView"];
 type DetailRecord = Omit<RecordView, "kind"> & {
@@ -26,23 +32,9 @@ const choiceLabels: Record<string, string> = {
 };
 
 export function AdminDocuments({ account }: { account: Account }) {
-  const [tab, setTab] = useState<"submitted" | "private">("submitted");
-  const portalPath = usePortalPath();
+  const [tab, setTab] = useState<"submitted" | "fec">("submitted");
   return (
     <div className="stack">
-      {canAdmin(account, "ENROLMENTS_MANAGE") && (
-        <section className="panel stack">
-          <h2>Doctor certificates</h2>
-          <p>
-            Review university medical certificates and MDCN Certificates of
-            Registration with each doctor application.
-          </p>
-          <Link className="text-link" to={portalPath("enrolments")}>
-            Open enrolment reviews
-          </Link>
-        </section>
-      )}
-      {canAdmin(account, "ENROLMENTS_MANAGE") && <DoctorResources admin />}
       <div
         className="actions document-tabs"
         role="group"
@@ -55,36 +47,54 @@ export function AdminDocuments({ account }: { account: Account }) {
         >
           <FileCheck2 size={18} aria-hidden="true" /> Submitted records
         </button>
-        <button
-          className="button outline"
-          aria-pressed={tab === "private"}
-          onClick={() => setTab("private")}
-        >
-          <FolderLock size={18} aria-hidden="true" /> My private files
-        </button>
+        {canAdmin(account, "ENROLMENTS_MANAGE") && (
+          <button
+            className="button outline"
+            aria-pressed={tab === "fec"}
+            onClick={() => setTab("fec")}
+          >
+            FEC reference documents
+          </button>
+        )}
       </div>
       {tab === "submitted" ? (
         <SubmittedDocuments account={account} />
       ) : (
-        <Documents />
+        <DoctorResources admin />
       )}
     </div>
   );
 }
 
 function SubmittedDocuments({ account }: { account: Account }) {
+  const [searchParams] = useSearchParams();
   const [selected, setSelected] = useState<DetailRecord>();
-  const [filter, setFilter] = useState("ALL");
-  const [query, setQuery] = useState("");
+  const [registrationId, setRegistrationId] = useState<string>();
+  const [downloadError, setDownloadError] = useState("");
+  const [filter, setFilter] = useState(searchParams.get("type") ?? "ALL");
+  const [query, setQuery] = useState(searchParams.get("search") ?? "");
+  const [serverQuery, setServerQuery] = useState(
+    searchParams.get("search") ?? "",
+  );
+  useEffect(() => {
+    const timer = setTimeout(() => setServerQuery(query.trim()), 250);
+    return () => clearTimeout(timer);
+  }, [query]);
   const portalPath = usePortalPath();
   function openRecord(row: RecordView) {
-    if (row.kind !== "REGISTRATION") setSelected({ ...row, kind: row.kind });
+    if (row.kind === "CARE_PERMISSIONS" || row.kind === "CONSULTATION")
+      setSelected({ ...row, kind: row.kind });
   }
   const result = useLoad(
     useCallback(
       async (signal) =>
-        readResponse(await api.GET("/admin/documents", { signal })),
-      [],
+        readResponse(
+          await api.GET("/admin/documents", {
+            signal,
+            params: { query: { search: serverQuery || undefined } },
+          }),
+        ),
+      [serverQuery],
     ),
   );
   const allowed =
@@ -93,7 +103,7 @@ function SubmittedDocuments({ account }: { account: Account }) {
   const rows = result.data?.filter(
     (row) =>
       (filter === "ALL" || row.kind === filter) &&
-      (row.personName + " " + row.title)
+      (row.personName + " " + (row.personEmail ?? "") + " " + row.title)
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
@@ -104,19 +114,15 @@ function SubmittedDocuments({ account }: { account: Account }) {
           <div>
             <h2>Submitted records</h2>
             <p className="muted">
-              Patient registrations, recorded consent choices, and doctor-signed
-              summaries available to your role.
+              Patient registrations, doctor registration forms, supporting
+              documents, signed acknowledgements and consultation summaries
+              available to your role.
             </p>
           </div>
           <button className="button outline small" onClick={result.reload}>
             <RotateCw size={16} aria-hidden="true" /> Refresh records
           </button>
         </div>
-        <p className="document-scope">
-          Private uploads stay in their owner’s account. Agreement signing is
-          not yet available; consent choices are recorded acknowledgements, not
-          signed agreements.
-        </p>
         {!allowed ? (
           <p>
             Your account does not have access to submitted records. Ask an
@@ -131,7 +137,7 @@ function SubmittedDocuments({ account }: { account: Account }) {
                 <input
                   type="search"
                   value={query}
-                  placeholder="Search by name or document"
+                  placeholder="Search by name or email"
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </label>
@@ -144,10 +150,20 @@ function SubmittedDocuments({ account }: { account: Account }) {
                   <option value="ALL">All documents</option>
                   <option value="REGISTRATION">Client registrations</option>
                   <option value="CARE_PERMISSIONS">Care permissions</option>
+                  <option value="DOCTOR_REGISTRATION">
+                    Doctor registrations
+                  </option>
+                  <option value="DOCTOR_CERTIFICATE">
+                    Doctor supporting documents
+                  </option>
+                  <option value="DOCTOR_SIGNED_DOCUMENT">
+                    Doctor signed acknowledgements
+                  </option>
                   <option value="CONSULTATION">Signed summaries</option>
                 </select>
               </label>
             </div>
+            {downloadError && <p role="alert">{downloadError}</p>}
             {!result.data ? (
               <Loading error={result.error} retry={result.reload} />
             ) : (
@@ -172,12 +188,62 @@ function SubmittedDocuments({ account }: { account: Account }) {
                             {row.personName} ·{" "}
                             {row.personRole === "DOCTOR" ? "Doctor" : "Patient"}
                           </p>
+                          {row.personEmail && (
+                            <p className="muted">{row.personEmail}</p>
+                          )}
                           <span className="muted">
                             {new Date(row.recordedAt).toLocaleDateString()} ·{" "}
                             {row.status}
                           </span>
                         </div>
-                        {row.kind === "REGISTRATION" ? (
+                        {row.kind === "DOCTOR_CERTIFICATE" &&
+                        row.downloadPath ? (
+                          <div className="stack">
+                            <a
+                              className="button outline small"
+                              href={apiBase + row.downloadPath}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Open document
+                            </a>
+                            <Link
+                              className="text-link"
+                              to={portalPath(
+                                "enrolments/" + row.doctorId + "/credentials",
+                              )}
+                            >
+                              View application
+                            </Link>
+                          </div>
+                        ) : row.kind === "DOCTOR_REGISTRATION" ? (
+                          <button
+                            className="button outline small"
+                            onClick={() => setRegistrationId(row.doctorId)}
+                          >
+                            View registration
+                          </button>
+                        ) : row.kind === "DOCTOR_SIGNED_DOCUMENT" ? (
+                          <button
+                            className="button outline small"
+                            onClick={async () => {
+                              setDownloadError("");
+                              try {
+                                const file = readResponse(
+                                  await api.GET(
+                                    "/doctor-document-submissions/{id}/download",
+                                    pathParams(row.id),
+                                  ),
+                                );
+                                window.location.assign(file.url);
+                              } catch (error) {
+                                setDownloadError(messageFor(error));
+                              }
+                            }}
+                          >
+                            Open signed copy
+                          </button>
+                        ) : row.kind === "REGISTRATION" ? (
                           <Link
                             className="button outline small"
                             to={portalPath(
@@ -226,6 +292,17 @@ function SubmittedDocuments({ account }: { account: Account }) {
           </>
         )}
       </section>
+      {registrationId && (
+        <div className="stack">
+          <button
+            className="button outline small"
+            onClick={() => setRegistrationId(undefined)}
+          >
+            Close registration
+          </button>
+          <DoctorRegistrationForm doctorId={registrationId} />
+        </div>
+      )}
       {selected && (
         <DocumentDetail
           key={selected.kind + selected.id}
@@ -285,8 +362,7 @@ function DocumentDetail({
       ) : (
         <>
           <p>
-            {data.personName} · {new Date(data.recordedAt).toLocaleString()} ·{" "}
-            {data.version}
+            {data.personName} · {new Date(data.recordedAt).toLocaleString()}
           </p>
           {data.consent && (
             <>

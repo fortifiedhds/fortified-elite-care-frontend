@@ -2,7 +2,7 @@
 
 ## Administrator Documents
 
-The default Submitted records tab lists recent submitted client registrations, recorded patient care permissions and doctor-signed consultation summaries. My private files retains the previous private upload area.
+The default Submitted records tab lists recent submitted client registrations, recorded patient care permissions, doctor registration forms, supporting documents, signed acknowledgements and doctor-signed consultation summaries. FEC reference documents contains engineer-supplied originals for enrolment reviewers. The private-file history tab and its unused component have been removed. Existing stored files and owner-protected download endpoints are preserved; the admin interface does not request the private-file list.
 
 The admin’s existing grants govern access: ENROLMENTS_MANAGE permits registration and consent review; SUMMARIES_PUBLISH permits signed summary review. No additional document permission is introduced. An administrator with neither grant sees a clear access explanation.
 
@@ -11,6 +11,8 @@ Search matches document title or person name, ignoring case and surrounding whit
 Review registration opens the existing enrolment review route, where official-use fields and registration answers are editable with a required amendment reason and retained history. View record opens an accessible section below the index for read-only consent or summary details. Opening a record moves focus to its section; closing returns focus to the button that opened it. The request is cancelled on unmount or record change. A failed load offers Try again. Refresh records reloads the index.
 
 Consent detail shows the latest saved revision, including withdrawals and authorised contacts. Initial signup choices also appear when no revised consent exists. These records are labelled recorded acknowledgements, not signed agreements. A signed summary shows doctor, patient, visit date, summary and release status; private clinical observations and original-note addenda are outside this admin view.
+
+The general document list does not display an agreement-signing availability banner. That former notice referred to patient service-agreement online signing, not the working doctor download/sign/reupload flow. Care-permission details describe the patient's recorded choices and withdrawals when opened. The service-agreement screen retains its own signing status.
 
 Other users’ private files are never included. Patient and doctor Documents now provide role-relevant care records instead of private storage. Doctor certificate submission and approved-doctor signing-document returns are implemented as explicit workflows. See [the current reference](enrolment-payments-and-visits.md). See [document workflow audit](document-workflow-audit.md) for the source-material mapping. Agreement signing remains unavailable. Future submissions and executed agreements need explicit workflows before they can appear in this index.
 
@@ -44,4 +46,4 @@ Header, footer and recovery links use siteHref so they reach the public website 
 
 ## Tests
 
-test/unit/documents-feedback.test.tsx covers records, filtering, consent and summary details, private files, access guidance, retries, retired Billing, safe error mapping and complete 404 navigation. Existing authentication, portal and hosting tests also remain required.
+test/unit/documents-feedback.test.tsx covers records, filtering, consent and summary details, the two document tabs and absence of private-file requests, access guidance, retries, retired Billing, safe error mapping and complete 404 navigation. Existing authentication, portal and hosting tests also remain required.

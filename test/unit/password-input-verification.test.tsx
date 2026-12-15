@@ -216,15 +216,19 @@ describe("verification recovery", () => {
       "/register?role=doctor",
     );
     for (const [label, value] of [
-      ["Full name", "Synthetic Doctor"],
+      ["First name", "Synthetic"],
+      ["Surname (last name)", "Doctor"],
       ["Email address", "doctor@example.test"],
       ["Password", "synthetic passphrase"],
       ["Area you cover for home visits", "Central"],
       ["MDCN Folio Number", "MDCN123"],
     ])
-      fireEvent.change(screen.getByLabelText(new RegExp("^" + label)), {
-        target: { value },
-      });
+      fireEvent.change(
+        screen.getByLabelText(label === "Password" ? /^Password/ : label),
+        {
+          target: { value },
+        },
+      );
     fireEvent.click(
       screen.getByRole("button", { name: "Verify email and continue" }),
     );

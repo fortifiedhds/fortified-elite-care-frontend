@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import type { Dashboard } from "../../../shared/api/client";
 import { api, pathParams, readResponse } from "../../../shared/api/client";
@@ -24,6 +25,12 @@ export function AvailableVisits({
       title="Requests in your service area"
       detail="Choose a suitable date. Patient details become available after assignment."
     >
+      {data.doctorDocumentsComplete === false && (
+        <p className="feedback">
+          Read the practice manual and upload its signed acknowledgement before
+          accepting visits. <Link to="/portal/documents">Open Documents</Link>
+        </p>
+      )}
       {data.available.length ? (
         <div className="stack">
           {data.available.map((visit) => (
@@ -61,7 +68,9 @@ export function AvailableVisits({
                     <button
                       className="button primary small"
                       type="button"
-                      disabled={busy || !time}
+                      disabled={
+                        busy || !time || data.doctorDocumentsComplete === false
+                      }
                       onClick={async () => {
                         await act(
                           async () =>
@@ -84,7 +93,7 @@ export function AvailableVisits({
                 <button
                   className="button primary small"
                   type="button"
-                  disabled={busy}
+                  disabled={busy || data.doctorDocumentsComplete === false}
                   onClick={() => {
                     setTime("");
                     setReviewing(visit.id);

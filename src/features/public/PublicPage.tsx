@@ -15,6 +15,7 @@ import { HeroArt, hasHeroArt } from "./components/HeroArt";
 import { Footer, PublicHeader } from "./components/PublicLayout";
 import { publicInfo } from "./content";
 import { ContactSection } from "./components/ContactSection";
+import { DoctorOnboardingJourney } from "./components/DoctorOnboardingJourney";
 
 export function PublicPage({
   page,
@@ -59,7 +60,7 @@ export function PublicPage({
         <section className="wrap section stack">
           {page === "how-it-works" && (
             <>
-              <Steps />
+              <Steps mobileStack />
               <p className="feedback">
                 Choose a monthly pattern, such as every third Friday. We’ll
                 confirm your doctor and appointment time separately.
@@ -72,7 +73,7 @@ export function PublicPage({
                 {/* <p className="eyebrow">CARE PACKAGES</p> */}
                 <h2>What’s included in each package</h2>
               </div>
-              <PackageCards />
+              <PackageCards mobileStack />
               <p className="feedback">
                 Routine services don’t replace hospital care. For emergencies,
                 seek immediate medical care.
@@ -81,11 +82,28 @@ export function PublicPage({
           )}
           {page === "about" && (
             <>
-              <p className="lede">
-                Fortified Elite Care is a service of Fortified Health and
-                Development Solutions Limited · RC 8235307.
-              </p>
+              <section
+                className="about-purpose"
+                aria-labelledby="about-purpose-title"
+              >
+                <h2 id="about-purpose-title">Bringing routine care closer.</h2>
+                <div className="stack">
+                  <p>
+                    Regular health checks can be difficult to fit around limited
+                    mobility, transport or a busy working life. FEC brings
+                    planned, doctor-led care into familiar surroundings, with
+                    time to listen and understand each person’s needs.
+                  </p>
+                  <p>
+                    Our purpose is to support preventive care, ongoing health
+                    monitoring and independence, while helping clients stay
+                    connected to their usual healthcare providers.
+                  </p>
+                </div>
+              </section>
+              <h2 className="about-values-title">What guides our care</h2>
               <Steps
+                mobileStack
                 entries={[
                   {
                     icon: Heart,
@@ -107,11 +125,51 @@ export function PublicPage({
                   },
                 ]}
               />
+              <section
+                className="about-care-context"
+                aria-label="Our approach and organisation"
+              >
+                <div className="stack">
+                  <h2>Care that stays connected.</h2>
+                  <p>
+                    From the first baseline assessment to monthly visits, our
+                    doctors review how you’re doing, offer practical guidance
+                    and help coordinate follow-up or referrals when needed.
+                    Families and carers can be involved with your permission.
+                  </p>
+                  <p className="muted">
+                    FEC provides planned, routine home healthcare. It is not an
+                    emergency service or a substitute for hospital care.
+                  </p>
+                </div>
+                <div className="stack">
+                  <h3>
+                    Part of Fortified Health and Development Solutions Limited
+                  </h3>
+                  <p>
+                    Fortified Elite Care is the home healthcare service of our
+                    parent company, registered in Nigeria as RC 8235307. We
+                    bring its focus on accessible, compassionate care into the
+                    home, supporting older adults, busy professionals and other
+                    adults who want regular health monitoring.
+                  </p>
+                  <a
+                    className="text-link"
+                    href="https://www.fortifiedhds.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Meet our parent organisation
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </section>
             </>
           )}
           {page === "for-families" && (
             <>
               <Steps
+                mobileStack
                 entries={[
                   {
                     icon: UserRound,
@@ -139,6 +197,7 @@ export function PublicPage({
           {page === "for-doctors" && (
             <>
               <Steps
+                mobileStack
                 entries={[
                   {
                     icon: Heart,
@@ -160,18 +219,7 @@ export function PublicPage({
                   },
                 ]}
               />
-              <section className="panel">
-                <h2>Before your first visit</h2>
-                <p>
-                  Create your account and verify your email, then add your MDCN
-                  Folio Number and service area. In My application, upload your
-                  University Medical Certificate and MDCN Certificate of
-                  Registration. Our team will help you through credential
-                  review. Once approved, you can access visit requests and your
-                  FEC welcome resources, including any documents to download,
-                  sign and return.
-                </p>
-              </section>
+              <DoctorOnboardingJourney />
             </>
           )}
           {page === "faq" && (

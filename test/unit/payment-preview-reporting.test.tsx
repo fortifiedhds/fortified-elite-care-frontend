@@ -122,7 +122,7 @@ it("shows the paid receipt, preserves PDF downloading and dismisses via Escape c
       .getAttribute("href"),
   ).toBe(apiBase + "/billing/invoices/renewal/pdf");
   fireEvent.click(
-    within(modal).getByRole("heading", { name: "Gold monthly care" }),
+    within(modal).getByRole("heading", { name: "Gold · 1-month care" }),
   );
   expect(screen.getByRole("dialog")).toBeTruthy();
   fireEvent(modal, new Event("cancel", { cancelable: true }));

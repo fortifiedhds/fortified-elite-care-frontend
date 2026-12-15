@@ -26,7 +26,7 @@ Patient Documents links to registration, baseline self-report, care permissions,
 
 Doctor Documents links to assigned visits for digital consultation notes and assessments. Approved doctors can download the existing welcome pack. Pending doctors see the approval requirement instead of a download or clinical form link.
 
-Admin Documents retains its submitted-record index and the previously approved admin-only private-file tab. The generic GET/POST /files library now requires an approved administrator. Existing stored files are not deleted; the download endpoint retains owner checks for legacy links.
+Admin Documents contains Submitted records and FEC reference documents. The private-file history tab has been removed. Existing stored files are not deleted; the legacy GET /files and download endpoints retain administrator and owner checks. Generic POST /files uploads remain unavailable.
 
 The index does not claim that digital records are downloadable PDFs. Patient consent copies, executed agreements, consultation exports and other approved outputs need their own defined export/release workflows.
 
@@ -37,3 +37,7 @@ For each replacement file, record its purpose, completing role, required fields 
 A required upload should be tied to a named requirement and submission record, with patient/doctor ownership, explicit admin review access, submission time, version/replacement history and status. Returned documents should be available to the intended user for download and correction when appropriate. Administrator private storage is not a substitute for that workflow.
 
 This supporting-file submission/review workflow is not yet implemented. The revised source documents will determine which specific requirements it needs.
+
+## 14 December 2026 document ownership correction
+
+FEC source documents are supplied through the backend engineering catalogue. Admin publishing and new generic private-file uploads are removed. Doctors retain signed-return uploads; admins review/download returned copies and existing file history. This supersedes earlier upload/publishing descriptions. See [backend-managed doctor documents](backend-managed-doctor-documents.md).

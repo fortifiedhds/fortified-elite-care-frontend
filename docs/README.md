@@ -1,5 +1,11 @@
 # Fortified Elite Care web documentation
 
+See [signed-in devices](signed-in-devices.md) for the shared account Settings list, current-browser marker and unchanged OTP global logout.
+
+See [About page content](about-content.md) for the supplied content sources, public copy boundaries and the reminder/email clarification.
+
+See [backend-managed doctor documents](backend-managed-doctor-documents.md) for read-only admin document review and doctor signed returns.
+
 See [report choices, payment previews and notification refinements](payment-and-report-refinements.md) for the latest UI changes and existing sharing limits.
 
 See the [meeting requirements audit](meeting-requirements-audit.md) for the full checklist, approved-user access and dashboard metric definitions.
@@ -35,3 +41,7 @@ See [documents and feedback](documents-and-feedback.md) for submitted admin reco
 | [Testing](testing.md)                                            | Unit and component suites, fixtures, coverage and CI                               |
 
 The sibling API repository contains the server contract and the [checkout and agreement decisions](../../fortified-elite-care-backend/docs/checkout-and-agreement.md). See [domains and deployment](domains-and-deployment.md) for the public, dashboard and admin hosts, Cloudflare worker and HTTP 404 behavior.
+
+See [medical officer onboarding, documents and revised pricing](team-documents-and-pricing.md) for the current flows and manual test checklist.
+
+FEC is currently an **internal pilot**, not launched to market. The intended branches are `develop` for pilot and `main` for market production once launch is confirmed. See [pilot names and document review](pilot-name-and-document-review.md).

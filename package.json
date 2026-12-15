@@ -10,6 +10,7 @@
     "dev": "vite --host 127.0.0.1 --strictPort",
     "build": "tsc --noEmit && vite build && node scripts/build-hosting.mjs",
     "preview": "vite preview --host 127.0.0.1",
+    "generate:catalog": "node scripts/generate-package-catalog.mjs",
     "generate:api": "openapi-typescript ../fortified-elite-care-backend/openapi.json -o src/shared/api/schema.ts",
     "test": "vitest run",
     "test:watch": "vitest",

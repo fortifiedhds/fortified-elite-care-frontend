@@ -1,0 +1,115 @@
+{
+  "version": "fec-pricing-20261215",
+  "currency": "NGN",
+  "intervals": [
+    {
+      "months": 1,
+      "label": "Monthly"
+    },
+    {
+      "months": 3,
+      "label": "Quarterly"
+    },
+    {
+      "months": 6,
+      "label": "Six monthly"
+    },
+    {
+      "months": 12,
+      "label": "Yearly"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ONE_ADULT",
+      "label": "One adult",
+      "adults": 1
+    },
+    {
+      "id": "TWO_SAME_LOCATION",
+      "label": "Two adults in the same location",
+      "adults": 2
+    },
+    {
+      "id": "TWO_SEPARATE_LOCATIONS",
+      "label": "Two adults in separate locations",
+      "adults": 2
+    }
+  ],
+  "packages": [
+    {
+      "name": "Silver",
+      "subtitle": "Essential home health support",
+      "features": [
+        "Scheduled monthly home visit by a medical doctor",
+        "Blood pressure, general physical assessment and vital signs check",
+        "Assessment of any baseline medical conditions",
+        "Health education and wellness advice",
+        "General nutritional assessment",
+        "Medication review and adherence support",
+        "Environmental health and safety risk assessment",
+        "General family/community physician oversight",
+        "Quarterly report"
+      ],
+      "rates": {
+        "ONE_ADULT": {
+          "1": 8500000,
+          "3": 24225000,
+          "6": 45900000,
+          "12": 81600000
+        },
+        "TWO_SAME_LOCATION": {
+          "1": 16150000,
+          "3": 44816300,
+          "6": 82620000,
+          "12": 142800000
+        },
+        "TWO_SEPARATE_LOCATIONS": {
+          "1": 16575000,
+          "3": 46027500,
+          "6": 84915000,
+          "12": 146880000
+        }
+      }
+    },
+    {
+      "name": "Platinum",
+      "subtitle": "Enhanced (premium) health and wellness care",
+      "features": [
+        "Everything in Silver",
+        "Comprehensive assessments and periodic half yearly blood tests (FBC, HbA1c, E&U, Cr, LFT, Lipid profile, PSA)",
+        "Caregiver guidance, referral support and wellness planning",
+        "Priority follow-up in between home visits",
+        "Personalised care coordination and family consultations",
+        "Detailed progress reports and tailored care plans"
+      ],
+      "rates": {
+        "ONE_ADULT": {
+          "1": 13000000,
+          "3": 37050000,
+          "6": 70200000,
+          "12": 124800000
+        },
+        "TWO_SAME_LOCATION": {
+          "1": 24700000,
+          "3": 68542500,
+          "6": 126360000,
+          "12": 218400000
+        },
+        "TWO_SEPARATE_LOCATIONS": {
+          "1": 25350000,
+          "3": 70395000,
+          "6": 129870000,
+          "12": 224640000
+        }
+      }
+    }
+  ],
+  "additionalServices": [
+    "Additional doctor visits outside the scheduled monthly consultation.",
+    "Specialist/Consultant home visit and assessment",
+    "Arrangement of nurses and carers to provide nursing care and personal support at home.",
+    "Liaison with laboratory and diagnostic centres to arrange additional blood tests, imaging and other investigations as required",
+    "Liaison with hospitals for easy referrals and In-hospital consultation "
+  ]
+}

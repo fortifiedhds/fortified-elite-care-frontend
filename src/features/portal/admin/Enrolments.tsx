@@ -204,7 +204,7 @@ export function Enrolments({
                 {account.role === "DOCTOR" && (
                   <p className="muted">
                     {account.credentialsSubmitted
-                      ? "Both certificates submitted"
+                      ? "Supporting documents submitted"
                       : "Certificates required"}
                   </p>
                 )}
@@ -215,8 +215,9 @@ export function Enrolments({
                       to={portalPath(
                         "enrolments/" + account.id + "/credentials",
                       )}
+                      state={{ enrolmentsSearch: params.toString() }}
                     >
-                      View certificates
+                      View registration and documents
                     </Link>
                   )}
               </div>
@@ -226,8 +227,9 @@ export function Enrolments({
                 <Link
                   className="button outline small"
                   to={portalPath("enrolments/" + account.id + "/credentials")}
+                  state={{ enrolmentsSearch: params.toString() }}
                 >
-                  Review certificates
+                  Review registration and documents
                 </Link>
               ) : (
                 <button

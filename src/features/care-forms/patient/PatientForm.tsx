@@ -49,7 +49,18 @@ export function PatientForm({
     );
   const initial =
     kind === "REGISTRATION" && record.data.revision === 0
-      ? { ...record.data, answers: { "email-address": account.email } }
+      ? {
+          ...record.data,
+          answers: {
+            "email-address": account.email,
+            ...(account.firstName ? { "first-name": account.firstName } : {}),
+            ...(account.lastName ? { surname: account.lastName } : {}),
+            ...(account.otherNames
+              ? { "middle-name": account.otherNames }
+              : {}),
+            ...record.data.answers,
+          },
+        }
       : record.data;
   return (
     <DraftWizard

@@ -1,7 +1,6 @@
 import { DoctorResources } from "../doctor-documents/DoctorResources";
-import { ArrowRight, Download, FileText } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
-import { apiBase } from "../../shared/api/client";
 import type { Account } from "../../shared/api/client";
 
 export function CareDocuments({ account }: { account: Account }) {
@@ -41,9 +40,9 @@ export function CareDocuments({ account }: { account: Account }) {
       ]
     : [
         {
-          title: "Medical certificates",
+          title: "Registration and supporting documents",
           detail:
-            "Submit and download your university medical certificate and MDCN Certificate of Registration.",
+            "Complete the medical officer form and upload or view your required supporting documents.",
           path: "credentials",
         },
         {
@@ -85,28 +84,6 @@ export function CareDocuments({ account }: { account: Account }) {
             )}
           </article>
         ))}
-        {!patient && (
-          <article className="record stack">
-            <h3>Medical officer welcome pack</h3>
-            <p className="muted">
-              Download the reference PDF with the welcome letter and company
-              information.
-            </p>
-            {approved ? (
-              <a
-                className="button outline small"
-                href={apiBase + "/resources/medical-officer-welcome"}
-              >
-                <Download size={16} aria-hidden="true" /> Download welcome pack
-                (PDF)
-              </a>
-            ) : (
-              <p className="muted">
-                Available after your application is approved.
-              </p>
-            )}
-          </article>
-        )}
       </div>
     </section>
   );

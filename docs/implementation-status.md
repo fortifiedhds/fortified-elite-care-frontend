@@ -71,3 +71,7 @@ The original meeting list was checked against the implementation. Approved-user 
 Final suites: 191 backend unit tests, 218 frontend tests and 55 PostgreSQL integration checks passed. The new integration scenario verifies exact count changes, duplicate-payment deduplication, disabled-account exclusion, 105-patient pagination, approved patient registration access and approved doctor profile access. Detailed results and remaining provider/document inputs are in meeting-requirements-audit.md. No extra schema migration is needed for the metrics.
 
 Taiwo authorised commits and pushes to both repositories after verification. Actual Paystack/SMTP/Cloudinary/mobile-browser checks and FEC-approved signing documents remain external release inputs; automated provider stubs do not claim these checks have happened.
+
+## 14 December 2026 document ownership correction
+
+FEC source documents are supplied through the backend engineering catalogue. Admin publishing and new generic private-file uploads are removed. Doctors retain signed-return uploads; admins review/download returned copies and existing file history. This supersedes earlier upload/publishing descriptions. See [backend-managed doctor documents](backend-managed-doctor-documents.md).

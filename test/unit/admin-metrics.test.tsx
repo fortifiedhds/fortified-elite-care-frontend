@@ -134,7 +134,7 @@ it("approved doctors remain searchable with identity and profile links, and filt
   ).toBe("mailto:" + record.email);
   expect(
     screen
-      .getByRole("link", { name: "View certificates" })
+      .getByRole("link", { name: "View registration and documents" })
       .getAttribute("href"),
   ).toBe("/portal/enrolments/doctor/credentials");
   expect(get).toHaveBeenCalledWith(
