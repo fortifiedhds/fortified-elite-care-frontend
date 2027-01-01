@@ -30,7 +30,8 @@ export function authReturnPath(value: unknown, admin: boolean) {
   )
     return undefined;
   if (admin)
-    return value.startsWith(adminConsolePath + "/enrolments/") &&
+    return (value.startsWith(adminConsolePath + "/enrolments/") ||
+      value === adminConsolePath + "/doctor-payments") &&
       isAppRoute(value, "admin")
       ? value
       : undefined;

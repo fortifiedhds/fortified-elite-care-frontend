@@ -1,5 +1,11 @@
 import { patternLabel } from "../../shared/lib/monthly-schedule";
-import { Bell, CalendarDays, ClipboardCheck, FileText } from "lucide-react";
+import {
+  Bell,
+  CalendarDays,
+  ClipboardCheck,
+  FileText,
+  WalletCards,
+} from "lucide-react";
 import type { Dashboard } from "../../shared/api/client";
 import { apiBase } from "../../shared/api/client";
 import { dateLabel } from "../../shared/lib/dates";
@@ -21,7 +27,9 @@ export function Overview({ data }: { data: Dashboard }) {
           .filter((v) => v.status === "ASSIGNED" && v.date >= data.serviceToday)
           .sort((a, b) => a.date.localeCompare(b.date))[0];
   const summaries = data.visits.filter((visit) => visit.summary).length;
-  const unread = data.notifications.filter((item) => !item.read).length;
+  const unread =
+    data.unreadNotifications ??
+    data.notifications.filter((item) => !item.read).length;
   const metrics =
     role === "ADMIN"
       ? []
@@ -84,6 +92,11 @@ export function Overview({ data }: { data: Dashboard }) {
                 ? "Find eligible home visits and document your completed checkups."
                 : "Manage your routine checkups and see updates from the care team."}
         </p>
+        {role === "DOCTOR" && data.account.reviewStatus === "APPROVED" && (
+          <TextLink to={portalPath("wallet")}>
+            <WalletCards size={18} aria-hidden="true" /> Open wallet
+          </TextLink>
+        )}
         {data.preferredWeek != null && data.preferredWeekday != null && (
           <p>
             {patternLabel(data.preferredWeek, data.preferredWeekday)} of the
@@ -113,8 +126,8 @@ export function Overview({ data }: { data: Dashboard }) {
         data.account.reviewStatus === "APPROVED" &&
         data.doctorDocumentsComplete === false && (
           <Panel
-            title="Sign your manual acknowledgement"
-            detail="Read the practice manual and upload its signed acknowledgement page before accepting visits."
+            title="Complete your required signed documents"
+            detail="Read the practice manual and medical officer service agreement, then upload their completed signed pages before accepting visits."
           >
             <TextLink to={portalPath("documents")}>Open Documents</TextLink>
           </Panel>

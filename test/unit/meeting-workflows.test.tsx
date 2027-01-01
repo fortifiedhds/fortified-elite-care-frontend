@@ -185,16 +185,13 @@ describe("meeting requirements", () => {
     view(
       <DraftWizard
         definition={definition}
-        initial={{ version: "test", revision: 0, answers: {} }}
+        initial={{ version: "test", revision: 1, draftStep: 1, answers: {} }}
         onSave={onSave}
         exit="/portal"
         description="Enrolment"
         submitLabel="Complete enrolment"
       />,
     );
-    await userEvent
-      .setup()
-      .click(screen.getByRole("button", { name: "2. Last" }));
     await userEvent
       .setup()
       .click(screen.getByRole("button", { name: "Complete enrolment" }));

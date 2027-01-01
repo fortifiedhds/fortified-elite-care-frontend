@@ -68,11 +68,17 @@ const permissions = {
   },
   recipients: [],
 };
-const formBody = (answers: Answers, submit = false, revision = 0) => ({
+const formBody = (
+  answers: Answers,
+  submit = false,
+  revision = 0,
+  draftStep = 0,
+) => ({
   version,
   answers,
   submit,
   revision,
+  draftStep,
 });
 
 describe("registration and assessment wizard", () => {
@@ -111,7 +117,12 @@ describe("registration and assessment wizard", () => {
   });
 
   it("resumes a stored draft at the next incomplete step and submits all selected control values", async () => {
-    const stored = { version, revision: 2, answers: { "first-name": "Ada" } };
+    const stored = {
+      version,
+      revision: 2,
+      draftStep: 1,
+      answers: { "first-name": "Ada" },
+    };
     const onSave = vi.fn(async () => ({
       ...stored,
       revision: 3,
@@ -149,6 +160,7 @@ describe("registration and assessment wizard", () => {
         },
         true,
         2,
+        1,
       ),
     );
     expect(await screen.findByText(/This form is read only/)).toBeTruthy();
@@ -239,10 +251,7 @@ describe("registration and assessment wizard", () => {
       <ClinicianBaseline id="visit-1" />,
       "/portal/assigned/visit-1/baseline",
     );
-    await screen.findByText("Submitted patient self-report");
-    await userEvent
-      .setup()
-      .click(screen.getByText("Submitted patient self-report"));
+    await screen.findByRole("heading", { name: "Patient baseline assessment" });
     expect(screen.getByText("Patient answer")).toBeTruthy();
     await userEvent
       .setup()
@@ -412,30 +421,47 @@ describe("care permissions, consultation and official review", () => {
     ).toBeTruthy();
   });
 
-  it("loads a submitted registration and records client number and requested package separately", async () => {
+  it("shows account and payment facts without official-use editing controls", async () => {
     reply("GET", {
       "/forms/{kind}/definition": ok(definition),
       "/admin/registrations/{id}": ok({
         ...initial,
         answers: { "first-name": "Ada" },
         submittedAt: timestamp,
+        clientNumber: "FEC-100001",
+        approvalStatus: "APPROVED",
+        payment: {
+          package: "Platinum",
+          status: "PAID",
+          amount: 13000000,
+          currency: "NGN",
+          interval: 1,
+          invoiceNumber: "OLD",
+          dueAt: timestamp,
+          currentCoverage: true,
+          nextPaymentDueAt: "2099-01-15T00:00:00Z",
+        },
       }),
     });
-    const patch = reply("PATCH", { "/admin/registrations/{id}": ok(true) });
     view(<RegistrationReview id={patient.id} />);
-    expect(await screen.findByText("Ada")).toBeTruthy();
-    const user = userEvent.setup();
-    await user.type(screen.getByLabelText("Client number"), "FEC-100");
-    await user.selectOptions(
-      screen.getByLabelText("Requested package"),
-      "Platinum",
-    );
-    await user.click(screen.getByRole("button", { name: "Save review" }));
-    expect(patch).toHaveBeenCalledWith("/admin/registrations/{id}", {
-      params: { path: { id: patient.id } },
-      body: { clientNumber: "FEC-100", requestedPackage: "Platinum" },
-    });
-    expect(await screen.findByText("Review recorded.")).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", { name: "Account overview" }),
+    ).toBeTruthy();
+    expect(screen.getByText("FEC-100001")).toBeTruthy();
+    expect(screen.getByText("Approved")).toBeTruthy();
+    expect(screen.getByText("Paid")).toBeTruthy();
+    expect(screen.getByText("Platinum")).toBeTruthy();
+    expect(screen.getByText("₦130,000.00")).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: "View payment history" })
+        .getAttribute("href"),
+    ).toContain(`/enrolments/${patient.id}/payments`);
+    expect(screen.queryByRole("button", { name: "Save review" })).toBeNull();
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByLabelText("Client number")).toBeNull();
+    expect(api.PATCH).not.toHaveBeenCalled();
+    expect(api.POST).not.toHaveBeenCalled();
   });
 });
 
@@ -472,13 +498,17 @@ describe("quote and agreement pages", () => {
     expect(api.POST).not.toHaveBeenCalled();
   });
 
-  it("shows agreement terms as information and keeps permissions separate", async () => {
+  it("keeps signed agreement returns separate from care permissions", async () => {
+    reply("GET", {});
     view(<ServiceAgreement />);
-    await userEvent.setup().click(screen.getByText("Fees and payment"));
     expect(
-      screen.getByText(/care team will provide your agreed fee/),
+      await screen.findByRole("heading", { name: "Your service agreement" }),
     ).toBeTruthy();
-    expect(screen.getByText("Online signing is not available.")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Care permissions are recorded separately from the service agreement.",
+      ),
+    ).toBeTruthy();
     expect(
       screen
         .getByRole("link", { name: "Review care permissions" })

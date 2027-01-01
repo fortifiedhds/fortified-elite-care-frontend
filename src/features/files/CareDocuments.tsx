@@ -29,7 +29,7 @@ export function CareDocuments({ account }: { account: Account }) {
         {
           title: "Service agreement",
           detail:
-            "Review the agreement information. Online signing is not available yet.",
+            "Read, complete and sign the agreement, then upload the full copy or the completed and signed pages.",
           path: "agreement",
         },
         {
@@ -58,7 +58,7 @@ export function CareDocuments({ account }: { account: Account }) {
       <h2>{patient ? "Your care records" : "Clinical forms and resources"}</h2>
       <p>
         {patient
-          ? "Your forms and records are completed in the portal. You do not need to download and upload them again."
+          ? "Complete your registration and care forms in the portal. Download your service agreement separately, complete and sign it, then return your signed copy."
           : "Complete consultation notes directly in your assigned visits. Signed notes support addenda for later corrections."}
       </p>
       {!patient && approved && <DoctorResources />}

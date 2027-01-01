@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { PublicPage } from "../../src/features/public/PublicPage";
+import { PublicHome } from "../../src/features/public/PublicHome";
 import { PaymentOptionsComparison } from "../../src/features/billing/PaymentOptionsComparison";
 import { view } from "../fixtures";
 
@@ -10,17 +11,17 @@ it("publishes all 24 approved prices with their payment periods and adult covera
     {
       coverage: "One adult",
       Silver: ["85,000.00", "242,250.00", "459,000.00", "816,000.00"],
-      Platinum: ["130,000.00", "370,500.00", "702,000.00", "1,248,000.00"],
+      Platinum: ["115,000.00", "327,750.00", "621,000.00", "1,104,000.00"],
     },
     {
       coverage: "Two adults in the same location",
-      Silver: ["161,500.00", "448,163.00", "826,200.00", "1,428,000.00"],
-      Platinum: ["247,000.00", "685,425.00", "1,263,600.00", "2,184,000.00"],
+      Silver: ["161,500.00", "448,000.00", "826,200.00", "1,428,000.00"],
+      Platinum: ["218,500.00", "606,500.00", "1,117,800.00", "1,932,000.00"],
     },
     {
       coverage: "Two adults in separate locations",
-      Silver: ["165,750.00", "460,275.00", "849,150.00", "1,468,800.00"],
-      Platinum: ["253,500.00", "703,950.00", "1,298,700.00", "2,246,400.00"],
+      Silver: ["165,750.00", "460,275.00", "849,000.00", "1,468,800.00"],
+      Platinum: ["224,250.00", "622,725.00", "1,148,850.00", "1,987,200.00"],
     },
   ];
   expect(screen.getAllByRole("table")).toHaveLength(3);
@@ -78,8 +79,49 @@ it("lists all five additional services separately with a quote enquiry instead o
       .getAttribute("href"),
   ).toBe("/contact");
   expect(screen.queryAllByRole("table")).toHaveLength(0);
-  expect(screen.getByText(/₦85,000\.00 \/ month/)).toBeTruthy();
-  expect(screen.getByText(/₦816,000\.00 \/ year/)).toBeTruthy();
-  expect(screen.getByText(/₦130,000\.00 \/ month/)).toBeTruthy();
-  expect(screen.getByText(/₦1,248,000\.00 \/ year/)).toBeTruthy();
+  expect(screen.getByText("₦85,000.00")).toBeTruthy();
+  expect(screen.getByText("₦816,000.00")).toBeTruthy();
 });
+
+it.each(["home", "services"] as const)(
+  "shows the Platinum offer beside its struck-through original prices on %s",
+  (page) => {
+    view(
+      page === "home" ? (
+        <PublicHome signedIn={false} />
+      ) : (
+        <PublicPage page="services" signedIn={false} />
+      ),
+      page === "home" ? "/" : "/services",
+    );
+    const platinum = screen
+      .getByRole("heading", { name: "Platinum" })
+      .closest("article")!;
+    expect(within(platinum).getByText("Limited offer")).toBeTruthy();
+    expect(
+      within(platinum).getByText("₦130,000.00").closest("del"),
+    ).toBeTruthy();
+    expect(
+      within(platinum).getByText("₦1,248,000.00").closest("del"),
+    ).toBeTruthy();
+    expect(
+      within(platinum).getByText("₦115,000.00").closest("strong"),
+    ).toBeTruthy();
+    expect(
+      within(platinum).getByText("₦1,104,000.00").closest("strong"),
+    ).toBeTruthy();
+    expect(within(platinum).getByText("₦130,000.00").parentElement).toBe(
+      within(platinum).getByText("₦115,000.00").parentElement,
+    );
+    const silver = screen
+      .getByRole("heading", { name: "Silver" })
+      .closest("article")!;
+    expect(silver.querySelector("del")).toBeNull();
+    expect(within(silver).queryByText("Limited offer")).toBeNull();
+    expect(
+      within(platinum)
+        .getByRole("link", { name: "Choose Platinum" })
+        .getAttribute("href"),
+    ).toBe("/register");
+  },
+);

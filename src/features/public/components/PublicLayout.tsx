@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Brand } from "../../../shared/ui/Brand";
 import { siteHref } from "../../../shared/lib/sites";
 import { useMobileMenu } from "../../../shared/hooks/useMobileMenu";
+import { CookiePreferences } from "./CookiePreferences";
 
 export function PublicHeader({ signedIn }: { signedIn: boolean }) {
   const {
@@ -100,9 +101,8 @@ export function Footer() {
           <Link to={siteHref("public", "/privacy")}>
             Privacy and confidentiality
           </Link>
-          <Link to={siteHref("public", "/terms")}>
-            Terms and service agreement
-          </Link>
+          <Link to={siteHref("public", "/terms")}>Terms and conditions</Link>
+          <CookiePreferences />
           <Link to={siteHref("public", "/for-doctors")}>For doctors</Link>
         </nav>
       </div>

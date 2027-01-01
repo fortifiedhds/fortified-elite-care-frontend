@@ -50,12 +50,19 @@ export const navigation: Record<Account["role"], Tab[]> = {
     { path: "credentials", label: "My application", icon: FileText },
     { path: "available", label: "Available requests", icon: CalendarDays },
     { path: "assigned", label: "Assigned visits", icon: ClipboardCheck },
+    { path: "wallet", label: "Wallet", icon: WalletCards },
     inbox,
     documents,
     settings,
   ],
   ADMIN: [
     overview,
+    {
+      path: "doctor-payments",
+      label: "Doctor payments",
+      icon: WalletCards,
+      permission: "DOCTOR_PAYMENTS_MANAGE",
+    },
     {
       path: "enrolments",
       label: "Enrolments",

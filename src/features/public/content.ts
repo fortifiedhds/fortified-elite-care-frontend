@@ -36,7 +36,7 @@ export const questions = [
   ],
   [
     "What do the packages cost?",
-    "Silver starts at ₦85,000 and Platinum at ₦130,000 per month for one adult. Discounted quarterly, six-month, annual and two-adult options are available in Payments.",
+    "Silver starts at ₦85,000 and Platinum at ₦115,000 per month for one adult. Discounted quarterly, six-month, annual and two-adult options are available in Payments.",
   ],
   [
     "Can I use this in an emergency?",
@@ -86,13 +86,13 @@ export const publicInfo = {
   ],
   privacy: [
     "Privacy",
-    "Privacy and confidentiality",
-    "Contact the care team for the current privacy notice and questions about how your information is handled.",
+    "Privacy notice",
+    "How Fortified Health and Development Solutions Limited handles your personal information under the Fortified Elite Care Programme.",
   ],
   terms: [
     "Service terms",
-    "Terms and service agreement",
-    "Your service agreement is separate from clinical consent. Review your package, agreed fees and responsibilities with the care team.",
+    "Terms and conditions",
+    "The terms governing enrolment, access and use of the Fortified Elite Care Programme.",
   ],
 } as const;
 

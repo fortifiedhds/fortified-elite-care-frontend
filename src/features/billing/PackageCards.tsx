@@ -6,6 +6,7 @@ import { MobileCardStack } from "../../shared/ui/MobileCardStack";
 export const packages = catalog.packages.map((plan) => ({
   ...plan,
   items: plan.features,
+  promotion: "promotion" in plan ? plan.promotion : undefined,
 }));
 export function PackageCards({
   mobileStack = false,
@@ -17,25 +18,39 @@ export function PackageCards({
   return (
     <div className="stack">
       <MobileCardStack enabled={mobileStack} className="package-grid">
-        {packages.map(({ name, subtitle, items, rates }, i) => (
+        {packages.map(({ name, subtitle, items, rates, promotion }, i) => (
           <article
             className={
               "package" + (name === "Platinum" ? " package-featured" : "")
             }
             key={name}
           >
+            {promotion && (
+              <span className="package-offer-badge">{promotion.label}</span>
+            )}
             <p className="eyebrow">CARE PACKAGE 0{i + 1}</p>
             <h3>{name}</h3>
             <p>{subtitle}</p>
             <p className="package-rates">
-              <span>
-                <strong>{money(rates.ONE_ADULT["1"])} / month</strong> · one
-                adult
-              </span>
-              <span>
-                <strong>{money(rates.ONE_ADULT["12"])} / year</strong> · one
-                adult
-              </span>
+              {(["1", "12"] as const).map((period) => (
+                <span className="package-price-row" key={period}>
+                  {promotion && (
+                    <del className="package-price-before">
+                      <span className="sr-only">Previous price: </span>
+                      {money(promotion.previousRates.ONE_ADULT[period])}
+                    </del>
+                  )}
+                  <strong>
+                    {promotion && (
+                      <span className="sr-only">Offer price: </span>
+                    )}
+                    {money(rates.ONE_ADULT[period])}
+                  </strong>
+                  <span className="package-price-unit">
+                    / {period === "1" ? "month" : "year"} · one adult
+                  </span>
+                </span>
+              ))}
             </p>
             <ul>
               {items.map((item) => (

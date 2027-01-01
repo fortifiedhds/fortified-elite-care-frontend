@@ -4,7 +4,8 @@ import type { Visit } from "../../../shared/api/client";
 import { dateLabel } from "../../../shared/lib/dates";
 
 const statusLabels = {
-  AVAILABLE: "Awaiting doctor",
+  REQUESTED: "Awaiting care team",
+  AVAILABLE: "Open for doctor claims",
   ASSIGNED: "Assigned",
   COMPLETED: "Completed",
 };

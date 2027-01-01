@@ -40,7 +40,7 @@ const milestones = [
     icon: PenLine,
     title: "Read, sign and get ready",
     detail:
-      "Download your welcome pack and practice manual from Documents. Print and sign the manual’s final acknowledgement page, then upload that signed page to your portal.",
+      "Open Documents for your welcome pack, practice manual and Medical Officer Service Agreement. Complete and sign the required documents, then upload either the filled and signed pages or each whole signed document.",
   },
 ];
 
@@ -87,8 +87,9 @@ export function DoctorOnboardingJourney() {
         <p>
           {/* <ShieldCheck size={22} aria-hidden="true" /> */}
           <span>
-            You can accept visit requests once FEC has approved your application
-            and received your signed acknowledgement.
+            Once your application is approved and your required signed documents
+            are received, you can request visits. The care team confirms each
+            assignment.
           </span>
         </p>
         <Start role="doctor" label="Start your application" />

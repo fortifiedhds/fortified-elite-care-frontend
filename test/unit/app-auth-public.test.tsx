@@ -95,8 +95,8 @@ describe("app entry and public navigation", () => {
     ["for-doctors", /Bring good care closer/],
     ["faq", /Frequently asked questions/],
     ["contact", /How can we help/],
-    ["privacy", /Privacy and confidentiality/],
-    ["terms", /Terms and service agreement/],
+    ["privacy", /Privacy notice/],
+    ["terms", /Terms and conditions/],
   ] as const)(
     "renders the %s public route with its page heading",
     (page, heading) => {
@@ -143,7 +143,7 @@ describe("doctor preparation journey", () => {
     expect(within(journey).getByText(/MDCN Folio Number/)).toBeTruthy();
     expect(
       within(journey).getByText(
-        /approved your application and received your signed acknowledgement/,
+        /application is approved and your required signed documents/,
       ),
     ).toBeTruthy();
     expect(

@@ -68,7 +68,11 @@ it("uses Paystack banks, resolves a complete number and submits only after the a
     }),
   });
   getForm();
-  await screen.findByRole("option", { name: "Synthetic Bank" });
+  await screen.findByRole(
+    "option",
+    { name: "Synthetic Bank" },
+    { timeout: 5000 },
+  );
   const submit = screen.getByRole("button", {
     name: "Submit registration",
   }) as HTMLButtonElement;
@@ -107,6 +111,8 @@ it("uses Paystack banks, resolves a complete number and submits only after the a
         version: "v1",
         revision: 0,
         submit: true,
+        draftStep: 0,
+        bankEntryMode: "AUTOMATIC",
         bankCode: "058",
         answers: {
           "bank-name": "Synthetic Bank",

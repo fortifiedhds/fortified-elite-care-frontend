@@ -86,7 +86,7 @@ describe("portal deep links", () => {
         [patient, "/registration", "Form section"],
         [patient, "/baseline", "Form section"],
         [patient, "/consent", "Your care choices"],
-        [patient, "/agreement", "Review your service agreement"],
+        [patient, "/agreement", "Your service agreement"],
         [patient, "/payments", "Your care, your payment options"],
         [patient, "/notifications", "Inbox"],
         [doctor, "/available", "Requests in your service area"],
@@ -94,7 +94,7 @@ describe("portal deep links", () => {
         [doctor, "/assigned/visit-1", "Consultation note"],
         [doctor, "/assigned/visit-1/baseline", "Form section"],
         [admin, "/enrolments", "Enrolled patients and doctors"],
-        [admin, "/enrolments/patient/review", "Official use"],
+        [admin, "/enrolments/patient/review", "Account overview"],
         [admin, "/visits", "Visit management"],
         [admin, "/extra-requests", "Additional checkup requests"],
       ] as const
@@ -331,6 +331,7 @@ describe("patient checkups, appointments and summaries", () => {
 
 describe("doctor claim and consultation", () => {
   it("asks for confirmation before claiming an anonymous visit", async () => {
+    reply("GET", {});
     const post = reply("POST", { "/visits/{id}/claim": ok(true, 201) });
     view(
       <AvailableVisits
@@ -341,15 +342,21 @@ describe("doctor claim and consultation", () => {
     );
     const user = userEvent.setup();
     expect(screen.queryByText(patient.name)).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Review request" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Review request" }),
+    );
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(post).not.toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "Review request" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Review request" }),
+    );
     fireEvent.change(
-      screen.getByLabelText("Confirmed appointment time (Africa/Lagos)"),
+      screen.getByLabelText("Proposed appointment time (Africa/Lagos)"),
       { target: { value: "10:00" } },
     );
-    await user.click(screen.getByRole("button", { name: "Confirm claim" }));
+    await user.click(
+      screen.getByRole("button", { name: "Send claim request" }),
+    );
     expect(post).toHaveBeenCalledWith("/visits/{id}/claim", {
       params: { path: { id: unaffiliated.id } },
       body: { time: "10:00" },

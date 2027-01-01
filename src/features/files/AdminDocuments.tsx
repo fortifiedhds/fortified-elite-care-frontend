@@ -1,3 +1,4 @@
+import { PatientAgreements } from "../agreements/PatientAgreements";
 import { DoctorRegistrationForm } from "../doctor-credentials/DoctorRegistrationForm";
 import { DoctorResources } from "../doctor-documents/DoctorResources";
 import { FileCheck2, RotateCw } from "lucide-react";
@@ -54,7 +55,10 @@ export function AdminDocuments({ account }: { account: Account }) {
       {tab === "submitted" ? (
         <SubmittedDocuments account={account} />
       ) : (
-        <DoctorResources admin />
+        <div className="stack">
+          <DoctorResources admin />
+          <PatientAgreements admin />
+        </div>
       )}
     </div>
   );
@@ -152,6 +156,9 @@ function SubmittedDocuments({ account }: { account: Account }) {
                   <option value="DOCTOR_SIGNED_DOCUMENT">
                     Doctor signed acknowledgements
                   </option>
+                  <option value="PATIENT_SIGNED_AGREEMENT">
+                    Patient signed agreements
+                  </option>
                   <option value="CONSULTATION">Signed summaries</option>
                 </select>
               </label>
@@ -215,6 +222,16 @@ function SubmittedDocuments({ account }: { account: Account }) {
                           >
                             View registration
                           </button>
+                        ) : row.kind === "PATIENT_SIGNED_AGREEMENT" &&
+                          row.downloadPath ? (
+                          <a
+                            className="button outline small"
+                            href={apiBase + row.downloadPath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Open signed agreement
+                          </a>
                         ) : row.kind === "DOCTOR_SIGNED_DOCUMENT" ? (
                           <a
                             className="button outline small"

@@ -1,3 +1,4 @@
+import { useVisitClaims, VisitClaims } from "../../scheduling/VisitClaims";
 import { Rescheduling } from "../../scheduling/Rescheduling";
 import type { Dashboard } from "../../../shared/api/client";
 import { canAdmin } from "../permissions";
@@ -16,8 +17,16 @@ export function AdminVisits({
   act: Action;
   busy: boolean;
 }) {
+  const claims = useVisitClaims(canAdmin(data.account, "VISITS_MANAGE"));
   return (
     <div className="stack">
+      {canAdmin(data.account, "VISITS_MANAGE") && (
+        <VisitClaims
+          resource={claims}
+          admin
+          onChanged={() => act(async () => true, "Claim decision saved.")}
+        />
+      )}
       {canAdmin(data.account, "VISITS_MANAGE") && (
         <Rescheduling
           admin
@@ -26,7 +35,7 @@ export function AdminVisits({
       )}
       <Panel
         title="Visit management"
-        detail="Assign eligible doctors and release reviewed visit summaries."
+        detail="New requests are visible only to the care team. Assign a doctor directly, or open a request for doctors to submit claims."
       >
         {data.visits.length ? (
           <div className="stack">
@@ -39,6 +48,28 @@ export function AdminVisits({
               );
               return (
                 <VisitRow visit={visit} key={visit.id}>
+                  {canAdmin(data.account, "VISITS_MANAGE") &&
+                    visit.status === "REQUESTED" &&
+                    visit.date >= data.serviceToday && (
+                      <button
+                        className="button outline small"
+                        disabled={busy}
+                        onClick={() =>
+                          void act(
+                            async () =>
+                              readResponse(
+                                await api.POST(
+                                  "/admin/visits/{id}/open-claims",
+                                  pathParams(visit.id),
+                                ),
+                              ),
+                            "This visit is now open for doctor claims.",
+                          )
+                        }
+                      >
+                        Make available for doctors
+                      </button>
+                    )}
                   {canAdmin(data.account, "VISITS_MANAGE") &&
                     visit.status !== "COMPLETED" &&
                     visit.date >= data.serviceToday &&
@@ -54,19 +85,16 @@ export function AdminVisits({
                           const time = String(
                             new FormData(event.currentTarget).get("time"),
                           );
-                          void act(
-                            async () =>
-                              readResponse(
-                                await api.PATCH(
-                                  "/admin/visits/{id}/assignment",
-                                  {
-                                    ...pathParams(visit.id),
-                                    body: { doctorId, time },
-                                  },
-                                ),
-                              ),
-                            "Assignment updated.",
-                          );
+                          void act(async () => {
+                            const result = readResponse(
+                              await api.PATCH("/admin/visits/{id}/assignment", {
+                                ...pathParams(visit.id),
+                                body: { doctorId, time },
+                              }),
+                            );
+                            claims.reload();
+                            return result;
+                          }, "Assignment updated.");
                         }}
                       >
                         <label>

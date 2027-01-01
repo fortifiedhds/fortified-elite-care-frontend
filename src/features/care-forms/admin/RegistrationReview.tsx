@@ -1,18 +1,18 @@
-import type { FormEvent } from "react";
 import { useCallback, useState } from "react";
 import {
   api,
   pathParams as idParams,
-  messageFor,
   readResponse,
 } from "../../../shared/api/client";
-import { ErrorMessage } from "../../../shared/ui/Feedback";
 import { DraftWizard } from "../components/DraftWizard";
 import { usePortalPath } from "../../portal/navigation";
 import { UserFacingError } from "../../../shared/api/client";
 import { Loading, Summary } from "../components/FormFields";
 import { useDefinition, useLoad } from "../hooks/useFormResource";
 import type { Registration } from "../types";
+import { Link } from "react-router-dom";
+import { money } from "../../billing/money";
+import { billingDate, billingPeriod } from "../../billing/billing-dates";
 
 export function RegistrationReview({ id }: { id: string }) {
   const [editing, setEditing] = useState(false);
@@ -87,87 +87,90 @@ export function RegistrationReview({ id }: { id: string }) {
         </div>
         <Summary answers={result.data.answers} definition={definition.data} />
       </section>
-      <ReviewEditor id={id} initial={result.data} />
+      <AccountOverview id={id} registration={result.data} />
     </div>
   );
 }
 
-function ReviewEditor({ id, initial }: { id: string; initial: Registration }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const choice = String(form.get("requestedPackage") ?? "");
-    const requestedPackage =
-      choice === "Silver" || choice === "Platinum" ? choice : undefined;
-    setBusy(true);
-    setError("");
-    setSaved(false);
-    try {
-      readResponse(
-        await api.PATCH("/admin/registrations/{id}", {
-          ...idParams(id),
-          body: {
-            clientNumber: String(form.get("clientNumber")),
-            requestedPackage,
-          },
-        }),
-      );
-      setSaved(true);
-    } catch (e) {
-      setError(messageFor(e));
-    } finally {
-      setBusy(false);
-    }
-  }
+function AccountOverview({
+  id,
+  registration,
+}: {
+  id: string;
+  registration: Registration;
+}) {
+  const portalPath = usePortalPath();
+  const payment = registration.payment;
+  const paid = payment?.status === "PAID";
+  const paymentLabel = !payment
+    ? "No payment recorded"
+    : paid
+      ? payment.currentCoverage
+        ? "Paid"
+        : "Paid — previous period"
+      : payment.status === "TRANSFER_PENDING"
+        ? "Awaiting transfer confirmation"
+        : payment.status === "VOID"
+          ? "Cancelled"
+          : new Date(payment.dueAt) > new Date()
+            ? "Upcoming payment"
+            : "Payment due";
+  const period = payment
+    ? ({ 1: "Monthly", 3: "Quarterly", 6: "Six monthly", 12: "Yearly" }[
+        payment.interval
+      ] ?? `${payment.interval} months`)
+    : "";
   return (
-    <section className="panel">
-      <h2>Official use</h2>
-      <p>
-        Assign a client number and record the package under discussion. This
-        does not activate a package or collect payment.
-      </p>
-      {initial.reviewer && initial.reviewedAt && (
-        <p className="muted">
-          Reviewed by {initial.reviewer} on{" "}
-          {new Date(initial.reviewedAt).toLocaleDateString("en-NG")}.
-        </p>
-      )}
-      <form className="stack" onSubmit={submit}>
-        <label>
-          Client number
-          <input
-            name="clientNumber"
-            defaultValue={initial.clientNumber}
-            required
-            minLength={2}
-            maxLength={40}
-            pattern="[A-Za-z0-9\-]+"
-          />
-        </label>
-        <label>
-          Requested package
-          <select
-            name="requestedPackage"
-            defaultValue={initial.requestedPackage ?? ""}
-          >
-            <option value="">Not decided</option>
-            <option>Silver</option>
-            <option>Platinum</option>
-          </select>
-        </label>
-        <ErrorMessage>{error}</ErrorMessage>
-        {saved && (
-          <p className="feedback success" role="status">
-            Review recorded.
-          </p>
+    <aside className="panel stack registration-overview">
+      <h2>Account overview</h2>
+      <dl>
+        <dt>Client number</dt>
+        <dd>{registration.clientNumber}</dd>
+        <dt>Approval status</dt>
+        <dd>
+          {registration.approvalStatus === "APPROVED"
+            ? "Approved"
+            : "Awaiting approval"}
+        </dd>
+        <dt>
+          {paid
+            ? payment.currentCoverage
+              ? "Paid package"
+              : "Last paid package"
+            : "Selected package"}
+        </dt>
+        <dd>{payment?.package ?? "Not selected"}</dd>
+        <dt>Payment status</dt>
+        <dd>{paymentLabel}</dd>
+        {payment && (
+          <>
+            <dt>{paid ? "Amount paid" : "Invoice amount"}</dt>
+            <dd>{money(payment.amount, payment.currency)}</dd>
+            <dt>Payment period</dt>
+            <dd>{period}</dd>
+            {payment.coverageStart && payment.coverageEnd && (
+              <>
+                <dt>Coverage period</dt>
+                <dd>
+                  {billingPeriod(payment.coverageStart, payment.coverageEnd)}
+                </dd>
+              </>
+            )}
+            {payment.nextPaymentDueAt && (
+              <>
+                <dt>Next payment due</dt>
+                <dd>{billingDate(payment.nextPaymentDueAt)}</dd>
+              </>
+            )}
+          </>
         )}
-        <button className="button primary" disabled={busy}>
-          {busy ? "Saving…" : "Save review"}
-        </button>
-      </form>
-    </section>
+      </dl>
+      <Link
+        className="button outline small"
+        to={portalPath(`enrolments/${id}/payments`)}
+      >
+        View payment history
+      </Link>
+    </aside>
   );
 }
