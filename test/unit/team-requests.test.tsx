@@ -91,6 +91,7 @@ it("shows lookup errors without enabling joint payment", async () => {
   ).toBe(true);
 });
 const registration = {
+  draftStep: 0,
   version: "v1",
   revision: 2,
   submittedAt: null,
@@ -173,6 +174,8 @@ it("saves separate name fields and submits registration without repeating the ap
       version: "v1",
       revision: 2,
       submit: false,
+      draftStep: 0,
+      bankEntryMode: "AUTOMATIC",
       answers: { "first-name": "Ada", surname: "Akerele" },
     },
   });
@@ -193,6 +196,8 @@ it("saves separate name fields and submits registration without repeating the ap
         version: "v1",
         revision: 3,
         submit: true,
+        draftStep: 1,
+        bankEntryMode: "AUTOMATIC",
         bankCode: "058",
         answers: {
           "first-name": "Ada",

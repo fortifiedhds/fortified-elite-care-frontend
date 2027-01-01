@@ -1,5 +1,7 @@
 # Doctor bank details
 
+The form now also offers explicit manual entry after lookup failures. See [registration recovery and cookie preferences](registration-progress-and-cookie-preferences.md) for the current fallback UI, submitted unverified notices, saved sections and verification before withdrawals. The automatic path below remains the default.
+
 The fourth medical officer registration section uses `BankAccountFields` instead of free-text bank and account-name controls. It fetches `/doctors/banks` into a native bank selector. Account numbers use a numeric keyboard, retain leading zeroes and accept ten digits. The account name is read-only and filled from `/doctors/bank-account/resolve`.
 
 The lookup waits 400 milliseconds after a complete bank/number pair. In-flight requests are cancelled when the pair changes or the component unmounts; late responses are ignored. A returned bank code/number must match the current pair before the name can be used. Changing the bank or number clears the prior name, verification state and accuracy acknowledgement. Submit stays disabled until the current details have been checked; Save registration draft remains available during provider failures. Retry controls recover a failed lookup or bank-list load.

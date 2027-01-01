@@ -14,11 +14,31 @@ export function Inbox({
   act: Action;
   busy: boolean;
 }) {
+  const unread =
+    data.unreadNotifications ??
+    data.notifications.filter((item) => !item.read).length;
   return (
     <Panel
       title="Inbox"
       detail="Updates from the care team and the visit workflow."
     >
+      {unread > 0 && (
+        <div className="actions">
+          <button
+            className="button outline small"
+            disabled={busy}
+            onClick={() =>
+              void act(
+                async () =>
+                  readResponse(await api.PATCH("/notifications/read-all")),
+                "All notifications marked as read.",
+              )
+            }
+          >
+            Mark all as read
+          </button>
+        </div>
+      )}
       {data.notifications.length ? (
         <div className="stack">
           {data.notifications.map((item) => (

@@ -16,6 +16,9 @@ export function BankAccountFields({
   update,
   onVerified,
   disabled,
+  manual = false,
+  allowFallback = false,
+  onManual,
 }: {
   answers: Answers;
   bankCode: string;
@@ -23,6 +26,9 @@ export function BankAccountFields({
   update: (id: string, value: string | string[]) => void;
   onVerified: (verified: boolean) => void;
   disabled?: boolean;
+  manual?: boolean;
+  allowFallback?: boolean;
+  onManual?: (manual: boolean) => void;
 }) {
   const banks = useLoad(
     useCallback(
@@ -43,7 +49,12 @@ export function BankAccountFields({
 
   // Restore older drafts using an exact name from the current bank list.
   useEffect(() => {
-    if (bankCode || !banks.data || typeof answers["bank-name"] !== "string")
+    if (
+      manual ||
+      bankCode ||
+      !banks.data ||
+      typeof answers["bank-name"] !== "string"
+    )
       return;
     const match = banks.data.find(
       (bank) =>
@@ -51,13 +62,13 @@ export function BankAccountFields({
         String(answers["bank-name"]).trim().toLowerCase(),
     );
     if (match) onBankCode(match.code);
-  }, [bankCode, banks.data, answers, onBankCode]);
+  }, [bankCode, banks.data, answers, onBankCode, manual]);
 
   useEffect(() => {
     setName("");
     setError("");
     onVerified(false);
-    if (!bank || !/^\d{10}$/.test(accountNumber)) {
+    if (manual || !bank || !/^\d{10}$/.test(accountNumber)) {
       setChecking(false);
       return;
     }
@@ -97,7 +108,7 @@ export function BankAccountFields({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [bank, accountNumber, retry, update, onVerified]);
+  }, [bank, accountNumber, retry, update, onVerified, manual]);
 
   function invalidate() {
     setName("");
@@ -110,29 +121,43 @@ export function BankAccountFields({
       <div className="form-grid">
         <label>
           Bank name
-          <select
-            required
-            value={bankCode}
-            disabled={disabled || !banks.data}
-            onChange={(e) => {
-              invalidate();
-              onBankCode(e.target.value);
-              update(
-                "bank-name",
-                banks.data?.find((item) => item.code === e.target.value)
-                  ?.name ?? "",
-              );
-            }}
-          >
-            <option value="">
-              {banks.data ? "Choose a bank" : "Loading banks…"}
-            </option>
-            {banks.data?.map((bank) => (
-              <option key={bank.code} value={bank.code}>
-                {bank.name}
+          {manual && !banks.data ? (
+            <input
+              required
+              maxLength={100}
+              disabled={disabled}
+              value={String(answers["bank-name"] ?? "")}
+              onChange={(e) => {
+                onBankCode("");
+                update("bank-name", e.target.value);
+                update("confirmation", []);
+              }}
+            />
+          ) : (
+            <select
+              required
+              value={bankCode}
+              disabled={disabled || !banks.data}
+              onChange={(e) => {
+                invalidate();
+                onBankCode(e.target.value);
+                update(
+                  "bank-name",
+                  banks.data?.find((item) => item.code === e.target.value)
+                    ?.name ?? "",
+                );
+              }}
+            >
+              <option value="">
+                {banks.data ? "Choose a bank" : "Loading banks…"}
               </option>
-            ))}
-          </select>
+              {banks.data?.map((bank) => (
+                <option key={bank.code} value={bank.code}>
+                  {bank.name}
+                </option>
+              ))}
+            </select>
+          )}
         </label>
         <label>
           Account number
@@ -157,9 +182,20 @@ export function BankAccountFields({
         <label className="form-full">
           Account name
           <input
-            readOnly
-            value={name}
-            placeholder="Your account name will appear here"
+            readOnly={!manual}
+            required={manual}
+            maxLength={100}
+            disabled={disabled}
+            value={manual ? String(answers["account-name"] ?? "") : name}
+            onChange={(e) => {
+              update("account-name", e.target.value);
+              update("confirmation", []);
+            }}
+            placeholder={
+              manual
+                ? "Enter the name on your bank account"
+                : "Your account name will appear here"
+            }
             aria-busy={checking}
           />
         </label>
@@ -169,13 +205,19 @@ export function BankAccountFields({
           Checking account details…
         </p>
       )}
-      {!checking && name && (
+      {!manual && !checking && name && (
         <p role="status" className="feedback success">
           Account found. Please check that the name is correct.
         </p>
       )}
-      <ErrorMessage>{banks.error || error}</ErrorMessage>
-      {banks.error && (
+      {manual && (
+        <p className="feedback">
+          Enter the details exactly as they appear on your bank account. Check
+          the account name and number carefully before submitting.
+        </p>
+      )}
+      {!manual && <ErrorMessage>{banks.error || error}</ErrorMessage>}
+      {!manual && banks.error && (
         <button
           type="button"
           className="button outline small"
@@ -184,7 +226,7 @@ export function BankAccountFields({
           Reload bank list
         </button>
       )}
-      {error && (
+      {!manual && error && (
         <button
           type="button"
           className="button outline small"
@@ -192,6 +234,19 @@ export function BankAccountFields({
           onClick={() => setRetry((value) => value + 1)}
         >
           Check account again
+        </button>
+      )}
+      {onManual && (manual || banks.error || error || allowFallback) && (
+        <button
+          type="button"
+          className="button outline small"
+          disabled={disabled}
+          onClick={() => {
+            invalidate();
+            onManual(!manual);
+          }}
+        >
+          {manual ? "Try automatic bank lookup" : "Enter bank details manually"}
         </button>
       )}
     </div>

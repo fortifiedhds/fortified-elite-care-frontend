@@ -99,8 +99,10 @@ export function reply(
     const defaults: Record<string, Reply> = {
       "/auth/sessions": ok([]),
       "/doctor-documents": ok([]),
+      "/patient-agreements": ok([]),
       "/admin/doctor-document-submissions": ok([]),
       "/reschedules": ok([]),
+      "/visit-claims": ok([]),
     };
     const result =
       responses[path] ?? (method === "GET" ? defaults[path] : undefined);

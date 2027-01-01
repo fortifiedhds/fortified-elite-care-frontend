@@ -1,5 +1,5 @@
-import { ArrowLeft, LogOut, Menu, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, Bell, LogOut, Menu, X } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import {
   Link,
   matchPath,
@@ -38,6 +38,17 @@ import {
 } from "./patient/Appointments";
 import { PatientCheckups } from "./patient/PatientCheckups";
 import { useMobileMenu } from "../../shared/hooks/useMobileMenu";
+
+const DoctorWallet = lazy(() =>
+  import("../wallet/DoctorWallet").then((module) => ({
+    default: module.DoctorWallet,
+  })),
+);
+const AdminDoctorPayments = lazy(() =>
+  import("../wallet/AdminDoctorPayments").then((module) => ({
+    default: module.AdminDoctorPayments,
+  })),
+);
 
 export function Portal({
   account,
@@ -129,11 +140,17 @@ export function Portal({
   }
 
   const currentAccount = data?.account ?? account;
+  const unread =
+    data?.unreadNotifications ??
+    data?.notifications.filter((item) => !item.read).length ??
+    0;
   const tabs = navigation[account.role].filter(
     (tab) =>
-      !tab.permission ||
-      canAdmin(currentAccount, tab.permission) ||
-      (tab.path === "visits" && canAdmin(currentAccount, "SUMMARIES_PUBLISH")),
+      (tab.path !== "wallet" || currentAccount.reviewStatus === "APPROVED") &&
+      (!tab.permission ||
+        canAdmin(currentAccount, tab.permission) ||
+        (tab.path === "visits" &&
+          canAdmin(currentAccount, "SUMMARIES_PUBLISH"))),
   );
   const portalPath = (path: string) =>
     path ? basePath + "/" + path : basePath;
@@ -242,6 +259,18 @@ export function Portal({
     if (doctorVisit?.params.id)
       return <AssignedVisitDetail {...props} id={doctorVisit.params.id} />;
     switch (current?.path) {
+      case "wallet":
+        return (
+          <Suspense fallback={<p role="status">Loading your wallet…</p>}>
+            <DoctorWallet />
+          </Suspense>
+        );
+      case "doctor-payments":
+        return (
+          <Suspense fallback={<p role="status">Loading doctor payments…</p>}>
+            <AdminDoctorPayments />
+          </Suspense>
+        );
       case "checkups":
         return <PatientCheckups {...props} />;
       case "summaries":
@@ -306,6 +335,38 @@ export function Portal({
       <header className="public-header">
         <div className="wrap header-inner">
           <Brand />
+          <div className="portal-header-actions">
+            <NavLink
+              to={portalPath("notifications")}
+              className="portal-notification-link"
+              aria-label={
+                unread ? `Notifications, ${unread} unread` : "Notifications"
+              }
+              title={
+                unread ? `Notifications (${unread} unread)` : "Notifications"
+              }
+              onClick={() => {
+                closeMenu();
+                setError("");
+                setNotice("");
+              }}
+            >
+              <Bell size={21} aria-hidden="true" />
+              {unread > 0 && (
+                <span className="portal-notification-badge" aria-hidden="true">
+                  {unread > 99 ? "99+" : unread}
+                </span>
+              )}
+            </NavLink>
+            <button
+              className="button outline small portal-header-signout"
+              hidden={mobile}
+              onClick={() => void signOut()}
+              disabled={busy}
+            >
+              <LogOut size={17} aria-hidden="true" /> Sign out
+            </button>
+          </div>
           <button
             className="menu-toggle portal-mobile-menu"
             ref={toggleRef}
@@ -318,14 +379,6 @@ export function Portal({
             onClick={toggleMenu}
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
-          <button
-            className="button outline small portal-header-signout"
-            hidden={mobile}
-            onClick={() => void signOut()}
-            disabled={busy}
-          >
-            <LogOut size={17} aria-hidden="true" /> Sign out
           </button>
         </div>
       </header>

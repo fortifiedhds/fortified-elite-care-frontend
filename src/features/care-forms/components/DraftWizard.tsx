@@ -7,6 +7,7 @@ import { messageFor } from "../../../shared/api/client";
 import { ErrorMessage } from "../../../shared/ui/Feedback";
 import type { Answers, Definition, DraftInput, RecordView } from "../types";
 import { Fields, Summary, fieldVisible } from "./FormFields";
+import { firstIncompleteSection, resumeSection } from "./form-progress";
 
 export function DraftWizard({
   definition,
@@ -36,19 +37,9 @@ export function DraftWizard({
     record.revision,
     "wizard",
   );
-  const [step, setStep] = useState(() => {
-    if (!initial.revision) return 0;
-    const last = definition.sections.reduce(
-      (last, section, index) =>
-        section.fields.some((field) =>
-          Boolean(initial.answers[field.id]?.length),
-        )
-          ? index
-          : last,
-      -1,
-    );
-    return Math.max(0, Math.min(definition.sections.length - 1, last + 1));
-  });
+  const [step, setStep] = useState(() =>
+    resumeSection(definition, initial.answers, initial.draftStep),
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -65,7 +56,11 @@ export function DraftWizard({
 
   const autoSave = useRef(() => {});
   autoSave.current = () => {
-    if (!locked && JSON.stringify(answers) !== JSON.stringify(record.answers))
+    if (
+      !locked &&
+      (step !== record.draftStep ||
+        JSON.stringify(answers) !== JSON.stringify(record.answers))
+    )
       void save(false, false, true);
   };
   useEffect(() => {
@@ -100,6 +95,7 @@ export function DraftWizard({
         revision: record.revision,
         answers,
         submit,
+        draftStep: step,
       });
       setRecord(saved);
       setAnswers(saved.answers);
@@ -236,7 +232,21 @@ export function DraftWizard({
                 type="button"
                 disabled={busy}
                 aria-current={step === i ? "step" : undefined}
-                onClick={() => move(i)}
+                onClick={() => {
+                  if (i > step) {
+                    if (!form.current?.reportValidity()) return;
+                    const missing = firstIncompleteSection(definition, answers);
+                    if (missing >= 0 && missing < i) {
+                      move(missing);
+                      setError(
+                        "Please complete this section before continuing.",
+                      );
+                      return;
+                    }
+                  }
+                  setError("");
+                  move(i);
+                }}
               >
                 {i + 1}. {s.title}
               </button>

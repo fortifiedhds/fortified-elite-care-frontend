@@ -1,0 +1,15 @@
+# Portal notification shortcuts and doctor wallet access
+
+All three portals have a notification bell in the header. It opens the existing Notifications screen, using `/portal/notifications` for patients/doctors and the configured console prefix for administrators. The active route is highlighted. Clicking the bell closes an expanded mobile menu, just like choosing a menu link.
+
+The badge uses GET /dashboard's `unreadNotifications` total, which counts all of the signed-in user's unread notifications available now. It excludes other accounts and future reminders. The existing latest-30 inbox list remains bounded. The badge displays 99+ above 99, while its accessible label contains the full count. Zero unread means no badge. During backend rollout, older responses fall back to the unread items in their supplied list. Overview's unread metric uses the same total. Dashboard refreshes and mark-read actions update the count; no additional polling or wallet API request is added.
+
+Mark all as read is available in the Inbox when there are unread updates. PATCH /notifications/read-all is session- and CSRF-protected. It updates only the caller's currently available unread notifications, including those outside the latest 30. Repeating it is safe; future reminders and other users' updates remain unread. Marking notifications read does not approve claims, enrolments, withdrawals or any other task.
+
+On desktop, the bell sits before Sign out. On mobile the layout is logo, bell, hamburger; the hamburger remains at the far right and Sign out stays inside the full-screen menu. The bell has a 44px target, keyboard focus styling from shared controls, an accessible name and a tooltip. Its visual badge is hidden from assistive technology so the count is not announced twice.
+
+Doctor wallets remain in the main portal menu and have an Open wallet shortcut in the overview for approved doctors. There is no permanent wallet icon or balance in the header. The wallet is a secondary payment-management task; the bell is useful throughout the care workflow. Pending doctors do not receive wallet shortcuts, and existing server approval/access checks remain authoritative.
+
+Manually entered bank details no longer display review/follow-up warnings to doctors or admins. During entry, doctors are asked to check their account name and number. Entry source remains internal audit metadata; it does not create a bank-review queue or extra approval step. Withdrawal account resolution, name matching, OTP and payout approvals remain in place.
+
+Tests: portal-shortcuts.test.tsx covers all roles, exact admin routing, unread totals above the displayed list, 99+ display, mark-read/mark-all refresh, mobile menu closure/order, approval-based wallet access, and absence of bank-review warnings in both doctor/admin registration views. care.test.mjs checks backend ownership/time filters; dashboard-notifications.test.mjs checks real PostgreSQL totals, authenticated bulk reading, unauthenticated rejection and protection of future/other-user updates. No schema migration or new environment key is needed.

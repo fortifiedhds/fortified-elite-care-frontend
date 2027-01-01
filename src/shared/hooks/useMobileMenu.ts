@@ -37,6 +37,8 @@ export function useMobileMenu<Shell extends HTMLElement = HTMLElement>(
       if (!event.matches) close();
     };
     media.addEventListener("change", change);
+    // A resize can happen between the first render and listener registration.
+    setMobile(media.matches);
     return () => media.removeEventListener("change", change);
   }, [query, close]);
 

@@ -6,6 +6,7 @@ import { Fields, Loading, Summary } from "../care-forms/components/FormFields";
 import { useLoad } from "../care-forms/hooks/useFormResource";
 import type { Answers } from "../care-forms/types";
 import { BankAccountFields } from "./BankAccountFields";
+import { resumeSection } from "../care-forms/components/form-progress";
 
 type Registration = components["schemas"]["DoctorRegistrationView"];
 export function DoctorRegistrationForm({
@@ -33,6 +34,10 @@ export function DoctorRegistrationForm({
   const [answers, setAnswers] = useState<Answers>({});
   const [bankCode, setBankCode] = useState("");
   const [bankVerified, setBankVerified] = useState(false);
+  const [bankEntryMode, setBankEntryMode] = useState<"AUTOMATIC" | "MANUAL">(
+    "AUTOMATIC",
+  );
+  const [bankFallbackAllowed, setBankFallbackAllowed] = useState(false);
   const update = useCallback(
     (id: string, value: string | string[]) =>
       setAnswers((old) => ({ ...old, [id]: value })),
@@ -47,6 +52,16 @@ export function DoctorRegistrationForm({
       setData(resource.data);
       setAnswers(resource.data.answers as Answers);
       setBankCode(resource.data.bankCode ?? "");
+      setStep(
+        resumeSection(
+          { version: resource.data.version, sections: resource.data.sections },
+          resource.data.answers as Answers,
+          resource.data.draftStep,
+        ),
+      );
+      setBankEntryMode(
+        resource.data.bankEntryMode === "MANUAL" ? "MANUAL" : "AUTOMATIC",
+      );
     }
   }, [resource.data]);
   if (!data) return <Loading error={resource.error} retry={resource.reload} />;
@@ -66,6 +81,8 @@ export function DoctorRegistrationForm({
             revision: data.revision,
             submit,
             answers,
+            draftStep: step,
+            bankEntryMode,
             ...(bankCode ? { bankCode } : {}),
           },
         }),
@@ -79,6 +96,7 @@ export function DoctorRegistrationForm({
       if (submit) onSubmitted?.();
     } catch (cause) {
       setError(messageFor(cause));
+      if (submit) setBankFallbackAllowed(true);
     } finally {
       setBusy(false);
     }
@@ -157,6 +175,12 @@ export function DoctorRegistrationForm({
               update={update}
               onVerified={setBankVerified}
               disabled={busy}
+              manual={bankEntryMode === "MANUAL"}
+              allowFallback={bankFallbackAllowed}
+              onManual={(manual) => {
+                setBankEntryMode(manual ? "MANUAL" : "AUTOMATIC");
+                setBankVerified(false);
+              }}
             />
           )}
           <Fields
@@ -195,7 +219,10 @@ export function DoctorRegistrationForm({
             </button>
             <button
               className="button primary"
-              disabled={busy || (bankSection && !bankVerified)}
+              disabled={
+                busy ||
+                (bankSection && !bankVerified && bankEntryMode !== "MANUAL")
+              }
             >
               {busy
                 ? "Saving…"

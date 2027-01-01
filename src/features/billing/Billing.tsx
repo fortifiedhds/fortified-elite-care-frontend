@@ -139,6 +139,21 @@ function PatientBilling() {
         )}
 
         <PackageSelection
+          preferredPackage={data.preferredPackage}
+          onPreference={async (plan) => {
+            setError("");
+            try {
+              readResponse(
+                await api.PATCH("/billing/package-preference", {
+                  body: { package: plan },
+                }),
+              );
+              return true;
+            } catch (cause) {
+              setError(messageFor(cause));
+              return false;
+            }
+          }}
           disabled={busy || !data.registrationComplete}
           issue={(input) =>
             act(
@@ -150,6 +165,16 @@ function PatientBilling() {
             )
           }
         />
+        {data.invoices.some(
+          (invoice) =>
+            invoice.status === "DUE" || invoice.status === "TRANSFER_PENDING",
+        ) && (
+          <p className="muted">
+            Your package choice is saved to your registration. Invoices already
+            issued keep their agreed package and price. Contact the care team if
+            an existing invoice needs to change.
+          </p>
+        )}
 
         {!data.prices.some((price) => price.amount) && (
           <p className="muted">

@@ -484,22 +484,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/visits/{id}/claim": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["VisitsController_claim"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/admin/visits/{id}/assignment": {
         parameters: {
             query?: never;
@@ -612,6 +596,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/visit-claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VisitClaimsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/visits/{id}/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VisitClaimsController_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/visits/{id}/open-claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VisitClaimsController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/visit-claims/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["VisitClaimsController_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/enrolments": {
         parameters: {
             query?: never;
@@ -708,6 +756,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["NotificationsController_markAllRead"];
+        trace?: never;
+    };
     "/notifications/{id}/read": {
         parameters: {
             query?: never;
@@ -801,7 +865,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["FormController_recordRegistrationReview"];
+        patch?: never;
         trace?: never;
     };
     "/admin/registrations/{id}/answers": {
@@ -1140,6 +1204,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/billing/package-preference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["BillingController_preference"];
+        trace?: never;
+    };
     "/billing/patients/lookup": {
         parameters: {
             query?: never;
@@ -1300,6 +1380,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/doctor-payments/withdrawals/{id}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_retry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/wallet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_view"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/wallet/withdrawals/request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/wallet/withdrawals/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/wallet/withdrawals/{id}/dispute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_dispute"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/wallet/disputes/{id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_evidence"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_admin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/doctors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WalletController_doctorWallet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/visits/{id}/credit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_visitCredit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_manual"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/withdrawals/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_decision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/withdrawals/{id}/confirm-transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_manualConfirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/doctor-payments/disputes/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WalletController_disputeDecision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/doctor-documents": {
         parameters: {
             query?: never;
@@ -1396,6 +1684,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/patient-agreements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PatientAgreementsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/patient-agreements/{id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PatientAgreementsController_download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/patient-agreements/{id}/signed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PatientAgreementsController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/patient-agreement-submissions/{id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PatientAgreementsController_signed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/patient-agreement-submissions/{id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PatientAgreementsController_preview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1438,7 +1806,7 @@ export interface components {
             credentialsSubmitted?: boolean;
         };
         /** @enum {string} */
-        AdminPermission: "ENROLMENTS_MANAGE" | "VISITS_MANAGE" | "SUMMARIES_PUBLISH" | "EXTRA_VISITS_MANAGE" | "ADMINS_MANAGE";
+        AdminPermission: "DOCTOR_PAYMENTS_MANAGE" | "ENROLMENTS_MANAGE" | "VISITS_MANAGE" | "SUMMARIES_PUBLISH" | "EXTRA_VISITS_MANAGE" | "ADMINS_MANAGE";
         AccountView: {
             /** Format: uuid */
             id: string;
@@ -1453,7 +1821,7 @@ export interface components {
             adminPermissions: components["schemas"]["AdminPermission"][];
         };
         /** @enum {string} */
-        VisitStatus: "AVAILABLE" | "ASSIGNED" | "COMPLETED";
+        VisitStatus: "REQUESTED" | "AVAILABLE" | "ASSIGNED" | "COMPLETED";
         VisitView: {
             /** Format: date-time */
             scheduledAt?: string;
@@ -1491,6 +1859,8 @@ export interface components {
             read: boolean;
         };
         DashboardView: {
+            /** @description All currently available unread notifications belonging to this account, including those outside the latest notification page. */
+            unreadNotifications?: number;
             doctorDocumentsComplete?: boolean;
             doctorRegistrationSubmitted?: boolean;
             adminMetrics?: components["schemas"]["AdminDashboardMetrics"];
@@ -1518,7 +1888,7 @@ export interface components {
             signedInAt?: string;
         };
         /** @enum {string} */
-        ChallengePurpose: "PASSWORD_RESET" | "SESSION_REVOKE" | "SIGNUP" | "VERIFY_EMAIL" | "GOOGLE_LINK" | "GOOGLE_EMAIL" | "PASSWORD_CHANGE" | "ADMIN_CHANGE" | "ADMIN_LOGIN";
+        ChallengePurpose: "WITHDRAWAL" | "PASSWORD_RESET" | "SESSION_REVOKE" | "SIGNUP" | "VERIFY_EMAIL" | "GOOGLE_LINK" | "GOOGLE_EMAIL" | "PASSWORD_CHANGE" | "ADMIN_CHANGE" | "ADMIN_LOGIN";
         ChallengeView: {
             email: string;
             purpose: components["schemas"]["ChallengePurpose"];
@@ -1651,10 +2021,6 @@ export interface components {
             /** @example 2027-01 */
             month: string;
         };
-        AppointmentTimeInput: {
-            /** @example 10:00 */
-            time: string;
-        };
         AssignInput: {
             /** @example 10:00 */
             time?: string;
@@ -1689,6 +2055,37 @@ export interface components {
             decision: string;
             /** @enum {string} */
             action: "APPROVE" | "DECLINE";
+        };
+        /** @enum {string} */
+        VisitClaimStatus: "PENDING" | "APPROVED" | "REJECTED" | "SUPERSEDED";
+        VisitClaimView: {
+            id: string;
+            visitId: string;
+            doctorId: string;
+            area: string;
+            date: string;
+            /** Format: date-time */
+            proposedAt: string;
+            status: components["schemas"]["VisitClaimStatus"];
+            /** Format: date-time */
+            requestedAt: string;
+            decision?: string;
+            /** Format: date-time */
+            decidedAt?: string;
+            doctorName?: string;
+            patientName?: string;
+        };
+        AppointmentTimeInput: {
+            /** @example 10:00 */
+            time: string;
+        };
+        VisitClaimDecisionInput: {
+            /** @enum {string} */
+            action: "APPROVE" | "REJECT";
+            /** @example 10:00 */
+            time?: string;
+            /** @description Required when rejecting a claim. */
+            decision?: string;
         };
         EnrolmentPage: {
             items: components["schemas"]["AccountReview"][];
@@ -1742,6 +2139,7 @@ export interface components {
             sections: components["schemas"]["FormSection"][];
         };
         FormView: {
+            draftStep?: number;
             version: string;
             revision: number;
             answers: {
@@ -1753,6 +2151,7 @@ export interface components {
             updatedAt?: string;
         };
         FormInput: {
+            draftStep?: number;
             version: string;
             revision: number;
             answers: {
@@ -1789,6 +2188,7 @@ export interface components {
             recipients: components["schemas"]["Recipient"][];
         };
         BaselineView: {
+            draftStep?: number;
             version: string;
             revision: number;
             answers: {
@@ -1798,9 +2198,29 @@ export interface components {
             submittedAt?: string;
             /** Format: date-time */
             updatedAt?: string;
+            canDocument?: boolean;
             selfReport?: components["schemas"]["FormView"];
         };
+        RegistrationPaymentView: {
+            package: string;
+            /** @enum {string} */
+            status: "DUE" | "TRANSFER_PENDING" | "PAID" | "VOID";
+            amount: number;
+            currency: string;
+            interval: number;
+            invoiceNumber: string;
+            /** Format: date-time */
+            dueAt: string;
+            /** Format: date-time */
+            paidAt?: string;
+            coverageStart?: string;
+            coverageEnd?: string;
+            currentCoverage: boolean;
+            /** Format: date-time */
+            nextPaymentDueAt?: string;
+        };
         RegistrationView: {
+            draftStep?: number;
             version: string;
             revision: number;
             answers: {
@@ -1810,18 +2230,13 @@ export interface components {
             submittedAt?: string;
             /** Format: date-time */
             updatedAt?: string;
-            clientNumber?: string;
-            requestedPackage?: string;
-            reviewer?: string;
-            /** Format: date-time */
-            reviewedAt?: string;
-        };
-        RegistrationInput: {
             clientNumber: string;
             /** @enum {string} */
-            requestedPackage?: "Silver" | "Platinum";
+            approvalStatus: "PENDING" | "APPROVED";
+            payment?: components["schemas"]["RegistrationPaymentView"];
         };
         AdminFormInput: {
+            draftStep?: number;
             version: string;
             revision: number;
             answers: {
@@ -1872,7 +2287,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT";
+            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT" | "PATIENT_SIGNED_AGREEMENT";
             title: string;
             personName: string;
             personEmail?: string;
@@ -1893,7 +2308,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT";
+            kind: "REGISTRATION" | "CARE_PERMISSIONS" | "CONSULTATION" | "DOCTOR_REGISTRATION" | "DOCTOR_CERTIFICATE" | "DOCTOR_SIGNED_DOCUMENT" | "PATIENT_SIGNED_AGREEMENT";
             title: string;
             personName: string;
             personEmail?: string;
@@ -1948,6 +2363,9 @@ export interface components {
             mode: "TEST" | "LIVE";
         };
         DoctorRegistrationView: {
+            draftStep?: number;
+            /** @enum {string} */
+            bankEntryMode?: "AUTOMATIC" | "MANUAL";
             bankCode?: string;
             bankVerifiedAt?: string;
             /** @enum {string} */
@@ -1965,6 +2383,9 @@ export interface components {
             sections: components["schemas"]["FormSection"][];
         };
         DoctorRegistrationInput: {
+            draftStep?: number;
+            /** @enum {string} */
+            bankEntryMode?: "AUTOMATIC" | "MANUAL";
             bankCode?: string;
             version: string;
             revision: number;
@@ -2010,6 +2431,14 @@ export interface components {
             /** Format: date-time */
             submittedAt: string | null;
             certificates: components["schemas"]["CertificateView"][];
+        };
+        PackagePreferenceInput: {
+            /** @enum {string} */
+            package: "Silver" | "Platinum";
+        };
+        PackagePreferenceView: {
+            /** @enum {string} */
+            package: "Silver" | "Platinum";
         };
         PatientLookupInput: {
             email: string;
@@ -2057,6 +2486,8 @@ export interface components {
             coverageEnd?: string | null;
         };
         BillingView: {
+            /** @enum {string} */
+            preferredPackage?: "Silver" | "Platinum";
             patient?: {
                 id?: string;
                 name?: string;
@@ -2100,6 +2531,114 @@ export interface components {
         VerifyInput: {
             reference: string;
         };
+        PayoutRetryInput: {
+            reason: string;
+        };
+        WalletEntryView: {
+            id: string;
+            kind: string;
+            reason: string;
+            /** Format: date-time */
+            createdAt: string;
+            availableDeltaKobo: string;
+            heldDeltaKobo: string;
+            sourceRef: string;
+        };
+        PayoutView: {
+            id: string;
+            doctorId: string;
+            doctorName: string;
+            amountKobo: string;
+            status: string;
+            fundsState: string;
+            method?: string;
+            bankName: string;
+            accountName: string;
+            accountNumber: string;
+            reference: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            completedAt?: string;
+            decisionReason?: string;
+            providerStatus?: string;
+            bankReference?: string;
+            disputeId?: string;
+            disputeStatus?: string;
+            disputeReason?: string;
+            disputeDecision?: string;
+            evidenceName?: string;
+            canDispute: boolean;
+        };
+        WalletView: {
+            availableKobo: string;
+            heldKobo: string;
+            eligibleKobo: string;
+            windowOpen: boolean;
+            /** Format: date-time */
+            nextOpensAt: string;
+            requestsToday: number;
+            dailyLimitKobo: string;
+            requestedTodayKobo: string;
+            entries: components["schemas"]["WalletEntryView"][];
+            withdrawals: components["schemas"]["PayoutView"][];
+        };
+        WithdrawalInput: {
+            /** @example 20000.00 */
+            amount: string;
+            /** Format: uuid */
+            requestKey: string;
+        };
+        WalletCodeInput: {
+            code: string;
+        };
+        RemunerationView: {
+            visitId: string;
+            doctorId: string;
+            doctorName: string;
+            date: string;
+        };
+        PayableDoctorView: {
+            id: string;
+            name: string;
+            email?: string;
+        };
+        AdminWalletView: {
+            paystackEnabled: boolean;
+            standardKobo: string;
+            specialKobo: string;
+            visits: components["schemas"]["RemunerationView"][];
+            withdrawals: components["schemas"]["PayoutView"][];
+            doctors: components["schemas"]["PayableDoctorView"][];
+        };
+        VisitCreditInput: {
+            /** @enum {string} */
+            rate: "STANDARD" | "SPECIAL";
+            reason: string;
+        };
+        ManualCreditInput: {
+            /** @example 20000.00 */
+            amount: string;
+            /** Format: uuid */
+            requestKey: string;
+            /** Format: uuid */
+            doctorId: string;
+            reason: string;
+        };
+        WithdrawalDecisionInput: {
+            /** @enum {string} */
+            decision: "PAYSTACK" | "BANK_TRANSFER" | "REJECT";
+            reason: string;
+        };
+        ManualPayoutInput: {
+            bankReference: string;
+            reason: string;
+        };
+        DisputeDecisionInput: {
+            /** @enum {string} */
+            decision: "CONFIRMED_UNPAID" | "PAYMENT_CONFIRMED";
+            reason: string;
+        };
         DoctorDocumentView: {
             id: string;
             title: string;
@@ -2108,6 +2647,7 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             submitted?: boolean;
+            submissionId?: string;
             /** Format: date-time */
             submittedAt?: string;
         };
@@ -2123,6 +2663,14 @@ export interface components {
         };
         DownloadView: {
             url: string;
+        };
+        PatientAgreementView: {
+            id: string;
+            title: string;
+            submitted: boolean;
+            submissionId?: string;
+            /** Format: date-time */
+            submittedAt?: string;
         };
     };
     responses: never;
@@ -2765,31 +3313,6 @@ export interface operations {
             };
         };
     };
-    VisitsController_claim: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AppointmentTimeInput"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": boolean;
-                };
-            };
-        };
-    };
     VisitsController_assign: {
         parameters: {
             query?: never;
@@ -2955,6 +3478,96 @@ export interface operations {
             };
         };
     };
+    VisitClaimsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VisitClaimView"][];
+                };
+            };
+        };
+    };
+    VisitClaimsController_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppointmentTimeInput"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    VisitClaimsController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    VisitClaimsController_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitClaimDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
     EnrolmentController_list: {
         parameters: {
             query?: {
@@ -3087,6 +3700,25 @@ export interface operations {
         };
         responses: {
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    NotificationsController_markAllRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3289,31 +3921,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RegistrationView"];
-                };
-            };
-        };
-    };
-    FormController_recordRegistrationReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegistrationInput"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": boolean;
                 };
             };
         };
@@ -3868,6 +4475,29 @@ export interface operations {
             };
         };
     };
+    BillingController_preference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackagePreferenceInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackagePreferenceView"];
+                };
+            };
+        };
+    };
     BillingController_lookup: {
         parameters: {
             query?: never;
@@ -4086,6 +4716,307 @@ export interface operations {
             };
         };
     };
+    WalletController_retry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayoutRetryInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_view: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletView"];
+                };
+            };
+        };
+    };
+    WalletController_request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawalInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChallengeView"];
+                };
+            };
+        };
+    };
+    WalletController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WalletCodeInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_dispute: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_evidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WalletController_admin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminWalletView"];
+                };
+            };
+        };
+    };
+    WalletController_doctorWallet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalletView"];
+                };
+            };
+        };
+    };
+    WalletController_visitCredit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VisitCreditInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_manual: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualCreditInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_decision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawalDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_manualConfirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualPayoutInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    WalletController_disputeDecision: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisputeDecisionInput"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
     DoctorDocumentsController_list: {
         parameters: {
             query?: never;
@@ -4208,6 +5139,115 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Open an authorised, short-lived document preview. */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PatientAgreementsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatientAgreementView"][];
+                };
+            };
+        };
+    };
+    PatientAgreementsController_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    PatientAgreementsController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    PatientAgreementsController_signed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadView"];
+                };
+            };
+        };
+    };
+    PatientAgreementsController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Open an authorised, short-lived agreement preview. */
             302: {
                 headers: {
                     [name: string]: unknown;

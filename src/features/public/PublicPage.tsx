@@ -1,3 +1,4 @@
+import { LegalDocument } from "../legal/LegalDocument";
 import {
   CalendarDays,
   ClipboardList,
@@ -8,6 +9,11 @@ import {
   UserRound,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import {
+  CareJourneyDetails,
+  FamilyVisitGuidance,
+  DoctorVisitGuidance,
+} from "./components/CareJourneyDetails";
 import { siteHref } from "../../shared/lib/sites";
 import { PackageCards } from "../billing/PackageCards";
 import { FAQList, JoinBand, Start, Steps } from "./components/PublicContent";
@@ -68,6 +74,7 @@ export function PublicPage({
                 Choose a monthly pattern, such as every third Friday. We’ll
                 confirm your doctor and appointment time separately.
               </p>
+              <CareJourneyDetails />
             </>
           )}
           {page === "services" && (
@@ -195,6 +202,7 @@ export function PublicPage({
                   },
                 ]}
               />
+              <FamilyVisitGuidance />
               <JoinBand />
             </>
           )}
@@ -224,6 +232,7 @@ export function PublicPage({
                 ]}
               />
               <DoctorOnboardingJourney />
+              <DoctorVisitGuidance />
             </>
           )}
           {page === "faq" && (
@@ -238,33 +247,8 @@ export function PublicPage({
             </div>
           )}
           {page === "contact" && <ContactSection />}
-          {page === "privacy" && (
-            <section className="panel">
-              <h2>Your sharing choices</h2>
-              <p>
-                Adding a sponsor or next of kin does not grant portal access. If
-                you have an account, you can review who you have named for care
-                updates in your portal.
-              </p>
-              <Link
-                to={siteHref("dashboard", signedIn ? "/portal" : "/login")}
-                className="button outline"
-              >
-                {signedIn ? "Go to your portal" : "Sign in"}
-              </Link>
-            </section>
-          )}
-          {page === "terms" && (
-            <section className="panel">
-              <h2>Review your agreement</h2>
-              <p>
-                Ask the care team for the current agreement and confirmed
-                package terms before making a commitment.
-              </p>
-              <Link to="/contact" className="button outline">
-                Contact the care team
-              </Link>
-            </section>
+          {(page === "privacy" || page === "terms") && (
+            <LegalDocument kind={page} />
           )}
         </section>
       </main>

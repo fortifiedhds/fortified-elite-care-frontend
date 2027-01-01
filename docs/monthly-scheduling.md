@@ -4,7 +4,7 @@ New patients choose an ordinal week and weekday, for example every third Friday.
 
 The database stores preferredWeek (1–4 or -1 for last) and preferredWeekday (ISO 1 Monday through 7 Sunday). No fifth-week option is offered because not every month has that occurrence. Existing preferredDayOfMonth values remain compatible, including their shorter-month last-day fallback. A newly saved ordinal pattern clears the legacy day field.
 
-A preference is a requested schedule, not a confirmed time. Approval plus required care consent allocates the next routine request; signing a completed visit requests the following month. An approved doctor claims or staff assigns a service-area visit with a confirmed future time. scheduledAt stores the UTC instant. FEC displays and calculates in Africa/Lagos.
+A preference is a requested schedule, not a confirmed time. Approval plus required care consent allocates the next routine request; signing a completed visit requests the following month. New requests are admin-only. Staff assign directly or release them for doctor claims; a claim needs admin approval before assignment and confirmed time. See [claim review](visit-claim-review.md). scheduledAt stores the UTC instant. FEC displays and calculates in Africa/Lagos.
 
 The unique patient/standardMonth entitlement prevents duplicate routine visits. Preference edits affect future requests and never move an existing appointment. A patient's reschedule request requires admin approval and time confirmation; the original service-month entitlement remains attached to the moved visit. An approved request replaces reminder jobs and notifies both parties.
 

@@ -1,5 +1,17 @@
 # Fortified Elite Care web documentation
 
+See [portal notification and wallet shortcuts](portal-shortcuts.md) for the bell badge, role-aware routing, bulk read behavior and removal of manual-bank review prompts.
+
+See [registration recovery and cookie preferences](registration-progress-and-cookie-preferences.md) for saved sections, manual bank entry, package defaults, assessment access, public content and manual checks.
+
+See [doctor wallets and payouts](doctor-wallet-and-payouts.md) for remuneration, eligible balances, OTP withdrawals, staff approval, Paystack recovery, direct-transfer disputes and manual tests.
+
+See [supplied agreements and legal pages](supplied-agreements-and-legal-pages.md) for patient/doctor signed returns, company signatures, clickable PDF contents, full Terms/Privacy text and source maintenance.
+
+See [admin-controlled visit claims](visit-claim-review.md) for request visibility, release, direct assignment, claim approval/rejection, migrations and a manual test checklist.
+
+See [account overview and Platinum offer](account-overview-and-platinum-offer.md) for registration review, the public offer cards and revised payment prices.
+
 See [signed-in devices](signed-in-devices.md) for the shared account Settings list, current-browser marker and unchanged OTP global logout.
 
 See [About page content](about-content.md) for the supplied content sources, public copy boundaries and the reminder/email clarification.

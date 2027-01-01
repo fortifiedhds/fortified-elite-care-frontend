@@ -60,7 +60,7 @@ The patient chooses first/second/third/fourth/last and Monday–Sunday. The UI p
 
 Approval plus the required care consent requests the next monthly slot. Doctor/admin assignment adds a confirmed clock time. Dates alone are not described as confirmed appointment times. Clock inputs and appointment labels use the FEC service timezone, `Africa/Lagos`. If FEC changes its operating timezone, update the display contract alongside the backend configuration.
 
-Approved doctors see available service-area visits and confirm a time when claiming one. Administrators can assign an eligible approved doctor and time. Matching is based on service area and manual confirmation, without an integrated personal calendar or automatic workload matching. A signed visit requests the following month's routine slot.
+New visits are admin-only. Administrators can assign directly or make them available for doctor claims. Doctors propose a time; admin approval is required before assignment, while rejection requires a reason. See [claim review](visit-claim-review.md). Matching is based on service area and manual confirmation, without an integrated personal calendar or automatic workload matching. A signed visit requests the following month's routine slot.
 
 Dashboard/email reminders are scheduled 24 hours and one hour before the confirmed appointment for both people. If assignment occurs inside a reminder window, the elapsed reminder is skipped. Rescheduling/reassignment replaces unsent reminders. The UI must never infer payment, assignment or reminder delivery from an optimistic local-only state.
 

@@ -5,6 +5,7 @@ export const permissionLabels: Record<
   components["schemas"]["AdminPermission"],
   string
 > = {
+  DOCTOR_PAYMENTS_MANAGE: "Manage doctor earnings and payouts",
   ENROLMENTS_MANAGE: "Review enrolments",
   VISITS_MANAGE: "Manage visits",
   SUMMARIES_PUBLISH: "Release signed summaries",

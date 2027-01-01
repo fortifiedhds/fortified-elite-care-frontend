@@ -27,7 +27,8 @@ export function AssignedVisits({ data }: { data: Dashboard }) {
         </div>
       ) : (
         <Empty title="No assigned visits">
-          Visits you claim or receive from the care team will appear here.
+          Visits assigned by the care team, including approved claims, will
+          appear here.
         </Empty>
       )}
     </Panel>
@@ -57,17 +58,20 @@ export function AssignedVisitDetail({
       ) : (
         <>
           <VisitRow visit={visit}>
-            {visit.date <= data.serviceToday ? (
+            {visit.status === "ASSIGNED" && !visit.hasSignedNote ? (
               <Link
                 className="button outline small"
                 to={portalPath("assigned/" + visit.id + "/baseline")}
               >
-                Baseline assessment
+                Patient baseline assessment
               </Link>
             ) : (
-              <p className="muted">Documentation opens on the visit date.</p>
+              <p className="muted">This visit is complete.</p>
             )}
           </VisitRow>
+          {visit.status === "ASSIGNED" && visit.date > data.serviceToday && (
+            <p className="muted">Documentation opens on the visit date.</p>
+          )}
           {visit.hasSignedNote ? (
             <Panel
               title="Signed consultation note"

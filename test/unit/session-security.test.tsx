@@ -298,6 +298,7 @@ describe("expiry experience", () => {
       revision: 0,
       answers: { name: "Synthetic draft" },
       submit: false,
+      draftStep: 0,
     });
   });
   it("confirms sign-out-all with email OTP before leaving the portal", async () => {

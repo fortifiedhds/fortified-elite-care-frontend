@@ -62,7 +62,7 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
       <p>
         {admin
           ? "Original documents provided by FEC for doctors to read or sign. Signed copies returned by doctors appear in Submitted records."
-          : "Open the documents below to read, download and sign them. Required signed documents must be submitted before you can accept visits."}
+          : "Open the documents below to read, complete, download and sign them. Required signed documents must be submitted before you can accept visits."}
       </p>
       <ErrorMessage>{error || templates.error}</ErrorMessage>
       {notice && (
@@ -102,9 +102,21 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
           {!admin &&
             template.requiresSignature &&
             (template.submitted ? (
-              <p className="feedback success">
-                Signed copy submitted. Thank you.
-              </p>
+              <div className="stack">
+                <p className="feedback success">
+                  Signed copy submitted. Thank you.
+                </p>
+                {template.submissionId && (
+                  <a
+                    className="button outline small"
+                    href={`${apiBase}/doctor-document-submissions/${template.submissionId}/preview`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open your signed copy
+                  </a>
+                )}
+              </div>
             ) : (
               <form
                 className="stack"
@@ -131,8 +143,9 @@ export function DoctorResources({ admin = false }: { admin?: boolean }) {
                   />
                 </label>
                 <p className="muted">
-                  You can upload the full signed document or just the signed
-                  page.
+                  You can upload the full completed and signed document, or just
+                  the filled and signed pages. Combine several pages into one
+                  PDF.
                 </p>
                 <label className="form-choice">
                   <input type="checkbox" required disabled={busy} />

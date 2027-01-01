@@ -16,12 +16,13 @@ export function useLoad<T>(load: Load<T>) {
       });
     return () => ctl.abort();
   }, [load, attempt]);
+  const reload = useCallback(() => {
+    setState({});
+    setAttempt((n) => n + 1);
+  }, []);
   return {
     ...state,
-    reload: () => {
-      setState({});
-      setAttempt((n) => n + 1);
-    },
+    reload,
   };
 }
 
